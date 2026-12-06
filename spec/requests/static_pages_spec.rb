@@ -20,12 +20,12 @@ RSpec.describe "StaticPages", type: :request do
     it "shows a single step with one start button, then the finished state" do
       post routines_path
       get root_path
-      expect(response.body).to include("5分だけ始める").and include("玄関の前に10秒立つ")
+      expect(response.body).to include("今日の一歩を始める").and include("玄関の前に10秒立つ")
 
       user.routines.each { |r| r.record_achieved! }
       get root_path
       expect(response.body).to include("今日の一歩、できました")
-      expect(response.body).not_to include("5分だけ始める")
+      expect(response.body).not_to include("今日の一歩を始める")
     end
 
     it "lowers the goal on a light day" do
