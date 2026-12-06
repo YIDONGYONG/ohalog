@@ -158,7 +158,8 @@
   @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
 
   /* ---------- リングタイマー（空のリング → あんずで満ちる → 完了でセージ色） ---------- */
-  .ring { @apply relative size-44; }
+  /* .ring にすると Tailwind の ring ユーティリティ(1px の枠線)も当たるので、別名にする */
+  .timer-ring { @apply relative size-44; }
   .ring-track { fill: none; stroke: var(--color-beige); stroke-width: 9; }
   .ring-progress { fill: none; stroke: var(--color-brand); stroke-width: 9; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 0.25s linear, stroke 1s var(--ease-calm); }
   .ring-done .ring-progress { stroke: var(--color-sage); }

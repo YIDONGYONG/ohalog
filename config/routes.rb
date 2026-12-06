@@ -29,4 +29,6 @@ Rails.application.routes.draw do
   get "login", to: "user_sessions#new"
   post "login", to: "user_sessions#create"
   delete "logout", to: "user_sessions#destroy"
+  # 登録せずに試せるゲストログイン
+  post "guest_login", to: "guest_sessions#create"
 end
