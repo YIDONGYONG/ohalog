@@ -42,7 +42,7 @@
 
 ```mermaid
 flowchart LR
-  B[ブラウザ / PWA] -->|HTTPS| R[Render: Rails 8.1 + Puma]
+  B[ブラウザ] -->|HTTPS| R[Render: Rails 8.1 + Puma]
   R -->|SSL| N[(Neon: PostgreSQL)]
 ```
 
@@ -104,7 +104,7 @@ docker compose exec web bin/dev               # Rails + Tailwind（http://localh
 
 ## テストと品質チェック
 ```bash
-docker compose exec web bundle exec rspec     # 134 examples
+docker compose exec web bundle exec rspec     # 176 examples
 docker compose exec web yarn test:js          # タイマー計算
 docker compose exec web bundle exec rubocop
 docker compose exec web bundle exec brakeman --no-pager
@@ -112,7 +112,7 @@ docker compose exec web bundle exec brakeman --no-pager
 CI（GitHub Actions）では、Brakeman・RuboCop・RSpec を push / PR のたびに実行しています。
 
 ## 既知の制限と今後の課題
-- DB（Neon）が海外リージョンのため、1リクエストのクエリ待ちが長め。国内リージョンへの移行を検討中。
+- Web（Render）と DB（Neon）の距離があるため、ページ表示に数秒かかることがある。サーバーと DB を近いリージョン（シンガポールなど）にそろえることを検討中。
 
 ---
 
@@ -243,7 +243,7 @@ Streaksはシンプルで多様な習慣を登録・達成できる優れたア�
 **現状：** タイマー完了のブラウザ通知（Service Worker）までは実装済み。Web App Manifest の整備は今後の課題。
 
 # 9. 今後の展開・発展の方向性
-**機能追加：** 14日連続達成でルーティンの難易度を段階的に上げる機能。
+**機能追加：** 画面操作を通した E2E（システム）テストと、Web App Manifest（ホーム画面への追加）の整備。
 **UI・体験：** Tailwind CSSによる洗練されたUIデザインと、Turboによるスムーズな画面遷移を活かした快適な操作体験。
 **データ活用：** 挫折しやすい曜日や時間帯を分析し、事前にサポート通知を送る。
 
