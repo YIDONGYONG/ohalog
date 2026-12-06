@@ -15,8 +15,6 @@
       <%= f.submit t(".login"), class: "btn btn-primary w-full" %>
       <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs">
         <%= link_to t(".to_register_page"), new_user_path, class: "topnav-link" %>
-        <%# パスワード再設定機能は未実装のためリンクのみ（実装時に差し替え） %>
-        <%= link_to t(".password_forget"), "#", class: "topnav-link" %>
       </div>
     <% end %>
   </main>

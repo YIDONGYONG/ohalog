@@ -49,7 +49,6 @@ ja:
       title: ログイン
       login: ログイン
       to_register_page: 登録ページへ
-      password_forget: パスワードをお忘れの方はこちら
     create:
       success: ログインしました
       failure: ログインに失敗しました
