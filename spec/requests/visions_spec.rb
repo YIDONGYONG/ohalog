@@ -9,7 +9,7 @@ RSpec.describe "Visions", type: :request do
   it "shows the cover image on index" do
     get visions_path
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("cover").and include("私のビジョン画像")
+    expect(response.body).to include('class="cover"').and include("<svg")
   end
 
   it "still supports deleting" do

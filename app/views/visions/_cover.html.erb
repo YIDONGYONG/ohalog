@@ -1,4 +1,4 @@
-<%# ビジョン画像のカバー。object-cover で比率を保ち、読み込み失敗時は .cover のグラデーションが背景になる %>
+<%# ビジョン一覧の上部カバー。アプリ内の日の出イラストを使う（装飾） %>
 <div class="cover">
-  <%= image_tag "vision.jpg", alt: "私のビジョン画像", class: "block size-full object-cover" %>
+  <%= render "shared/sunrise", svg_class: "block size-full" %>
 </div>
