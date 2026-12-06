@@ -138,7 +138,7 @@ class HomePresenter
 
   def hope_body
     if total_mornings.zero?
-      "うまくいかなかった日の記録は、ここにはありません。今日の5分から始めましょう。"
+      "うまくいかなかった日の記録は、ここにはありません。今日の小さな一歩から始めましょう。"
     elsif returning?
       "休んだ日があっても、積み上げた#{total_mornings}回の朝は消えません。"
     else

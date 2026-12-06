@@ -29,9 +29,9 @@
           <div class="tone-<%= routine.category %> space-y-1">
             <p class="eyebrow">今日の一歩 ・ <%= routine.category_label %></p>
             <p class="text-xl leading-relaxed font-bold text-ink"><%= home.step_goal(routine) %></p>
-            <p class="text-sm leading-relaxed text-ink-muted">5分もかかりません。1分だけでも、立派な一歩です。</p>
+            <p class="text-sm leading-relaxed text-ink-muted">少しだけでも大丈夫。できた分が、立派な一歩です。</p>
           </div>
-          <%= link_to "5分だけ始める", routines_path(anchor: dom_id(routine)), class: "btn btn-primary btn-lg" %>
+          <%= link_to "今日の一歩を始める", routines_path(anchor: dom_id(routine)), class: "btn btn-primary btn-lg" %>
 
           <div class="space-y-2 pt-1">
             <p class="text-sm text-ink-muted">今日の調子はどうですか？</p>
@@ -98,7 +98,7 @@
         <p class="eyebrow !text-lavender-deep">明日の私へ</p>
         <h2 class="text-xl leading-relaxed font-bold text-ink">明日の最初の一歩</h2>
         <p class="rounded-2xl bg-white/70 px-4 py-3 text-ink-body"><%= home.tomorrow_goal %></p>
-        <p class="text-sm text-ink-muted">明日の朝、5分だけ会いましょう。</p>
+        <p class="text-sm text-ink-muted">明日の朝、少しだけ会いましょう。</p>
       </section>
     <% end %>
   </main>

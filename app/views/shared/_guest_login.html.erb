@@ -1,5 +1,6 @@
 <%# 登録せずに試せる入口（未ログインの画面で使う） %>
 <div class="space-y-1 text-center">
-  <%= button_to "ゲストとして試す", guest_login_path, method: :post, class: "btn btn-secondary w-full", form: { class: "contents" } %>
+  <%= button_to "ゲストとして試す", guest_login_path, method: :post, class: "btn btn-secondary w-full", form: { class: "contents" },
+                data: { turbo_submits_with: "準備中…（数秒かかります）" } %>
   <p class="text-xs text-ink-muted">登録なしで、サンプルの記録が入った状態を体験できます（データは1日ほどで削除されます）。</p>
 </div>

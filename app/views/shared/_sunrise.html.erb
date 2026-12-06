@@ -1,5 +1,5 @@
 <%# 日の出のイラスト（装飾）。ヒーローカードやトップで共用。svg の id 衝突を避けるため gradient は使わず単色で描く %>
-<svg viewBox="0 0 350 120" class="block h-24 w-full bg-dawn-peach md:h-auto" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<svg viewBox="0 0 350 120" class="<%= local_assigns.fetch(:svg_class, "block h-24 w-full bg-dawn-peach md:h-auto") %>" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <rect width="350" height="60" class="fill-dawn-peach"/>
   <rect y="60" width="350" height="60" class="fill-dawn-yellow"/>
   <circle cx="175" cy="96" r="58" class="fill-brand-3" opacity="0.35"/>

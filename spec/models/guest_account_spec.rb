@@ -43,13 +43,18 @@ RSpec.describe GuestAccount do
       old_guest = described_class.create!(now: Time.current)
       old_guest.update_columns(created_at: 2.days.ago)
       new_guest = described_class.create!
+      ActivityLog.create!(user: old_guest, level: 1, activity_key: "planning", kind: :check,
+                          started_at: Time.current, completed_at: Time.current)
       member = User.create!(email: "m@example.com", password: "password1", first_name: "a", last_name: "b",
                             created_at: 1.year.ago)
 
       described_class.cleanup!
 
       expect(User.all).to contain_exactly(new_guest, member)
-      expect(Routine.where(user_id: old_guest.id)).to be_empty
+      [ Routine, ActivityLog, WeeklyReview, Vision ].each do |model|
+        expect(model.where(user_id: old_guest.id)).to be_empty
+      end
+      expect(RoutineLog.count).to eq(new_guest.routine_logs.count)
     end
   end
 end

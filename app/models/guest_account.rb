@@ -18,8 +18,16 @@ class GuestAccount
     new(now).create!
   end
 
+  # 1件ずつ destroy すると、DB が遠いときにログインが数十秒止まるので、テーブルごとにまとめて消す
   def self.cleanup!(now: Time.current)
-    User.where(guest: true, created_at: ...(now - TTL)).order(:created_at).limit(CLEANUP_LIMIT).destroy_all
+    ids = User.where(guest: true, created_at: ...(now - TTL)).order(:created_at).limit(CLEANUP_LIMIT).ids
+    return if ids.empty?
+
+    User.transaction do
+      RoutineLog.where(routine_id: Routine.where(user_id: ids)).delete_all
+      [ Routine, ActivityLog, WeeklyReview, Vision ].each { |model| model.where(user_id: ids).delete_all }
+      User.where(id: ids, guest: true).delete_all
+    end
   end
 
   def initialize(now)
