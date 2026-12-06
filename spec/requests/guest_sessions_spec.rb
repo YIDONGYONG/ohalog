@@ -38,7 +38,7 @@ RSpec.describe "GuestSessions", type: :request do
   it "offers the button on the landing and login pages" do
     [ root_path, login_path ].each do |path|
       get path
-      expect(response.body).to include("ゲストとして試す")
+      expect(response.body).to include("ゲストとして試す", 'data-turbo-submits-with="準備中')
     end
   end
 end
