@@ -5,10 +5,12 @@ on:
   push:
     branches: [ main ]
 
+# ubuntu-latest は使わない: 26.04 には .ruby-version の Ruby 3.4.7 が用意されず、準備の段階で失敗する。
+# Ruby を新しいパッチに上げたら、runs-on も見直す
 jobs:
   scan_ruby:
     name: Security Scan (Brakeman)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -24,7 +26,7 @@ jobs:
 
   lint:
     name: RuboCop Linter
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -40,7 +42,7 @@ jobs:
 
   test:
     name: RSpec Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     services:
       postgres:
