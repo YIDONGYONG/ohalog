@@ -17,5 +17,10 @@
         <%= link_to t(".to_register_page"), new_user_path, class: "topnav-link" %>
       </div>
     <% end %>
+
+    <%# ログインフォームの中に入れると入れ子のフォームになるので、外に置く %>
+    <div class="mt-4">
+      <%= render "shared/guest_login" %>
+    </div>
   </main>
 </div>

@@ -55,6 +55,10 @@ ja:
       throttled: 試行回数が多すぎます。しばらくしてからもう一度お試しください
     destroy:
       success: ログアウトしました
+  guest_sessions:
+    create:
+      success: ゲストとしてログインしました。自由に試してください
+      throttled: ゲストログインの回数が多すぎます。しばらくしてからもう一度お試しください
   users:
     new:
       title: ユーザー登録
