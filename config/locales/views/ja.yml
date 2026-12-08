@@ -45,6 +45,26 @@ ja:
     label:
       email: メールアドレス
       password: パスワード
+  garden:
+    title: 朝の庭
+    next: "あと%{count}回の朝で「%{name}」になります。"
+    last: 大きく育ちました。休んでも、この木は消えません。
+    stages:
+      seed:
+        name: 種
+        body: 最初の朝を迎えたら、芽が出ます。
+      sprout:
+        name: 芽
+        body: 朝を迎えるたびに、少しずつ育ちます。
+      leaf:
+        name: 若葉
+        body: 葉が増えてきました。休んだ日があっても、枯れません。
+      flower:
+        name: 花
+        body: 花が咲きました。積み上げた朝のおかげです。
+      tree:
+        name: 木
+        body: しっかりした木になりました。
   custom_routines:
     title: 自分のルーティン
     add: ＋ 自分のルーティンを追加
