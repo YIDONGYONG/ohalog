@@ -58,6 +58,16 @@
       <p class="text-center text-xs text-ink-muted"><%= t(".logout_note") %></p>
     </section>
 
+    <%# 規約・アカウント: 押し間違いを避けるため、ログアウトとは分けて最下部に置く %>
+    <section class="card !py-2">
+      <%= link_to privacy_path, class: "menu-row" do %>
+        <span class="flex-1"><%= t(".privacy") %></span><span class="text-ink-muted" aria-hidden="true">›</span>
+      <% end %>
+      <%= link_to account_path, class: "menu-row" do %>
+        <span class="flex-1 text-danger"><%= t(".delete_account") %></span><span class="text-ink-muted" aria-hidden="true">›</span>
+      <% end %>
+    </section>
+
     <%# 広告: 毎日の操作に関係しない画面の最下部に置く（もっとも安全な位置） %>
     <%# ログアウトボタンから十分に離す（誤タップ防止） %>
     <div class="pt-8"><%= render "shared/ad_slot", size: :rectangle %></div>

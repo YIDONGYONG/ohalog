@@ -35,6 +35,10 @@ Rails.application.routes.draw do
   end
   # プロフィール（ログアウトはここから）
   resource :profile, only: :show
+  # アカウント削除（確認画面 → 削除）
+  resource :account, only: %i[show destroy]
+  # プライバシーポリシー（ログイン不要）
+  get "privacy", to: "privacy#show"
   # 月間の振り返り（?month=YYYY-MM）
   resource :monthly_report, only: :show
   # ホーム画面に追加・ストア配信（TWA）用のマニフェスト
