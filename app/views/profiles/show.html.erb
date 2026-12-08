@@ -13,6 +13,13 @@
       </div>
     </section>
 
+    <%# 月間レポートへの入口 %>
+    <%= link_to monthly_report_path, class: "card menu-row !py-4" do %>
+      <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+      <span class="flex-1"><%= t(".monthly_report") %></span>
+      <span class="text-ink-muted" aria-hidden="true">›</span>
+    <% end %>
+
     <%# バッジ: 既にある記録から自動でもらえる。もらえた数と、まだの条件を見せる %>
     <% badges = Badge.new(current_user) %>
     <section class="card space-y-4">

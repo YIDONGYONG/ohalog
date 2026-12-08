@@ -47,12 +47,41 @@ ja:
     level_2: { name: レベル2に到達, hint: レベル2に進む }
     level_5: { name: レベル5に到達, hint: レベル5に進む }
     vision_achieved: { name: 目標をひとつ叶えた, hint: 目標を達成にする }
+  monthly_reports:
+    show:
+      title: 月間レポート
+      month_format: "%Y年%-m月"
+      empty: この月の記録はまだありません。小さな一歩から、また始めましょう。
+      mornings: 迎えた朝
+      mornings_unit: 日
+      runs: 達成した回数
+      runs_unit: 回
+      clear_days: 4つすべてできた日
+      by_category: ルーティンごとの回数
+      top_category: いちばん続けたのは「%{name}」です。
+      hardest_weekday: 達成が少なかった曜日
+      hardest_weekday_body: "%{day}は少なめでした。この曜日は、軽い一歩から始めても大丈夫です。"
+      change: 前の月との比較
+      change_more: 前の月の同じ期間より、%{count}日多く迎えました。
+      change_less: 前の月の同じ期間より、%{count}日少なめでした。休んだ日があっても、積み上げた朝は消えません。
+      change_same: 前の月の同じ期間と同じ日数でした。
+      average: 1回あたりの平均時間
+      average_value: 約%{minutes}分
+      level_ups: レベルが上がった回数
+      level_ups_value: "%{count}回"
+      next: 来月のヒント
+      hint_weekday: 「%{day}」は軽めの一歩から始めてみましょう。
+      hint_restart: まずは、いちばん小さな一歩を1つだけ。
+      hint_keep: 今のペースのまま、無理なく続けましょう。
+      note: ここに出る数字は、記録した回数だけです。効果を測るものではありません。
+      weekdays: [日曜日, 月曜日, 火曜日, 水曜日, 木曜日, 金曜日, 土曜日]
   profiles:
     show:
       title: プロフィール
       guest_note: ゲストとして体験中です。記録は約1日で消えます。
       logout: ログアウト
       logout_note: ログアウトすると、ログイン画面に戻ります。
+      monthly_report: 月間レポート
       badges_title: バッジ
       badges_note: 休んでも、もらったバッジは消えません。
       ad_free:
