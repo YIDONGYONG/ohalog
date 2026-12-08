@@ -7,12 +7,20 @@ ja:
         email: メールアドレス
         password: パスワード
         password_confirmation: 確認用パスワード
+      custom_routine:
+        name: 名前
+        icon: アイコン
+        minutes: 目安の時間
       vision:
         title: タイトル
         content: 詳細
         target_date: 達成予定日
     errors:
       models:
+        custom_routine:
+          attributes:
+            base:
+              limit_reached: 自分のルーティンは%{count}つまで作れます
         user:
           attributes:
             email:
@@ -37,6 +45,33 @@ ja:
     label:
       email: メールアドレス
       password: パスワード
+  custom_routines:
+    title: 自分のルーティン
+    add: ＋ 自分のルーティンを追加
+    new_title: ルーティンを追加
+    edit_title: ルーティンを編集
+    back: ルーティンへ戻る
+    edit: 編集
+    check: できた
+    done: 今日できました
+    undo: 取り消す
+    minutes_label: 目安 %{count}分
+    limit_note: 作れるのは%{count}つまでです。
+    note: 自分のルーティンは、基本の4つとは別です。レベルの判定には影響しません。
+    form:
+      errors: "%{count}件のエラーがあるため保存できません"
+      name: 名前
+      name_placeholder: 例）水を1杯飲む
+      icon: アイコン
+      minutes: 目安の時間（分・任意）
+      minutes_placeholder: 例）5
+      save: 保存する
+    # 操作後のお知らせ（画面のラベルと名前がぶつからないよう、まとめて flash の下に置く）
+    flash:
+      created: 自分のルーティンを追加しました
+      updated: 更新しました
+      destroyed: 削除しました
+      checked: 今日の一歩、できました
   badges:
     first_morning: { name: はじめての朝, hint: はじめて1つ達成する }
     mornings_10: { name: 10回目の朝, hint: 迎えた朝が10回になる }
@@ -58,6 +93,7 @@ ja:
       runs_unit: 回
       clear_days: 4つすべてできた日
       by_category: ルーティンごとの回数
+      custom: 自分のルーティン（できた日数）
       top_category: いちばん続けたのは「%{name}」です。
       hardest_weekday: 達成が少なかった曜日
       hardest_weekday_body: "%{day}は少なめでした。この曜日は、軽い一歩から始めても大丈夫です。"

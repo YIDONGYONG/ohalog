@@ -1,0 +1,7 @@
+<div class="page">
+  <%= render "shared/hero", title: t("custom_routines.edit_title"), compact: true %>
+  <main class="page-body page-body-tight max-w-md space-y-4">
+    <%= render "form", custom_routine: @custom_routine %>
+    <%= link_to t("custom_routines.back"), routines_path, class: "btn btn-secondary block" %>
+  </main>
+</div>
