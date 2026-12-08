@@ -43,3 +43,12 @@ RSpec.describe "Health check", type: :request do
     expect(response).to have_http_status(:ok)
   end
 end
+
+RSpec.describe "ホームの今日までの歩み", type: :request do
+  it "迎えた朝・今週のクリア日・レベル・バッジの数を表示する" do
+    post guest_login_path
+    get root_path
+    expect(response.body).to include("今日までの歩み").and include("迎えた朝").and include("今週のクリア日")
+    expect(response.body).to include("レベル").and include("バッジ")
+  end
+end
