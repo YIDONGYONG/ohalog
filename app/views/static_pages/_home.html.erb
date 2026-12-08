@@ -31,7 +31,11 @@
             <p class="text-xl leading-relaxed font-bold text-ink"><%= home.step_goal(routine) %></p>
             <p class="text-sm leading-relaxed text-ink-muted">少しだけでも大丈夫。できた分が、立派な一歩です。</p>
           </div>
-          <%= link_to "今日の一歩を始める", routines_path(anchor: dom_id(routine)), class: "btn btn-primary btn-lg" %>
+          <%= link_to routines_path(anchor: dom_id(routine)), class: "goal-card" do %>
+            <span class="goal-card-icon"><%= render "routines/icon", category: routine.category %></span>
+            <span class="min-w-0 flex-1 text-sm"><span class="block text-xs opacity-80">今日の一歩を始める</span><span class="block truncate text-base font-bold"><%= home.step_goal(routine) %></span></span>
+            <span class="goal-card-go" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <% end %>
 
           <div class="space-y-2 pt-1">
             <p class="text-sm text-ink-muted">今日の調子はどうですか？</p>
