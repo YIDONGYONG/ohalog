@@ -1,0 +1,58 @@
+<%# プロフィール: ユーザー情報 → ログアウト。ログアウトを下部タブに置かず、ここに入れて押し間違いを防ぐ %>
+<div class="page">
+  <%= render "shared/hero", title: t(".title") %>
+
+  <main class="page-body max-w-md space-y-4">
+    <section class="card rise flex items-center gap-4">
+      <span class="grid size-16 flex-none place-items-center rounded-full bg-dawn-peach text-2xl font-bold text-ink" aria-hidden="true"><%= current_user_name.first %></span>
+      <div class="min-w-0">
+        <h2 class="truncate text-xl font-bold text-ink"><%= current_user_name %></h2>
+        <% if current_user.guest? %>
+          <p class="mt-1 text-sm leading-relaxed text-ink-muted"><%= t(".guest_note") %></p>
+        <% end %>
+      </div>
+    </section>
+
+    <%# バッジ: 既にある記録から自動でもらえる。もらえた数と、まだの条件を見せる %>
+    <% badges = Badge.new(current_user) %>
+    <section class="card space-y-4">
+      <div class="flex items-baseline justify-between">
+        <p class="eyebrow"><%= t(".badges_title") %></p>
+        <p class="text-sm text-ink-muted"><span class="font-bold text-sage-deep"><%= badges.earned_count %></span> / <%= badges.total %></p>
+      </div>
+      <ul class="badge-grid">
+        <% badges.items.each do |badge| %>
+          <li class="badge-item <%= 'badge-locked' unless badge.earned? %>">
+            <span class="badge-medal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>
+            </span>
+            <span class="badge-name"><%= t("badges.#{badge.key}.name") %></span>
+            <span class="text-[11px] leading-tight text-ink-muted"><%= badge.earned? ? "もらえました" : t("badges.#{badge.key}.hint") %></span>
+          </li>
+        <% end %>
+      </ul>
+      <p class="text-xs text-ink-muted"><%= t(".badges_note") %></p>
+    </section>
+
+    <%# 広告なし: 購入済みなら状態を表示、未購入なら案内。購入の仕組みは配信段階で接続するため、ボタンはまだ押せない %>
+    <section class="card space-y-3">
+      <% if current_user.ad_free? %>
+        <p class="eyebrow"><%= t(".ad_free.on_title") %></p>
+        <p class="text-sm leading-relaxed text-ink-muted"><%= t(".ad_free.on_body") %></p>
+      <% else %>
+        <p class="eyebrow"><%= t(".ad_free.title") %></p>
+        <p class="text-sm leading-relaxed text-ink-muted"><%= t(".ad_free.body") %></p>
+        <button type="button" class="btn btn-primary w-full opacity-60" disabled><%= t(".ad_free.soon") %></button>
+      <% end %>
+    </section>
+
+    <section class="space-y-3">
+      <%= button_to t(".logout"), logout_path, method: :delete, class: "btn btn-secondary w-full", form: { class: "contents" } %>
+      <p class="text-center text-xs text-ink-muted"><%= t(".logout_note") %></p>
+    </section>
+
+    <%# 広告: 毎日の操作に関係しない画面の最下部に置く（もっとも安全な位置） %>
+    <%# ログアウトボタンから十分に離す（誤タップ防止） %>
+    <div class="pt-8"><%= render "shared/ad_slot", size: :rectangle %></div>
+  </main>
+</div>

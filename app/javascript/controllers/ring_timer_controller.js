@@ -97,7 +97,7 @@ export default class extends Controller {
     this.startButtonTarget.classList.remove("hidden")
     // 別のタイマーが進行中なら、2つ目は始められない
     this.startButtonTarget.disabled = this.otherActive
-    this.startButtonTarget.textContent = this.otherActive ? "別のタイマーが進行中です" : "はじめる"
+    this.startButtonTarget.textContent = this.otherActive ? "他のタイマーが実行中" : "はじめる"
     this.statusTarget.textContent = ""
   }
 

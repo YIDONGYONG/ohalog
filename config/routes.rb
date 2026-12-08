@@ -26,6 +26,10 @@ Rails.application.routes.draw do
       post :miss
     end
   end
+  # プロフィール（ログアウトはここから）
+  resource :profile, only: :show
+  # ホーム画面に追加・ストア配信（TWA）用のマニフェスト
+  get "manifest", to: "rails/pwa#manifest", as: :pwa_manifest, defaults: { format: :json }
   get "login", to: "user_sessions#new"
   post "login", to: "user_sessions#create"
   delete "logout", to: "user_sessions#destroy"

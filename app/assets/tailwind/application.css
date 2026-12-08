@@ -59,10 +59,11 @@
   --color-planning-soft: #ebe7f7;
 
   /* 形 */
-  --radius-card: 1.5rem;
-  --radius-hero: 2rem;
-  --shadow-card: 0 8px 28px rgb(120 90 60 / 0.08);
-  --shadow-cta: 0 6px 16px rgb(246 174 114 / 0.45);
+  --radius-card: 1.75rem;
+  --radius-hero: 2.25rem;
+  --shadow-card: 0 1px 2px rgb(120 90 60 / 0.04), 0 10px 28px rgb(120 90 60 / 0.08);
+  --shadow-cta: 0 8px 20px rgb(246 174 114 / 0.5);
+  --shadow-float: 0 12px 32px rgb(120 90 60 / 0.16);
 
   /* モーション: ゆっくり穏やかに */
   --ease-calm: cubic-bezier(0.4, 0, 0.2, 1);
@@ -71,23 +72,28 @@
 @layer components {
   /* ---------- ページ骨格 ---------- */
   /* ヘッダー(.hero/.cover) + 本体(.page-body) の縦積み。モバイルは下部タブ分の余白を確保 */
-  .page { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); @apply md:pb-10; }
+  .page { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); @apply md:pb-10; }
   .hero { @apply rounded-b-hero bg-linear-to-b from-dawn-peach via-dawn-yellow to-dawn-lavender px-6 pt-6 pb-14 text-ink md:px-8 md:pt-12 md:pb-24; }
+  /* 縦を詰めたヘッダー（ルーティン画面など、1画面に収めたいとき） */
+  .hero-compact { @apply pt-5 pb-9 md:pt-10 md:pb-16; }
+  .hero-compact .hero-title { @apply text-xl md:text-4xl; }
+  .hero-compact .hero-lead { @apply mt-1 text-xs; }
   .hero-inner, .page-body { @apply mx-auto max-w-5xl; }
   .hero-title { @apply text-2xl leading-normal font-bold tracking-tight md:text-5xl; }
   .hero-lead { @apply mt-2 text-sm leading-relaxed text-ink-muted; }
   /* ヘッダーに重ねて表示する本体（カードがヘッダーに食い込む） */
   .page-body { @apply relative -mt-10 px-5 md:-mt-14 md:px-8; }
+  .page-body-tight { @apply -mt-6 md:-mt-10; }
   /* 画像ヘッダー。画像が読み込めなくてもグラデーションで高さを保つ */
-  .cover { @apply max-h-88 min-h-44 h-[35vh] overflow-hidden rounded-b-hero bg-linear-to-b from-dawn-peach via-dawn-yellow to-dawn-lavender md:h-[30vh]; }
+  .cover { @apply max-h-52 min-h-32 h-[22vh] overflow-hidden rounded-b-hero bg-linear-to-b from-dawn-peach via-dawn-yellow to-dawn-lavender md:h-[26vh]; }
 
   /* ---------- カード ---------- */
   .card { @apply rounded-card bg-card p-5 shadow-card md:p-6; }
   .card-grid { @apply grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6; }
 
   /* ---------- ボタン ---------- */
-  .btn { @apply inline-block cursor-pointer rounded-full border-0 px-4 py-3 text-center text-sm font-bold transition active:scale-95; }
-  .btn-primary { @apply bg-brand text-ink shadow-cta; }
+  .btn { @apply inline-block cursor-pointer rounded-full border-0 px-5 py-3 text-center text-sm font-bold transition active:scale-95; }
+  .btn-primary { @apply bg-linear-to-br from-brand-2 to-brand text-ink shadow-cta; }
   /* ホームのヒーローなど、画面で唯一の主役ボタン */
   .btn-lg { @apply flex h-15 w-full items-center justify-center text-lg; }
   .btn-secondary { @apply bg-surface-muted text-ink-muted; }
@@ -111,10 +117,32 @@
   /* ---------- ナビゲーション ---------- */
   .topnav-link { @apply text-sm font-bold text-ink-muted transition hover:text-sage-deep; }
   .topnav-link-active { @apply text-sage-deep; }
-  .tabbar { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); @apply fixed inset-x-0 bottom-0 z-40 flex justify-around rounded-t-card bg-card pt-1.5 shadow-[0_-6px_24px_rgb(120_90_60/0.07)] md:hidden; }
-  .tab { @apply flex min-w-16 cursor-pointer flex-col items-center gap-0.5 rounded-2xl border-0 bg-transparent px-3 py-1 text-xs text-ink-faint no-underline; }
+  /* 下部タブ: 画面の端から少し浮かせた丸いバー（スマホ）。ホームバーの安全領域も避ける */
+  .tabbar { bottom: max(0.75rem, env(safe-area-inset-bottom)); @apply fixed inset-x-4 z-40 mx-auto flex max-w-md justify-between gap-1 rounded-full bg-card/90 p-1.5 shadow-float backdrop-blur-md md:hidden; }
+  .tab { @apply flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-0.5 rounded-full border-0 bg-transparent px-1 py-2 text-xs whitespace-nowrap text-ink-faint no-underline; }
   .tab svg { @apply size-5.5; }
-  .tab-active { @apply rounded-2xl bg-sage-tint font-bold text-sage-deep; }
+  .tab-active { @apply bg-sage-tint font-bold text-sage-deep; }
+
+  /* ---------- 広告枠（shared/_ad_slot）。大きさは広告の標準サイズに合わせる。見た目は控えめに ---------- */
+  .ad-slot { @apply relative mx-auto grid w-full place-items-center rounded-2xl border border-dashed border-beige-deep bg-surface-muted text-xs text-ink-faint; }
+  .ad-slot-rectangle { @apply h-62.5 max-w-75; }
+  .ad-slot-native { @apply h-25 max-w-80; }
+  .ad-slot-banner { @apply h-12.5 max-w-80; }
+  .ad-slot-label { @apply absolute top-1.5 left-3 text-[10px]; }
+
+  /* ---------- バッジ（プロフィール）。もらえたものは色つき、まだのものは淡く条件を見せる ---------- */
+  .badge-grid { @apply grid grid-cols-3 gap-3; }
+  .badge-item { @apply flex flex-col items-center gap-1.5 text-center; }
+  .badge-medal { @apply grid size-14 place-items-center rounded-full bg-linear-to-br from-amber-soft to-dawn-peach text-brand; }
+  .badge-medal svg { @apply size-7; }
+  .badge-locked .badge-medal { @apply bg-surface-muted text-beige-deep; }
+  .badge-name { @apply text-xs leading-tight font-bold text-ink; }
+  .badge-locked .badge-name { @apply font-medium text-ink-faint; }
+
+  /* ---------- プロフィール: 1行ずつのメニュー ---------- */
+  .menu-row { @apply flex items-center gap-3 py-4 text-base font-bold text-ink no-underline; }
+  .menu-row + .menu-row { @apply border-t border-line; }
+  .menu-icon { @apply grid size-10 flex-none place-items-center rounded-2xl bg-surface-muted text-ink-muted; }
 
   /* ---------- ルーティン用: カテゴリ色の切り替え（--tone / --tone-soft を差し替える） ---------- */
   .tone-exercise { --tone: var(--color-exercise); --tone-soft: var(--color-exercise-soft); }
@@ -122,14 +150,16 @@
   .tone-reading { --tone: var(--color-reading); --tone-soft: var(--color-reading-soft); }
   .tone-planning { --tone: var(--color-planning); --tone-soft: var(--color-planning-soft); }
   .badge { background: var(--tone-soft); @apply text-ink; @apply rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap; }
-  .icon-circle { background: var(--tone-soft); color: var(--tone); @apply grid size-14 flex-none place-items-center rounded-full; }
+  .icon-circle { background: var(--tone-soft); color: var(--tone); @apply grid size-13 flex-none place-items-center rounded-2xl; }
   .icon-circle svg { @apply size-7; }
   .meter { background: var(--tone-soft); @apply h-2 overflow-hidden rounded-full; }
-  .meter > i { background: var(--tone); @apply block h-full rounded-full; }
+  .meter > i { background: linear-gradient(90deg, var(--tone), var(--tone-soft)); @apply block h-full rounded-full; }
 
   /* ---------- 新デザイン（新しい夜明け）: やさしい面のカード ---------- */
   .card-amber { @apply bg-amber-soft shadow-none; }
   .card-yellow { @apply bg-yellow-tint shadow-none; }
+  /* 最優先の目標: 夜明け色のやわらかいグラデーション */
+  .card-vision { @apply bg-linear-to-br from-yellow-tint to-dawn-peach shadow-none; }
   .card-lavender { @apply bg-lavender-tint shadow-none; }
   .eyebrow { @apply text-sm font-medium text-sage-deep; }
 
@@ -159,9 +189,11 @@
 
   /* ---------- リングタイマー（空のリング → あんずで満ちる → 完了でセージ色） ---------- */
   /* .ring にすると Tailwind の ring ユーティリティ(1px の枠線)も当たるので、別名にする */
-  .timer-ring { @apply relative size-44; }
+  .timer-ring { @apply relative size-14 flex-none; }
   .ring-track { fill: none; stroke: var(--color-beige); stroke-width: 9; }
-  .ring-progress { fill: none; stroke: var(--color-brand); stroke-width: 9; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 0.25s linear, stroke 1s var(--ease-calm); }
+  .ring-grad-a { stop-color: var(--color-brand-3); }
+  .ring-grad-b { stop-color: var(--color-brand); }
+  .ring-progress { fill: none; stroke: url(#ring-grad); stroke-width: 9; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 0.25s linear, stroke 1s var(--ease-calm); }
   .ring-done .ring-progress { stroke: var(--color-sage); }
   .ring-label { @apply absolute inset-0 flex flex-col items-center justify-center; }
   @media (prefers-reduced-motion: reduce) { .ring-progress { transition: none; } }
@@ -246,7 +278,7 @@
   }
 
   /* ---------- ミニタイマーバッジ（進行中のタイマーをどの画面でも見せる。スマホは下部タブの上、PCは上部） ---------- */
-  .timer-badge { bottom: calc(4.75rem + env(safe-area-inset-bottom)); @apply fixed inset-x-0 z-30 mx-auto flex w-fit max-w-[90vw] items-center gap-2 rounded-full bg-card px-4 py-2 text-sm text-ink no-underline shadow-card md:top-20 md:bottom-auto; }
+  .timer-badge { bottom: calc(6rem + env(safe-area-inset-bottom)); @apply fixed inset-x-0 z-30 mx-auto flex w-fit max-w-[90vw] items-center gap-2 rounded-full bg-card px-4 py-2 text-sm text-ink no-underline shadow-card md:top-20 md:bottom-auto; }
   .timer-badge.hidden { display: none; }
   .timer-badge-dot { @apply size-2.5 rounded-full bg-brand; animation: badge-pulse 2s var(--ease-calm) infinite; }
   @keyframes badge-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }

@@ -17,6 +17,12 @@ module App
     config.autoload_lib(ignore: %w[assets tasks])
 
     config.i18n.default_locale = :ja
+
+    # 広告枠の表示。広告タグを入れる準備ができるまでは false（枠そのものを出さない）。
+    # 開発環境では、レイアウト確認のために仮の枠を表示する（config/environments/development.rb）
+    config.x.ad_slots = false
+    # 目標一覧で、何件ごとに広告枠を1つ挟むか
+    config.x.ad_every_n_visions = 3
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files
