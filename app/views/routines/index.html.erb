@@ -1,10 +1,11 @@
 <%# ルーティン一覧: 4つのコアルーティンをカードで表示 %>
 <div class="page">
-  <%= render "shared/hero",
-             title: "ルーティン", compact: true,
-             lead: safe_join(["これまでに迎えた朝 ", tag.span(current_user.mornings_count, id: "mornings_count", class: "font-bold"), "回。1週間に#{WeeklyReview::PROMOTE_CLEAR_DAYS}日、4つすべてできる週が#{WeeklyReview::PROMOTE_STREAK_WEEKS}週続くとレベルが上がります。"]) %>
+  <header class="mx-auto flex max-w-md items-end justify-between px-6 pt-8 pb-4 md:max-w-5xl md:px-8">
+    <h1 class="text-3xl leading-tight font-extrabold tracking-tight text-ink">今日の<br>進み</h1>
+    <p class="text-right text-sm text-ink-body">こんにちは、<br><strong class="text-base text-ink"><%= current_user_name %></strong></p>
+  </header>
 
-  <main class="page-body page-body-tight">
+  <main class="mx-auto max-w-md px-4 md:max-w-5xl md:px-8">
     <%# 4つすべて達成したときのお祝い演出が、ここに差し込まれる %>
     <div id="celebration"></div>
 
@@ -15,7 +16,7 @@
       </div>
     <% end %>
 
-    <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+    <div class="grid grid-cols-2 gap-3.5 md:grid-cols-4">
       <% @routines.each do |routine| %>
         <%= render "routines/routine", routine: routine, today_log: @today_logs[routine.category] %>
       <% end %>
@@ -31,7 +32,12 @@
         <%= render "custom_routines/custom_routine", custom_routine: custom_routine, checked: @custom_checked_ids.include?(custom_routine.id) %>
       <% end %>
       <% if @custom_routines.size < CustomRoutine::MAX_PER_USER %>
-        <%= link_to t("custom_routines.add"), new_custom_routine_path, class: "btn btn-secondary block w-full" %>
+        <%# 追加カード: 鉛筆アイコン + 白い角丸の「+」ボタン %>
+        <%= link_to new_custom_routine_path, class: "add-card" do %>
+          <span class="add-card-icon"><svg viewBox="0 0 48 48" class="size-6" fill="currentColor" aria-hidden="true"><path d="M32.5 8.5a3.6 3.6 0 0 1 5.1 0l2 2a3.6 3.6 0 0 1 0 5.1L19 36.2l-9.2 2.3 2.3-9.2Z"/><rect x="9" y="41" width="30" height="3" rx="1.5" opacity=".5"/></svg></span>
+          <span class="min-w-0 flex-1 text-left"><span class="block text-base font-bold text-ink"><%= t("custom_routines.title") %></span><span class="block text-xs text-ink-muted"><%= t("custom_routines.add") %></span></span>
+          <span class="add-card-plus" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        <% end %>
       <% else %>
         <p class="px-1 text-xs text-ink-muted"><%= t("custom_routines.limit_note", count: CustomRoutine::MAX_PER_USER) %></p>
       <% end %>

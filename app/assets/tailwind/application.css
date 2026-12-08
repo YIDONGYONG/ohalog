@@ -11,7 +11,7 @@
 
 @theme {
   /* 面・文字（ミントとフォレストグリーン。純黒は使わない） */
-  --color-canvas: #f4f6ee;        /* ページ背景（やわらかいミントグレー） */
+  --color-canvas: #eef5ec;        /* ページ背景（やわらかいミントグレー） */
   --color-card: #fff;             /* カード・ナビ背景 */
   --color-ink: #1f3d31;           /* 見出し（深い森の緑） */
   --color-ink-body: #2f4a3e;      /* 本文 */
@@ -34,6 +34,7 @@
 
   /* 休んだ日・未完了 = 淡いグレージュ（赤は使わない） */
   --color-beige: #e8ede4;
+  --color-ring-track: #d3e8d6;   /* リングの未達成部分 */
   --color-beige-deep: #c4d0c4;
   --color-yellow-tint: #f3eee0;   /* 希望の根拠カード（サンド） */
   --color-lavender-tint: #e9e5f6; /* 夜のカード */
@@ -92,10 +93,17 @@
   .card { @apply rounded-card bg-card p-5 shadow-card md:p-6; }
   /* ルーティンカード: カテゴリ色のごく淡い面（ミント・サンド・ラベンダー）で、一覧にリズムを出す */
   .card-tone { background: color-mix(in srgb, var(--tone-soft) 55%, white); }
-  /* ルーティンの2列カード（円形リング + イラスト）。リングの中央にイラスト、下に名前・目標・ボタン */
-  .routine-card { background: color-mix(in srgb, var(--tone-soft) 55%, white); @apply flex min-w-0 scroll-mt-4 flex-col items-center rounded-3xl p-3 text-center shadow-card; }
-  .timer-ring.timer-ring-lg { @apply size-28; }
-  .routine-art { @apply size-16 object-contain; }
+  /* ルーティンの2列カード（円形リング + 塗りつぶしアイコン）。最初の1枚だけ白、残りはミント */
+  .routine-card { @apply flex min-w-0 scroll-mt-4 flex-col items-center rounded-3xl bg-amber-soft p-4 text-center shadow-card; }
+  .routine-card:first-child { @apply bg-card; }
+  .timer-ring.timer-ring-lg { @apply size-32; }
+  .timer-ring-lg svg { overflow: visible; }
+  .timer-ring-lg .ring-track, .timer-ring-lg .ring-progress { stroke-width: 12; }
+  .routine-art { @apply size-14 text-sage; }
+  /* 追加カード（自分のルーティン）: 鉛筆アイコン + 白い角丸の「+」 */
+  .add-card { @apply flex items-center gap-3 rounded-3xl bg-amber-soft p-4 text-ink no-underline shadow-card; }
+  .add-card-icon { @apply grid size-11 flex-none place-items-center rounded-full bg-sage/25 text-sage-deep; }
+  .add-card-plus { @apply grid size-12 flex-none place-items-center rounded-2xl bg-card text-sage-deep shadow-card; }
   .card-grid { @apply grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6; }
 
   /* ---------- ボタン ---------- */
@@ -124,14 +132,12 @@
   /* ---------- ナビゲーション ---------- */
   .topnav-link { @apply text-sm font-bold text-ink-muted transition hover:text-sage-deep; }
   .topnav-link-active { @apply text-sage-deep; }
-  /* 下部タブ: 画面の端から少し浮かせた丸いバー（スマホ）。ホームバーの安全領域も避ける */
-  .tabbar { bottom: max(0.75rem, env(safe-area-inset-bottom)); @apply fixed inset-x-3 z-40 mx-auto flex max-w-md items-center justify-between gap-0.5 rounded-full bg-card/90 px-1 py-1.5 shadow-float backdrop-blur-md md:hidden; }
-  .tab { @apply flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-0.5 rounded-full border-0 bg-transparent px-0.5 py-2 text-[11px] whitespace-nowrap text-ink-faint no-underline; }
-  .tab svg { @apply size-5.5; }
-  .tab-active { @apply bg-sage-tint font-bold text-sage-deep; }
-  /* 中央の主役ボタン（今日の一歩を始める = ルーティンへ）。タブより少し浮かせる */
-  .tab-plus { @apply -mt-6 grid size-14 flex-none place-items-center rounded-full border-4 border-canvas bg-brand text-white shadow-cta no-underline transition active:scale-95; }
-  .tab-plus svg { @apply size-6; }
+  /* 下部タブ: 画面下に張り付く白いバー（上だけ角丸）。選ばれたタブは濃い緑で塗りつぶし。ホームバーの安全領域も避ける */
+  .tabbar { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); @apply fixed inset-x-0 bottom-0 z-40 mx-auto flex max-w-md items-stretch justify-between rounded-t-3xl bg-card px-2 pt-2 shadow-[0_-8px_28px_rgb(31_61_49/0.10)] md:hidden; }
+  .tab { @apply flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-0.5 border-0 bg-transparent px-0.5 py-1.5 text-[11px] whitespace-nowrap text-ink-faint no-underline; }
+  .tab svg { @apply size-6; }
+  .tab-active { @apply font-bold text-brand; }
+  .tab-active svg { fill: currentColor; fill-opacity: 0.2; stroke-width: 2.4; }
   /* 濃い緑のゴールカード（ホーム）。白文字・白い丸ボタン */
   .goal-card { @apply flex items-center gap-3.5 rounded-3xl bg-linear-to-br from-brand to-brand-2 p-4 text-white no-underline shadow-cta; }
   .goal-card-icon { @apply grid size-11 flex-none place-items-center rounded-full bg-white/20; }
@@ -211,9 +217,8 @@
   /* ---------- リングタイマー（空のリング → あんずで満ちる → 完了でセージ色） ---------- */
   /* .ring にすると Tailwind の ring ユーティリティ(1px の枠線)も当たるので、別名にする */
   .timer-ring { @apply relative size-14 flex-none; }
-  .ring-track { fill: none; stroke: var(--color-beige); stroke-width: 9; }
-  .ring-grad-a { stop-color: var(--color-brand-3); }
-  .ring-grad-b { stop-color: var(--color-brand); }
+  .ring-track { fill: none; stroke: var(--color-ring-track); stroke-width: 9; }
+  .ring-grad-a, .ring-grad-b { stop-color: var(--color-sage); }
   .ring-progress { fill: none; stroke: url(#ring-grad); stroke-width: 9; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 0.25s linear, stroke 1s var(--ease-calm); }
   .ring-done .ring-progress { stroke: var(--color-sage); }
   .ring-label { @apply absolute inset-0 flex flex-col items-center justify-center; }
@@ -299,7 +304,7 @@
   }
 
   /* ---------- ミニタイマーバッジ（進行中のタイマーをどの画面でも見せる。スマホは下部タブの上、PCは上部） ---------- */
-  .timer-badge { bottom: calc(6rem + env(safe-area-inset-bottom)); @apply fixed inset-x-0 z-30 mx-auto flex w-fit max-w-[90vw] items-center gap-2 rounded-full bg-card px-4 py-2 text-sm text-ink no-underline shadow-card md:top-20 md:bottom-auto; }
+  .timer-badge { bottom: calc(5.5rem + env(safe-area-inset-bottom)); @apply fixed inset-x-0 z-30 mx-auto flex w-fit max-w-[90vw] items-center gap-2 rounded-full bg-card px-4 py-2 text-sm text-ink no-underline shadow-card md:top-20 md:bottom-auto; }
   .timer-badge.hidden { display: none; }
   .timer-badge-dot { @apply size-2.5 rounded-full bg-brand; animation: badge-pulse 2s var(--ease-calm) infinite; }
   @keyframes badge-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }

@@ -22,7 +22,7 @@
 
   <strong class="mt-2 block text-base leading-tight text-ink"><%= routine.category_label %></strong>
   <span class="block text-xs text-ink-muted"><%= routine.goal %></span>
-  <span class="badge mt-1.5 inline-block"><%= t("routines.level_short", level: routine.current_level, max: Routine::MAX_LEVEL) %></span>
+  <span class="mt-0.5 block text-[11px] text-ink-muted"><%= t("routines.level_short", level: routine.current_level, max: Routine::MAX_LEVEL) %></span>
 
   <% if done %>
     <div class="success mt-2.5 w-full justify-center !gap-1.5 !px-2 !py-1.5 <%= 'success-fresh' if local_assigns[:fresh] %>" role="status">
