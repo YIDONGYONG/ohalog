@@ -10,60 +10,61 @@
  */
 
 @theme {
-  /* 面・文字（あたたかい茶系。純黒は使わない） */
-  --color-canvas: #fbf6ec;        /* ページ背景（クリーム） */
+  /* 面・文字（ミントとフォレストグリーン。純黒は使わない） */
+  --color-canvas: #f4f6ee;        /* ページ背景（やわらかいミントグレー） */
   --color-card: #fff;             /* カード・ナビ背景 */
-  --color-ink: #43372f;           /* 見出し */
-  --color-ink-body: #43372f;      /* 本文 */
-  --color-ink-muted: #75665a;     /* 補足 */
-  --color-ink-faint: #75665a;     /* 非活性・タブ（コントラスト確保のため補足と同色） */
-  --color-line: #f1e8da;          /* 区切り線 */
-  --color-surface-muted: #f6f0e6; /* 二次ボタン背景 */
+  --color-ink: #1f3d31;           /* 見出し（深い森の緑） */
+  --color-ink-body: #2f4a3e;      /* 本文 */
+  --color-ink-muted: #5c6f64;     /* 補足 */
+  --color-ink-faint: #5c6f64;     /* 非活性・タブ（コントラスト確保のため補足と同色） */
+  --color-line: #e3eae0;          /* 区切り線 */
+  --color-surface-muted: #eaf0e6; /* 二次ボタン背景 */
 
-  /* 行動（CTA）= あんず。塗りにだけ使い、上の文字は ink にする */
-  --color-brand: #f6ae72;
-  --color-brand-2: #f8c07a;
-  --color-brand-3: #fbd59b;
-  --color-amber-soft: #ffefd0;    /* 選択・やさしい案内 */
+  /* 行動（CTA）= フォレストグリーン。塗りの上の文字は白にする */
+  --color-brand: #2f5d4c;
+  --color-brand-2: #3d7260;
+  --color-brand-3: #6fae86;
+  --color-sun: #f3c77a;           /* 朝日・花（唯一の暖色アクセント） */
+  --color-amber-soft: #e2f2e6;    /* 選択・やさしい案内（ミント） */
 
   /* 成長・完了 = セージ */
-  --color-sage: #8dae88;
-  --color-sage-deep: #4b6e4d;     /* 文字色 */
-  --color-sage-tint: #e8f0e3;     /* 背景 */
+  --color-sage: #6fae86;
+  --color-sage-deep: #2f5d4c;     /* 文字色 */
+  --color-sage-tint: #e2f2e6;     /* 背景 */
 
-  /* 休んだ日・未完了 = ベージュ（赤は使わない） */
-  --color-beige: #efe7da;
-  --color-beige-deep: #d8cbba;
-  --color-yellow-tint: #fff6dc;   /* 希望の根拠カード */
-  --color-lavender-tint: #eee7f8; /* 夜のカード */
+  /* 休んだ日・未完了 = 淡いグレージュ（赤は使わない） */
+  --color-beige: #e8ede4;
+  --color-beige-deep: #c4d0c4;
+  --color-yellow-tint: #f3eee0;   /* 希望の根拠カード（サンド） */
+  --color-lavender-tint: #e9e5f6; /* 夜のカード */
   --color-lavender-deep: #5e4e80;
 
-  /* 夜明けのグラデーション（上部ヘッダー） */
-  --color-dawn-peach: #ffe0cc;
-  --color-dawn-yellow: #fff1cc;
-  --color-dawn-lavender: #e8e0f4;
+  /* ヘッダーのグラデーション（朝のミント） */
+  --color-dawn-peach: #dcefe3;
+  --color-dawn-yellow: #eef5e8;
+  --color-dawn-lavender: #f4f6ee;
 
   /* 状態色（danger も赤ではなく、やわらかいアンバー） */
-  --color-success: #4b6e4d;
+  --color-success: #2f5d4c;
   --color-danger: #8a5a28;
-  --color-danger-soft: #ffefd0;
+  --color-danger-soft: #fdf0d3;
 
   /* ルーティンのカテゴリ色（main=強調 / soft=淡色背景）。文字は deep を使う */
-  --color-exercise: #5f9f86;
-  --color-exercise-soft: #e1f1ea;
+  --color-exercise: #5e9c7c;
+  --color-exercise-soft: #e2f2e6;
   --color-meditation: #5b9f9b;
-  --color-meditation-soft: #e0f0ee;
-  --color-reading: #c98a2e;
-  --color-reading-soft: #fdf0d3;
+  --color-meditation-soft: #def0ee;
+  --color-reading: #b8944a;
+  --color-reading-soft: #f3eee0;
   --color-planning: #7d6fb3;
-  --color-planning-soft: #ebe7f7;
+  --color-planning-soft: #e9e5f6;
 
   /* 形 */
   --radius-card: 1.75rem;
   --radius-hero: 2.25rem;
-  --shadow-card: 0 1px 2px rgb(120 90 60 / 0.04), 0 10px 28px rgb(120 90 60 / 0.08);
-  --shadow-cta: 0 8px 20px rgb(246 174 114 / 0.5);
-  --shadow-float: 0 12px 32px rgb(120 90 60 / 0.16);
+  --shadow-card: 0 1px 2px rgb(31 61 49 / 0.05), 0 10px 26px rgb(31 61 49 / 0.08);
+  --shadow-cta: 0 8px 20px rgb(47 93 76 / 0.32);
+  --shadow-float: 0 12px 30px rgb(31 61 49 / 0.16);
 
   /* モーション: ゆっくり穏やかに */
   --ease-calm: cubic-bezier(0.4, 0, 0.2, 1);
@@ -75,7 +76,7 @@
   .page { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); @apply md:pb-10; }
   .hero { @apply rounded-b-hero bg-linear-to-b from-dawn-peach via-dawn-yellow to-dawn-lavender px-6 pt-6 pb-14 text-ink md:px-8 md:pt-12 md:pb-24; }
   /* 縦を詰めたヘッダー（ルーティン画面など、1画面に収めたいとき） */
-  .hero-compact { @apply pt-5 pb-9 md:pt-10 md:pb-16; }
+  .hero-compact { @apply pt-4 pb-6 md:pt-10 md:pb-16; }
   .hero-compact .hero-title { @apply text-xl md:text-4xl; }
   .hero-compact .hero-lead { @apply mt-1 text-xs; }
   .hero-inner, .page-body { @apply mx-auto max-w-5xl; }
@@ -83,17 +84,19 @@
   .hero-lead { @apply mt-2 text-sm leading-relaxed text-ink-muted; }
   /* ヘッダーに重ねて表示する本体（カードがヘッダーに食い込む） */
   .page-body { @apply relative -mt-10 px-5 md:-mt-14 md:px-8; }
-  .page-body-tight { @apply -mt-6 md:-mt-10; }
+  .page-body-tight { @apply -mt-3 md:-mt-10; }
   /* 画像ヘッダー。画像が読み込めなくてもグラデーションで高さを保つ */
   .cover { @apply max-h-52 min-h-32 h-[22vh] overflow-hidden rounded-b-hero bg-linear-to-b from-dawn-peach via-dawn-yellow to-dawn-lavender md:h-[26vh]; }
 
   /* ---------- カード ---------- */
   .card { @apply rounded-card bg-card p-5 shadow-card md:p-6; }
+  /* ルーティンカード: カテゴリ色のごく淡い面（ミント・サンド・ラベンダー）で、一覧にリズムを出す */
+  .card-tone { background: color-mix(in srgb, var(--tone-soft) 55%, white); }
   .card-grid { @apply grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6; }
 
   /* ---------- ボタン ---------- */
   .btn { @apply inline-block cursor-pointer rounded-full border-0 px-5 py-3 text-center text-sm font-bold transition active:scale-95; }
-  .btn-primary { @apply bg-linear-to-br from-brand-2 to-brand text-ink shadow-cta; }
+  .btn-primary { @apply bg-linear-to-br from-brand-2 to-brand text-white shadow-cta; }
   /* ホームのヒーローなど、画面で唯一の主役ボタン */
   .btn-lg { @apply flex h-15 w-full items-center justify-center text-lg; }
   .btn-secondary { @apply bg-surface-muted text-ink-muted; }
@@ -118,10 +121,24 @@
   .topnav-link { @apply text-sm font-bold text-ink-muted transition hover:text-sage-deep; }
   .topnav-link-active { @apply text-sage-deep; }
   /* 下部タブ: 画面の端から少し浮かせた丸いバー（スマホ）。ホームバーの安全領域も避ける */
-  .tabbar { bottom: max(0.75rem, env(safe-area-inset-bottom)); @apply fixed inset-x-4 z-40 mx-auto flex max-w-md justify-between gap-1 rounded-full bg-card/90 p-1.5 shadow-float backdrop-blur-md md:hidden; }
-  .tab { @apply flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-0.5 rounded-full border-0 bg-transparent px-1 py-2 text-xs whitespace-nowrap text-ink-faint no-underline; }
+  .tabbar { bottom: max(0.75rem, env(safe-area-inset-bottom)); @apply fixed inset-x-3 z-40 mx-auto flex max-w-md items-center justify-between gap-0.5 rounded-full bg-card/90 px-1 py-1.5 shadow-float backdrop-blur-md md:hidden; }
+  .tab { @apply flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-0.5 rounded-full border-0 bg-transparent px-0.5 py-2 text-[11px] whitespace-nowrap text-ink-faint no-underline; }
   .tab svg { @apply size-5.5; }
   .tab-active { @apply bg-sage-tint font-bold text-sage-deep; }
+  /* 中央の主役ボタン（今日の一歩を始める = ルーティンへ）。タブより少し浮かせる */
+  .tab-plus { @apply -mt-6 grid size-14 flex-none place-items-center rounded-full border-4 border-canvas bg-brand text-white shadow-cta no-underline transition active:scale-95; }
+  .tab-plus svg { @apply size-6; }
+  /* 濃い緑のゴールカード（ホーム）。白文字・白い丸ボタン */
+  .goal-card { @apply flex items-center gap-3.5 rounded-3xl bg-linear-to-br from-brand to-brand-2 p-4 text-white no-underline shadow-cta; }
+  .goal-card-icon { @apply grid size-11 flex-none place-items-center rounded-full bg-white/20; }
+  .goal-card-icon svg { @apply size-6; }
+  .goal-card-go { @apply ml-auto grid size-10 flex-none place-items-center rounded-full bg-white text-brand; }
+  .goal-card-bar { @apply mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/25; }
+  .goal-card-bar > i { @apply block h-full rounded-full bg-white; }
+  /* パステルの機能タイル（ホーム） */
+  .tile { @apply flex min-h-32 flex-col rounded-3xl p-3 text-ink no-underline; }
+  .tile-icon { @apply grid size-9 place-items-center rounded-xl bg-white/75 text-brand; }
+  .tile-icon svg { @apply size-5; }
 
   /* ---------- 広告枠（shared/_ad_slot）。大きさは広告の標準サイズに合わせる。見た目は控えめに ---------- */
   .ad-slot { @apply relative mx-auto grid w-full place-items-center rounded-2xl border border-dashed border-beige-deep bg-surface-muted text-xs text-ink-faint; }
@@ -205,9 +222,9 @@
   .success-fresh .success-check path { animation: check-draw 0.6s 0.25s var(--ease-calm) both; }
   .card-celebrate { animation: card-lift 0.9s var(--ease-calm) both; }
   @keyframes success-pop {
-    0% { transform: scale(0.9); opacity: 0; box-shadow: 0 0 0 0 rgb(141 174 136 / 0.55); }
-    55% { transform: scale(1.04); opacity: 1; box-shadow: 0 0 0 16px rgb(141 174 136 / 0); }
-    100% { transform: none; box-shadow: 0 0 0 0 rgb(141 174 136 / 0); }
+    0% { transform: scale(0.9); opacity: 0; box-shadow: 0 0 0 0 rgb(111 174 134 / 0.55); }
+    55% { transform: scale(1.04); opacity: 1; box-shadow: 0 0 0 16px rgb(111 174 134 / 0); }
+    100% { transform: none; box-shadow: 0 0 0 0 rgb(111 174 134 / 0); }
   }
   @keyframes check-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @keyframes card-lift { 0% { transform: none; } 40% { transform: translateY(-4px) scale(1.01); } 100% { transform: none; } }
@@ -266,9 +283,9 @@
   .vision-done-fresh { animation: vision-done-pop 1s var(--ease-calm) both; }
   @keyframes check-bounce { 0% { transform: scale(0.6); } 55% { transform: scale(1.18); } 100% { transform: none; } }
   @keyframes vision-done-pop {
-    0% { transform: none; box-shadow: 0 0 0 0 rgb(141 174 136 / 0.5); }
-    40% { transform: translateY(-4px) scale(1.015); box-shadow: 0 0 0 14px rgb(141 174 136 / 0); }
-    100% { transform: none; box-shadow: 0 0 0 0 rgb(141 174 136 / 0); }
+    0% { transform: none; box-shadow: 0 0 0 0 rgb(111 174 134 / 0.5); }
+    40% { transform: translateY(-4px) scale(1.015); box-shadow: 0 0 0 14px rgb(111 174 134 / 0); }
+    100% { transform: none; box-shadow: 0 0 0 0 rgb(111 174 134 / 0); }
   }
 
   @media (prefers-reduced-motion: reduce) {

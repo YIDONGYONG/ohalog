@@ -1,6 +1,6 @@
 <%# ルーティン1件のカード。Turbo Stream で丸ごと差し替えられるよう id を持つ。locals: routine, today_log(任意), notice(任意) %>
 <% activity = routine.activity %>
-<section id="<%= dom_id(routine) %>" class="card !p-3.5 tone-<%= routine.category %> scroll-mt-4 <%= 'card-celebrate' if local_assigns[:fresh] %>">
+<section id="<%= dom_id(routine) %>" class="card card-tone !p-3 tone-<%= routine.category %> scroll-mt-4 <%= 'card-celebrate' if local_assigns[:fresh] %>">
   <div class="flex items-center gap-3">
     <div class="icon-circle"><%= render "routines/icon", category: routine.category %></div>
     <div class="min-w-0 flex-1">
@@ -11,7 +11,7 @@
   </div>
 
   <%# 進捗バー: 幅だけは動的な値なので style で渡す（色はトークン） %>
-  <div class="meter mt-2.5 !h-1.5"><i style="width: <%= routine.current_level * 100 / Routine::MAX_LEVEL %>%"></i></div>
+  <div class="meter mt-2 !h-1.5"><i style="width: <%= routine.current_level * 100 / Routine::MAX_LEVEL %>%"></i></div>
 
   <% if routine.recorded_today? %>
     <%# 記録済み。タイマーなら完了の輪(セージ色)を見せ、途中でやめた場合も「できた分」を認める %>
@@ -28,7 +28,7 @@
   <% else %>
     <% if local_assigns[:notice].present? %><p class="mt-2.5 rounded-2xl bg-amber-soft px-4 py-2 text-sm text-ink-body" role="status"><%= notice %></p><% end %>
     <%# タイマー(または「できた」)と「今日は休む」を1行にまとめ、4つのルーティンが1画面に収まるようにする %>
-    <div class="group/row mt-2.5 flex flex-wrap items-center gap-2">
+    <div class="group/row mt-2 flex flex-wrap items-center gap-2">
       <% if activity[:kind] == :timer %>
         <%= render "routines/ring_timer", routine: routine, seconds: routine.timer_seconds, pauseable: activity[:seconds] >= 300 %>
       <% else %>

@@ -8,6 +8,10 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
     <%= t("nav.goals") %>
   <% end %>
+  <%# 中央の主役ボタン: 今日の一歩を始める（ルーティンへ） %>
+  <%= link_to routines_path, class: "tab-plus", aria: { label: t("nav.start") } do %>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  <% end %>
   <%= link_to routines_path, class: ["tab", ("tab-active" if controller_name == "routines")] do %>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>
     <%= t("nav.routines") %>
