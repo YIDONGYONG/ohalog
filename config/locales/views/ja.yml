@@ -46,6 +46,14 @@ ja:
     label:
       email: メールアドレス
       password: パスワード
+  home_stats:
+    title: 今日までの歩み
+    mornings: 迎えた朝
+    clear_days: 今週のクリア日
+    level: レベル
+    badges: バッジ
+    unit_times: 回
+    unit_days: 日
   garden:
     title: 朝の庭
     next: "あと%{count}回の朝で「%{name}」になります。"

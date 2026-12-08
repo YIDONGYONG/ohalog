@@ -146,6 +146,12 @@
   .goal-card-bar { @apply mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/25; }
   .goal-card-bar > i { @apply block h-full rounded-full bg-white; }
   /* パステルの機能タイル（ホーム） */
+  /* 今日までの歩み（ホーム）: 丸いアイコン + ラベル + 数字の小さなカード */
+  .stat-card { @apply flex items-center gap-3 rounded-3xl bg-card p-3 text-ink shadow-card; }
+  .stat-icon { @apply grid size-10 flex-none place-items-center rounded-full; }
+  .stat-label { @apply block text-xs text-ink-muted; }
+  .stat-value { @apply block text-xl leading-tight font-bold text-ink; }
+  .stat-value small { @apply ml-0.5 text-xs font-semibold text-ink-muted; }
   .tile { @apply flex min-h-32 flex-col rounded-3xl p-3 text-ink no-underline; }
   .tile-icon { @apply grid size-9 place-items-center rounded-xl bg-white/75 text-brand; }
   .tile-icon svg { @apply size-5; }
