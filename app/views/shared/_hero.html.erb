@@ -1,6 +1,17 @@
-<%# 画面上部のグラデーションヘッダー。locals: title(必須), lead(任意), compact(任意。縦を詰めたい画面で true)。title は <br> を含められるので html_safe 済み文字列を渡す %>
-<header class="hero <%= 'hero-compact' if local_assigns[:compact] %>">
-  <div class="hero-inner">
+<%# 画面上部のグラデーションヘッダー。locals: title(必須), lead(任意), compact(任意。縦を詰めたい画面で true), art(任意。右下に山と湖のイラストを重ねる)。title は <br> を含められるので html_safe 済み文字列を渡す %>
+<header class="hero <%= 'hero-compact' if local_assigns[:compact] %> <%= 'hero-art' if local_assigns[:art] %>">
+  <% if local_assigns[:art] %>
+    <%# 朝の山と湖（自作SVG。色はトークン）。文字の邪魔にならないよう右下に置く %>
+    <svg viewBox="0 0 260 130" class="hero-art-svg" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+      <circle cx="196" cy="42" r="30" class="fill-sun" opacity="0.25"/>
+      <circle cx="196" cy="42" r="20" class="fill-sun"/>
+      <path d="M0 130V82L40 52L74 80L112 40L160 84L200 62L260 96V130Z" class="fill-ring-track"/>
+      <path d="M60 130V92L100 66L140 94L176 74L260 112V130Z" class="fill-sage" opacity="0.7"/>
+      <path d="M0 112C60 102 120 118 180 108C220 102 240 108 260 106V130H0Z" class="fill-sage-tint" opacity="0.9"/>
+      <path d="M0 122C70 114 140 126 260 118V130H0Z" class="fill-sage"/>
+    </svg>
+  <% end %>
+  <div class="hero-inner relative">
     <h1 class="hero-title"><%= title %></h1>
     <% if local_assigns[:lead].present? %><p class="hero-lead"><%= lead %></p><% end %>
   </div>
