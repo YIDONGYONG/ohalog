@@ -50,6 +50,22 @@
     <%# 先週の振り返り（レベルアップ・休み券・一段階軽くする提案）。ある時だけ表示 %>
     <%= render "weekly_reviews/notice", review: home.review, user: current_user if home.review %>
 
+    <%# 朝の庭の植物: 迎えた朝の数で育つ。休んでも戻らない %>
+    <% growth = GardenGrowth.new(home.total_mornings) %>
+    <section class="card rise flex items-center gap-4" aria-label="<%= t("garden.title") %>">
+      <div class="size-28 flex-none"><%= render "static_pages/plant", stage: growth.stage %></div>
+      <div class="min-w-0 space-y-1">
+        <p class="eyebrow"><%= t("garden.title") %></p>
+        <p class="text-lg font-bold text-ink"><%= t("garden.stages.#{growth.stage}.name") %></p>
+        <p class="text-sm leading-relaxed text-ink-muted"><%= t("garden.stages.#{growth.stage}.body") %></p>
+        <% if growth.last_stage? %>
+          <p class="text-xs text-sage-deep"><%= t("garden.last") %></p>
+        <% else %>
+          <p class="text-xs text-sage-deep"><%= t("garden.next", name: t("garden.stages.#{growth.next_stage}.name"), count: growth.mornings_to_next) %></p>
+        <% end %>
+      </div>
+    </section>
+
     <%# 積み上げた朝 %>
     <section class="card space-y-4">
       <div>

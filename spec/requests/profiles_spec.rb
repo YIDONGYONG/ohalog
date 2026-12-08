@@ -34,3 +34,13 @@ RSpec.describe "プロフィールのバッジ", type: :request do
     expect(response.body).to include("もらえました")
   end
 end
+
+RSpec.describe "ホームの朝の庭", type: :request do
+  it "迎えた朝の数に応じた植物の段階を表示する" do
+    post guest_login_path
+    get root_path
+    expect(response.body).to include("朝の庭")
+    expect(response.body).to match(/若葉|花/)
+    expect(response.body).to include("あと")
+  end
+end
