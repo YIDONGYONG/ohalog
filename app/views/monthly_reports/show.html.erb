@@ -1,0 +1,80 @@
+<%# 月間レポート: 回数・ルーティン別・苦手な曜日・前の月との比較・来月のヒント。効果は主張せず、記録だけを見せる %>
+<% report = @report %>
+<% weekdays = t(".weekdays") %>
+<div class="page">
+  <%= render "shared/hero", title: t(".title"), compact: true %>
+
+  <main class="page-body page-body-tight max-w-md space-y-4">
+    <%# 月の切り替え（未来の月へは進めない） %>
+    <nav class="card flex items-center justify-between !p-3" aria-label="月の切り替え">
+      <%= link_to "‹", monthly_report_path(month: report.previous_month.strftime("%Y-%m")), class: "btn btn-secondary !px-4", aria: { label: "前の月" } %>
+      <h2 class="text-lg font-bold text-ink"><%= l(report.month_start, format: t(".month_format")) %></h2>
+      <% if report.current_month? %>
+        <span class="btn btn-secondary !px-4 opacity-40" aria-hidden="true">›</span>
+      <% else %>
+        <%= link_to "›", monthly_report_path(month: report.next_month.strftime("%Y-%m")), class: "btn btn-secondary !px-4", aria: { label: "次の月" } %>
+      <% end %>
+    </nav>
+
+    <% if report.empty? %>
+      <section class="card card-amber"><p class="leading-relaxed text-ink"><%= t(".empty") %></p></section>
+    <% else %>
+      <section class="card space-y-4">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <p class="text-sm text-ink-muted"><%= t(".mornings") %></p>
+            <p class="text-sage-deep"><span class="text-5xl font-bold"><%= report.active_days %></span><span class="ml-1 text-lg"><%= t(".mornings_unit") %></span></p>
+          </div>
+          <div>
+            <p class="text-sm text-ink-muted"><%= t(".runs") %></p>
+            <p class="text-ink"><span class="text-5xl font-bold"><%= report.total_runs %></span><span class="ml-1 text-lg"><%= t(".runs_unit") %></span></p>
+          </div>
+        </div>
+        <p class="text-sm text-ink-muted"><%= t(".clear_days") %>：<b class="text-sage-deep"><%= report.clear_days %></b><%= t(".mornings_unit") %></p>
+      </section>
+
+      <section class="card space-y-3">
+        <p class="eyebrow"><%= t(".by_category") %></p>
+        <% max = [ report.runs_by_category.values.max, 1 ].max %>
+        <% report.runs_by_category.each do |category, count| %>
+          <div class="tone-<%= category %>">
+            <div class="flex justify-between text-sm"><span class="font-bold text-ink"><%= Routine::CATEGORY_LABELS[category] %></span><span class="text-ink-muted"><%= count %><%= t(".runs_unit") %></span></div>
+            <div class="meter mt-1 !h-2"><i style="width: <%= count * 100 / max %>%"></i></div>
+          </div>
+        <% end %>
+        <p class="text-sm text-ink-muted"><%= t(".top_category", name: Routine::CATEGORY_LABELS[report.top_category]) %></p>
+      </section>
+
+      <% change = report.active_days_change %>
+      <% if change %>
+        <section class="card card-yellow space-y-1">
+          <p class="eyebrow !text-ink-muted"><%= t(".change") %></p>
+          <p class="leading-relaxed text-ink">
+            <% if change.positive? %><%= t(".change_more", count: change) %>
+            <% elsif change.negative? %><%= t(".change_less", count: change.abs) %>
+            <% else %><%= t(".change_same") %><% end %>
+          </p>
+        </section>
+      <% end %>
+
+      <section class="card space-y-3 text-sm">
+        <% if report.hardest_weekday %>
+          <div><p class="eyebrow"><%= t(".hardest_weekday") %></p><p class="mt-1 leading-relaxed text-ink"><%= t(".hardest_weekday_body", day: weekdays[report.hardest_weekday]) %></p></div>
+        <% end %>
+        <% if report.average_minutes %>
+          <div class="flex justify-between"><span class="text-ink-muted"><%= t(".average") %></span><b class="text-ink"><%= t(".average_value", minutes: report.average_minutes) %></b></div>
+        <% end %>
+        <div class="flex justify-between"><span class="text-ink-muted"><%= t(".level_ups") %></span><b class="text-ink"><%= t(".level_ups_value", count: report.level_ups) %></b></div>
+      </section>
+    <% end %>
+
+    <section class="card card-lavender space-y-1">
+      <p class="eyebrow !text-lavender-deep"><%= t(".next") %></p>
+      <p class="leading-relaxed text-ink">
+        <%= t(".hint_#{report.next_hint}", day: (weekdays[report.hardest_weekday] if report.hardest_weekday)) %>
+      </p>
+    </section>
+
+    <p class="px-2 text-center text-xs text-ink-muted"><%= t(".note") %></p>
+  </main>
+</div>
