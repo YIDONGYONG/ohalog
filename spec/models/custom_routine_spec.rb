@@ -65,3 +65,31 @@ RSpec.describe CustomRoutine do
     expect(user.mornings_count).to eq(0)
   end
 end
+
+RSpec.describe CustomRoutine, "のやる曜日" do
+  let(:user) { User.create!(email: "wd@example.com", password: "password1", first_name: "a", last_name: "b") }
+
+  it "既定は毎日で、どの曜日でも active_on? が true" do
+    routine = user.custom_routines.create!(name: "水", icon: "leaf")
+    expect(routine.every_day?).to be true
+    expect(routine.active_on?(Date.new(2026, 12, 9))).to be true
+  end
+
+  it "選んだ曜日だけ active_on? が true（0=日曜）" do
+    routine = user.custom_routines.create!(name: "運動", icon: "walk", weekdays: %w[1 3])
+    expect(routine.weekdays).to eq [ 1, 3 ]
+    expect(routine.active_on?(Date.new(2026, 12, 7))).to be true  # 月曜
+    expect(routine.active_on?(Date.new(2026, 12, 8))).to be false # 火曜
+    expect(routine.every_day?).to be false
+  end
+
+  it "空欄や重複は取り除き、1つも選ばないと保存できない" do
+    routine = user.custom_routines.create!(name: "読む", icon: "pen", weekdays: [ "", "5", "5" ])
+    expect(routine.weekdays).to eq [ 5 ]
+    expect(user.custom_routines.build(name: "x", icon: "leaf", weekdays: [ "" ])).not_to be_valid
+  end
+
+  it "範囲外の曜日は保存できない" do
+    expect(user.custom_routines.build(name: "x", icon: "leaf", weekdays: [ 7 ])).not_to be_valid
+  end
+end

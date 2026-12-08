@@ -75,3 +75,22 @@ RSpec.describe "自分のルーティン", type: :request do
     expect(response.body).to include("水を飲む")
   end
 end
+
+RSpec.describe "自分のルーティンのやる曜日", type: :request do
+  let!(:user) { User.create!(email: "wd2@example.com", password: "password1", first_name: "a", last_name: "b") }
+
+  before { post login_path, params: { email: user.email, password: "password1" } }
+
+  it "曜日を指定して作れる" do
+    post custom_routines_path, params: { custom_routine: { name: "筋トレ", icon: "walk", weekdays: [ "", "1", "4" ] } }
+    expect(user.custom_routines.last.weekdays).to eq [ 1, 4 ]
+  end
+
+  it "やらない曜日は、チェックの代わりに「お休みの日」と表示する" do
+    travel_to Time.zone.local(2026, 12, 8, 9) do # 火曜
+      user.custom_routines.create!(name: "筋トレ", icon: "walk", weekdays: [ 1 ])
+      get routines_path
+      expect(response.body).to include("今日はお休みの日です").and include("月")
+    end
+  end
+end

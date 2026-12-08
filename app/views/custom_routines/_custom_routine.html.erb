@@ -5,6 +5,9 @@
     <div class="min-w-0 flex-1">
       <strong class="block truncate text-base leading-tight text-ink"><%= custom_routine.name %></strong>
       <% if custom_routine.minutes %><span class="block text-xs text-ink-muted"><%= t("custom_routines.minutes_label", count: custom_routine.minutes) %></span><% end %>
+      <% unless custom_routine.every_day? %>
+        <span class="block text-xs text-ink-muted"><%= custom_routine.weekdays.map { |wday| t("custom_routines.weekday_names")[wday] }.join("・") %></span>
+      <% end %>
     </div>
     <%= link_to t("custom_routines.edit"), edit_custom_routine_path(custom_routine), class: "text-sm font-bold text-ink-muted" %>
   </div>
@@ -15,6 +18,9 @@
         <p class="flex-1 text-sm font-bold"><%= t("custom_routines.done") %></p>
         <%= button_to t("custom_routines.undo"), uncheck_custom_routine_path(custom_routine), method: :delete, class: "text-xs font-bold text-sage-deep underline", form: { class: "contents" } %>
       </div>
+    <% elsif !custom_routine.active_on? %>
+      <%# やらない曜日: 責めずに「今日はお休み」と見せる（チェックは出さない） %>
+      <p class="rounded-2xl bg-surface-muted px-4 py-2 text-sm text-ink-muted" role="status"><%= t("custom_routines.rest_day") %></p>
     <% else %>
       <%= button_to t("custom_routines.check"), check_custom_routine_path(custom_routine), method: :post, class: "btn btn-tone w-full", form: { class: "contents" } %>
     <% end %>

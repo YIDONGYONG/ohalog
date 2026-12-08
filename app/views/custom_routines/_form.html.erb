@@ -28,6 +28,20 @@
     </div>
   </fieldset>
 
+  <fieldset>
+    <legend class="field-label"><%= t("custom_routines.form.weekdays") %></legend>
+    <%# 空のままでも送られるよう、空の値を1つ入れておく（全部外したときは検証エラーで知らせる） %>
+    <%= hidden_field_tag "custom_routine[weekdays][]", "", id: nil %>
+    <div class="grid grid-cols-7 gap-1.5">
+      <% CustomRoutine::WEEKDAYS.each do |wday| %>
+        <label class="cursor-pointer">
+          <%= check_box_tag "custom_routine[weekdays][]", wday, custom_routine.weekdays.include?(wday), id: "custom_routine_weekdays_#{wday}", class: "peer sr-only" %>
+          <span class="grid h-11 place-items-center rounded-xl border-2 border-transparent bg-surface-muted text-sm font-bold text-ink-muted peer-checked:border-brand peer-checked:bg-amber-soft peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40"><%= t("custom_routines.weekday_names")[wday] %></span>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+
   <div>
     <%= form.label :minutes, t("custom_routines.form.minutes"), class: "field-label" %>
     <%= form.number_field :minutes, min: CustomRoutine::MINUTES_RANGE.min, max: CustomRoutine::MINUTES_RANGE.max, placeholder: t("custom_routines.form.minutes_placeholder"), class: "field-input" %>
