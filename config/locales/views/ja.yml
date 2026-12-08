@@ -11,6 +11,7 @@ ja:
         name: 名前
         icon: アイコン
         minutes: 目安の時間
+        weekdays: やる曜日
       vision:
         title: タイトル
         content: 詳細
@@ -71,6 +72,8 @@ ja:
     check: できた
     rest: 今日は休む
   custom_routines:
+    weekday_names: [日, 月, 火, 水, 木, 金, 土]
+    rest_day: 今日はお休みの日です
     title: 自分のルーティン
     add: ＋ 自分のルーティンを追加
     new_title: ルーティンを追加
@@ -84,6 +87,7 @@ ja:
     limit_note: 作れるのは%{count}つまでです。
     note: 自分のルーティンは、基本の4つとは別です。レベルの判定には影響しません。
     form:
+      weekdays: やる曜日
       errors: "%{count}件のエラーがあるため保存できません"
       name: 名前
       name_placeholder: 例）水を1杯飲む
