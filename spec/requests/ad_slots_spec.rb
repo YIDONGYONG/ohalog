@@ -50,3 +50,29 @@ RSpec.describe "広告枠", type: :request do
     end
   end
 end
+
+RSpec.describe "広告なし（ad_free）", type: :request do
+  before do
+    post guest_login_path
+    Rails.configuration.x.ad_slots = true
+  end
+
+  after { Rails.configuration.x.ad_slots = false }
+
+  it "広告なしのユーザーには、有効でも広告枠を出さない" do
+    User.order(:created_at).last.update!(ad_free: true)
+    [ root_path, profile_path ].each do |path|
+      get path
+      expect(response.body).not_to include("ad-slot")
+    end
+  end
+
+  it "プロフィールに、未購入なら案内・購入済みなら利用中の表示を出す" do
+    get profile_path
+    expect(response.body).to include("広告を消す")
+
+    User.order(:created_at).last.update!(ad_free: true)
+    get profile_path
+    expect(response.body).to include("広告なしで利用中")
+  end
+end

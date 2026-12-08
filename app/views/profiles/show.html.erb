@@ -13,6 +13,18 @@
       </div>
     </section>
 
+    <%# 広告なし: 購入済みなら状態を表示、未購入なら案内。購入の仕組みは配信段階で接続するため、ボタンはまだ押せない %>
+    <section class="card space-y-3">
+      <% if current_user.ad_free? %>
+        <p class="eyebrow"><%= t(".ad_free.on_title") %></p>
+        <p class="text-sm leading-relaxed text-ink-muted"><%= t(".ad_free.on_body") %></p>
+      <% else %>
+        <p class="eyebrow"><%= t(".ad_free.title") %></p>
+        <p class="text-sm leading-relaxed text-ink-muted"><%= t(".ad_free.body") %></p>
+        <button type="button" class="btn btn-primary w-full opacity-60" disabled><%= t(".ad_free.soon") %></button>
+      <% end %>
+    </section>
+
     <section class="space-y-3">
       <%= button_to t(".logout"), logout_path, method: :delete, class: "btn btn-secondary w-full", form: { class: "contents" } %>
       <p class="text-center text-xs text-ink-muted"><%= t(".logout_note") %></p>
