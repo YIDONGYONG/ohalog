@@ -74,11 +74,16 @@
   /* ヘッダー(.hero/.cover) + 本体(.page-body) の縦積み。モバイルは下部タブ分の余白を確保 */
   .page { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); @apply md:pb-10; }
   .hero { @apply rounded-b-hero bg-linear-to-b from-dawn-peach via-dawn-yellow to-dawn-lavender px-6 pt-6 pb-14 text-ink md:px-8 md:pt-12 md:pb-24; }
+  /* 縦を詰めたヘッダー（ルーティン画面など、1画面に収めたいとき） */
+  .hero-compact { @apply pt-5 pb-9 md:pt-10 md:pb-16; }
+  .hero-compact .hero-title { @apply text-xl md:text-4xl; }
+  .hero-compact .hero-lead { @apply mt-1 text-xs; }
   .hero-inner, .page-body { @apply mx-auto max-w-5xl; }
   .hero-title { @apply text-2xl leading-normal font-bold tracking-tight md:text-5xl; }
   .hero-lead { @apply mt-2 text-sm leading-relaxed text-ink-muted; }
   /* ヘッダーに重ねて表示する本体（カードがヘッダーに食い込む） */
   .page-body { @apply relative -mt-10 px-5 md:-mt-14 md:px-8; }
+  .page-body-tight { @apply -mt-6 md:-mt-10; }
   /* 画像ヘッダー。画像が読み込めなくてもグラデーションで高さを保つ */
   .cover { @apply max-h-52 min-h-32 h-[22vh] overflow-hidden rounded-b-hero bg-linear-to-b from-dawn-peach via-dawn-yellow to-dawn-lavender md:h-[26vh]; }
 
@@ -168,7 +173,7 @@
 
   /* ---------- リングタイマー（空のリング → あんずで満ちる → 完了でセージ色） ---------- */
   /* .ring にすると Tailwind の ring ユーティリティ(1px の枠線)も当たるので、別名にする */
-  .timer-ring { @apply relative size-52; }
+  .timer-ring { @apply relative size-14 flex-none; }
   .ring-track { fill: none; stroke: var(--color-beige); stroke-width: 9; }
   .ring-grad-a { stop-color: var(--color-brand-3); }
   .ring-grad-b { stop-color: var(--color-brand); }

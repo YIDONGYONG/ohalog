@@ -1,5 +1,5 @@
-<%# 画面上部のグラデーションヘッダー。locals: title(必須), lead(任意)。title は <br> を含められるので html_safe 済み文字列を渡す %>
-<header class="hero">
+<%# 画面上部のグラデーションヘッダー。locals: title(必須), lead(任意), compact(任意。縦を詰めたい画面で true)。title は <br> を含められるので html_safe 済み文字列を渡す %>
+<header class="hero <%= 'hero-compact' if local_assigns[:compact] %>">
   <div class="hero-inner">
     <h1 class="hero-title"><%= title %></h1>
     <% if local_assigns[:lead].present? %><p class="hero-lead"><%= lead %></p><% end %>

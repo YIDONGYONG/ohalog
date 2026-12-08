@@ -1,10 +1,10 @@
 <%# ルーティン一覧: 4つのコアルーティンをカードで表示 %>
 <div class="page">
   <%= render "shared/hero",
-             title: safe_join(["ルーティン", tag.br, "小さな一歩を、ひとつずつ"]),
+             title: "ルーティン", compact: true,
              lead: safe_join(["これまでに迎えた朝 ", tag.span(current_user.mornings_count, id: "mornings_count", class: "font-bold"), "回。1週間に#{WeeklyReview::PROMOTE_CLEAR_DAYS}日、4つすべてできる週が#{WeeklyReview::PROMOTE_STREAK_WEEKS}週続くとレベルが上がります。"]) %>
 
-  <main class="page-body">
+  <main class="page-body page-body-tight">
     <%# 4つすべて達成したときのお祝い演出が、ここに差し込まれる %>
     <div id="celebration"></div>
 
@@ -15,7 +15,7 @@
       </div>
     <% end %>
 
-    <div class="card-grid !gap-2 md:!gap-3">
+    <div class="card-grid !gap-2.5 md:!gap-3">
       <% @routines.each do |routine| %>
         <%= render "routines/routine", routine: routine, today_log: @today_logs[routine.category] %>
       <% end %>
