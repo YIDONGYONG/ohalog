@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -29,6 +29,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_000000) do
     t.index ["user_id", "activity_key", "completed_at"], name: "idx_on_user_id_activity_key_completed_at_b38c9a0375"
     t.index ["user_id", "completed_at"], name: "index_activity_logs_on_user_id_and_completed_at"
     t.index ["user_id"], name: "index_activity_logs_on_user_id"
+  end
+
+  create_table "custom_routine_checks", force: :cascade do |t|
+    t.bigint "custom_routine_id", null: false
+    t.date "checked_on", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["custom_routine_id", "checked_on"], name: "idx_on_custom_routine_id_checked_on_cd0535858a", unique: true
+    t.index ["custom_routine_id"], name: "index_custom_routine_checks_on_custom_routine_id"
+  end
+
+  create_table "custom_routines", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "name", null: false
+    t.string "icon", null: false
+    t.integer "minutes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_custom_routines_on_user_id"
   end
 
   create_table "routine_logs", force: :cascade do |t|
@@ -97,6 +116,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_000000) do
   end
 
   add_foreign_key "activity_logs", "users"
+  add_foreign_key "custom_routine_checks", "custom_routines"
+  add_foreign_key "custom_routines", "users"
   add_foreign_key "routine_logs", "routines"
   add_foreign_key "routines", "users"
   add_foreign_key "visions", "users"

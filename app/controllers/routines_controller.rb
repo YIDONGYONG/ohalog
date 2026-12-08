@@ -7,6 +7,8 @@ class RoutinesController < ApplicationController
     @routines = current_user.routines.order(:category)
     @missing_categories = Routine.categories.keys - @routines.map(&:category)
     @today_logs = ActivityLog.where(user: current_user).completed_on(Date.current).index_by(&:activity_key)
+    @custom_routines = current_user.custom_routines.in_order
+    @custom_checked_ids = CustomRoutineCheck.where(custom_routine: @custom_routines, checked_on: Date.current).pluck(:custom_routine_id)
   end
 
   # 4つのコアルーティンを Level 1 から一括で開始する

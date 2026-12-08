@@ -83,6 +83,13 @@ class MonthlyReport
     (seconds / 60.0).round(1)
   end
 
+  # 自分のルーティンごとの、この月にチェックした日数。[[ルーティン, 日数], ...]（基本の4つの集計には混ぜない）
+  def custom_routine_days
+    routines = @user.custom_routines.in_order.to_a
+    counts = CustomRoutineCheck.where(custom_routine_id: routines.map(&:id), checked_on: range).group(:custom_routine_id).count
+    routines.map { |routine| [ routine, counts[routine.id] || 0 ] }
+  end
+
   # この月にレベルが上がった回数
   def level_ups
     @user.weekly_reviews.where(outcome: :promoted, week_start: range).count

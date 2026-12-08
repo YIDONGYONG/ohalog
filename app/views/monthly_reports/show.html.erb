@@ -68,6 +68,15 @@
       </section>
     <% end %>
 
+    <% if report.custom_routine_days.any? %>
+      <section class="card space-y-2">
+        <p class="eyebrow"><%= t(".custom") %></p>
+        <% report.custom_routine_days.each do |routine, days| %>
+          <div class="flex justify-between text-sm"><span class="font-bold text-ink"><%= routine.name %></span><span class="text-ink-muted"><%= days %><%= t(".mornings_unit") %></span></div>
+        <% end %>
+      </section>
+    <% end %>
+
     <section class="card card-lavender space-y-1">
       <p class="eyebrow !text-lavender-deep"><%= t(".next") %></p>
       <p class="leading-relaxed text-ink">

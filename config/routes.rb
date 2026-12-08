@@ -20,6 +20,13 @@ Rails.application.routes.draw do
       post :decline
     end
   end
+  # 自分のルーティン（基本の4つとは別）
+  resources :custom_routines, except: %i[index show] do
+    member do
+      post :check
+      delete :uncheck
+    end
+  end
   resources :routines, only: %i[index create] do
     member do
       post :complete

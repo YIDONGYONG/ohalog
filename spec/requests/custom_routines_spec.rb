@@ -1,0 +1,77 @@
+require "rails_helper"
+
+RSpec.describe "自分のルーティン", type: :request do
+  before { post guest_login_path }
+
+  let(:user) { User.order(:created_at).last }
+  let(:valid) { { custom_routine: { name: "水を飲む", icon: "water", minutes: 1 } } }
+
+  it "未ログインならログイン画面へ移動する" do
+    delete logout_path
+    get new_custom_routine_path
+    expect(response).to redirect_to(login_path)
+  end
+
+  it "作成するとルーティン画面に表示される" do
+    expect { post custom_routines_path, params: valid }.to change { user.custom_routines.count }.by(1)
+    follow_redirect!
+    expect(response.body).to include("追加しました")
+    expect(response.body).to include("水を飲む")
+    expect(response.body).not_to include("{checked")
+    expect(response.body).to include("できた")
+    expect(response.body).to include("自分のルーティン")
+  end
+
+  it "入力が不正なら保存せずエラーを表示する" do
+    expect { post custom_routines_path, params: { custom_routine: { name: "", icon: "water" } } }
+      .not_to change(CustomRoutine, :count)
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(response.body).to include("名前")
+  end
+
+  it "上限を超えては作れない" do
+    CustomRoutine::MAX_PER_USER.times { post custom_routines_path, params: valid }
+    expect { post custom_routines_path, params: valid }.not_to change(CustomRoutine, :count)
+    get routines_path
+    expect(response.body).to include("つまでです")
+    expect(response.body).not_to include("＋ 自分のルーティンを追加")
+  end
+
+  it "更新と削除ができる" do
+    post custom_routines_path, params: valid
+    routine = user.custom_routines.last
+    patch custom_routine_path(routine), params: { custom_routine: { name: "散歩" } }
+    expect(routine.reload.name).to eq("散歩")
+    expect { delete custom_routine_path(routine) }.to change(CustomRoutine, :count).by(-1)
+  end
+
+  it "チェックと取り消しができる" do
+    post custom_routines_path, params: valid
+    routine = user.custom_routines.last
+    post check_custom_routine_path(routine)
+    expect(routine).to be_checked_on
+    get routines_path
+    expect(response.body).to include("今日できました")
+    delete uncheck_custom_routine_path(routine)
+    expect(routine).not_to be_checked_on
+  end
+
+  it "他のユーザーのルーティンは触れない" do
+    other = User.create!(email: "o@example.com", password: "password1", first_name: "a", last_name: "b")
+    routine = other.custom_routines.create!(name: "他人の", icon: "leaf")
+    patch custom_routine_path(routine), params: { custom_routine: { name: "乗っ取り" } }
+    expect(response).to have_http_status(:not_found)
+    expect(routine.reload.name).to eq("他人の")
+    expect { delete custom_routine_path(routine) }.not_to change(CustomRoutine, :count)
+    post check_custom_routine_path(routine)
+    expect(routine.checks.count).to eq(0)
+  end
+
+  it "月間レポートに、自分のルーティンの日数を別枠で表示する" do
+    post custom_routines_path, params: valid
+    post check_custom_routine_path(user.custom_routines.last)
+    get monthly_report_path
+    expect(response.body).to include("自分のルーティン")
+    expect(response.body).to include("水を飲む")
+  end
+end
