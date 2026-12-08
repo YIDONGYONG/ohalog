@@ -123,6 +123,13 @@
   .tab svg { @apply size-5.5; }
   .tab-active { @apply bg-sage-tint font-bold text-sage-deep; }
 
+  /* ---------- 広告枠（shared/_ad_slot）。大きさは広告の標準サイズに合わせる。見た目は控えめに ---------- */
+  .ad-slot { @apply relative mx-auto grid w-full place-items-center rounded-2xl border border-dashed border-beige-deep bg-surface-muted text-xs text-ink-faint; }
+  .ad-slot-rectangle { @apply h-62.5 max-w-75; }
+  .ad-slot-native { @apply h-25 max-w-80; }
+  .ad-slot-banner { @apply h-12.5 max-w-80; }
+  .ad-slot-label { @apply absolute top-1.5 left-3 text-[10px]; }
+
   /* ---------- プロフィール: 1行ずつのメニュー ---------- */
   .menu-row { @apply flex items-center gap-3 py-4 text-base font-bold text-ink no-underline; }
   .menu-row + .menu-row { @apply border-t border-line; }

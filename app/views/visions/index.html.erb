@@ -8,7 +8,11 @@
     <%= render "visions/progress", user: current_user %>
 
     <div id="visions" class="card-grid">
-      <%= render @visions %>
+      <%# 目標のカードを数件ごとに、広告枠を1つ挟む（見るだけの画面なので誤タップが起きにくい） %>
+      <% @visions.each.with_index(1) do |vision, i| %>
+        <%= render vision %>
+        <%= render "shared/ad_slot", size: :native if (i % Rails.configuration.x.ad_every_n_visions).zero? %>
+      <% end %>
     </div>
   </main>
 </div>
