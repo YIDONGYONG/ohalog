@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="icon" href="/icon.png" type="image/png">
+    <%# ホーム画面に追加・ストア配信（TWA）用。アプリらしく見せるための設定 %>
+    <link rel="manifest" href="<%= pwa_manifest_path %>">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <meta name="theme-color" content="#fbf6ec">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%# スタイルは Tailwind に一本化（トークンと部品は app/assets/tailwind/application.css） %>

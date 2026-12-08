@@ -37,10 +37,17 @@ ja:
     label:
       email: メールアドレス
       password: パスワード
+  profiles:
+    show:
+      title: プロフィール
+      guest_note: ゲストとして体験中です。記録は約1日で消えます。
+      logout: ログアウト
+      logout_note: ログアウトすると、ログイン画面に戻ります。
   nav:
     home: 今日
     goals: 目標
     routines: ルーティン
+    profile: プロフィール
     login: ログイン
     register: ユーザー登録
     logout: ログアウト
