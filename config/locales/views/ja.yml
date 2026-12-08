@@ -37,12 +37,24 @@ ja:
     label:
       email: メールアドレス
       password: パスワード
+  badges:
+    first_morning: { name: はじめての朝, hint: はじめて1つ達成する }
+    mornings_10: { name: 10回目の朝, hint: 迎えた朝が10回になる }
+    mornings_30: { name: 30回目の朝, hint: 迎えた朝が30回になる }
+    mornings_100: { name: 100回目の朝, hint: 迎えた朝が100回になる }
+    all_four: { name: 4つそろった朝, hint: 1日で4つすべて達成する }
+    comeback: { name: また始めた朝, hint: 数日休んだあと、また達成する }
+    level_2: { name: レベル2に到達, hint: レベル2に進む }
+    level_5: { name: レベル5に到達, hint: レベル5に進む }
+    vision_achieved: { name: 目標をひとつ叶えた, hint: 目標を達成にする }
   profiles:
     show:
       title: プロフィール
       guest_note: ゲストとして体験中です。記録は約1日で消えます。
       logout: ログアウト
       logout_note: ログアウトすると、ログイン画面に戻ります。
+      badges_title: バッジ
+      badges_note: 休んでも、もらったバッジは消えません。
       ad_free:
         title: 広告を消す
         body: 広告なしで、すっきりした画面で使えます。購入の受付は準備中です。

@@ -24,3 +24,13 @@ RSpec.describe "PWA マニフェスト", type: :request do
     expect(json["icons"].map { |i| i["sizes"] }).to include("192x192", "512x512")
   end
 end
+
+RSpec.describe "プロフィールのバッジ", type: :request do
+  it "もらえた数と、バッジ名を表示する" do
+    post guest_login_path
+    get profile_path
+    expect(response.body).to include("バッジ")
+    expect(response.body).to include("はじめての朝")
+    expect(response.body).to include("もらえました")
+  end
+end

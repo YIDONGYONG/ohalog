@@ -130,6 +130,15 @@
   .ad-slot-banner { @apply h-12.5 max-w-80; }
   .ad-slot-label { @apply absolute top-1.5 left-3 text-[10px]; }
 
+  /* ---------- バッジ（プロフィール）。もらえたものは色つき、まだのものは淡く条件を見せる ---------- */
+  .badge-grid { @apply grid grid-cols-3 gap-3; }
+  .badge-item { @apply flex flex-col items-center gap-1.5 text-center; }
+  .badge-medal { @apply grid size-14 place-items-center rounded-full bg-linear-to-br from-amber-soft to-dawn-peach text-brand; }
+  .badge-medal svg { @apply size-7; }
+  .badge-locked .badge-medal { @apply bg-surface-muted text-beige-deep; }
+  .badge-name { @apply text-xs leading-tight font-bold text-ink; }
+  .badge-locked .badge-name { @apply font-medium text-ink-faint; }
+
   /* ---------- プロフィール: 1行ずつのメニュー ---------- */
   .menu-row { @apply flex items-center gap-3 py-4 text-base font-bold text-ink no-underline; }
   .menu-row + .menu-row { @apply border-t border-line; }
