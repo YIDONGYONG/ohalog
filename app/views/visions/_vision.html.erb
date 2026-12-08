@@ -1,7 +1,7 @@
 <%# ビジョン1件分のカード。左のまるいチェックで達成を記録・取り消し、編集・削除・最優先は右上の「⋯」メニューから %>
 <%# locals: vision(必須), just_achieved(任意。いま達成した直後だけ true にして、お祝いの動きを見せる) %>
 <% fresh = local_assigns[:just_achieved] && vision.achieved? %>
-<section id="<%= dom_id vision %>" class="card <%= 'vision-done' if vision.achieved? %> <%= 'vision-done-fresh' if fresh %>">
+<section id="<%= dom_id vision %>" class="card <%= 'vision-done' if vision.achieved? %> <%= 'card-vision' if vision.top_priority? && !vision.achieved? %> <%= 'vision-done-fresh' if fresh %>">
   <div class="flex items-start gap-3">
     <%# 達成チェック。色だけに頼らず、チェックの形と aria-label でも状態を伝える %>
     <div class="vision-check-wrap">

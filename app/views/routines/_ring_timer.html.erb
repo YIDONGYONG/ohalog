@@ -11,11 +11,12 @@
 
   <div class="timer-ring" data-ring-timer-target="face">
     <svg viewBox="0 0 120 120" class="size-full" aria-hidden="true">
+      <defs><linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="ring-grad-a"/><stop offset="1" class="ring-grad-b"/></linearGradient></defs>
       <circle class="ring-track" cx="60" cy="60" r="54"/>
       <circle class="ring-progress" cx="60" cy="60" r="54" data-ring-timer-target="ring"/>
     </svg>
     <div class="ring-label">
-      <span class="text-4xl font-bold text-ink tabular-nums" data-ring-timer-target="remaining"><%= seconds < 60 ? seconds : format("%d:%02d", seconds / 60, seconds % 60) %></span>
+      <span class="text-5xl font-extrabold tracking-tight text-ink tabular-nums" data-ring-timer-target="remaining"><%= seconds < 60 ? seconds : format("%d:%02d", seconds / 60, seconds % 60) %></span>
       <span class="text-xs text-ink-muted"><span data-ring-timer-target="percent">0</span>%</span>
     </div>
   </div>

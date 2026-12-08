@@ -80,7 +80,7 @@
   /* ヘッダーに重ねて表示する本体（カードがヘッダーに食い込む） */
   .page-body { @apply relative -mt-10 px-5 md:-mt-14 md:px-8; }
   /* 画像ヘッダー。画像が読み込めなくてもグラデーションで高さを保つ */
-  .cover { @apply max-h-88 min-h-44 h-[35vh] overflow-hidden rounded-b-hero bg-linear-to-b from-dawn-peach via-dawn-yellow to-dawn-lavender md:h-[30vh]; }
+  .cover { @apply max-h-52 min-h-32 h-[22vh] overflow-hidden rounded-b-hero bg-linear-to-b from-dawn-peach via-dawn-yellow to-dawn-lavender md:h-[26vh]; }
 
   /* ---------- カード ---------- */
   .card { @apply rounded-card bg-card p-5 shadow-card md:p-6; }
@@ -129,14 +129,16 @@
   .tone-reading { --tone: var(--color-reading); --tone-soft: var(--color-reading-soft); }
   .tone-planning { --tone: var(--color-planning); --tone-soft: var(--color-planning-soft); }
   .badge { background: var(--tone-soft); @apply text-ink; @apply rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap; }
-  .icon-circle { background: var(--tone-soft); color: var(--tone); @apply grid size-14 flex-none place-items-center rounded-full; }
+  .icon-circle { background: var(--tone-soft); color: var(--tone); @apply grid size-13 flex-none place-items-center rounded-2xl; }
   .icon-circle svg { @apply size-7; }
   .meter { background: var(--tone-soft); @apply h-2 overflow-hidden rounded-full; }
-  .meter > i { background: var(--tone); @apply block h-full rounded-full; }
+  .meter > i { background: linear-gradient(90deg, var(--tone), var(--tone-soft)); @apply block h-full rounded-full; }
 
   /* ---------- 新デザイン（新しい夜明け）: やさしい面のカード ---------- */
   .card-amber { @apply bg-amber-soft shadow-none; }
   .card-yellow { @apply bg-yellow-tint shadow-none; }
+  /* 最優先の目標: 夜明け色のやわらかいグラデーション */
+  .card-vision { @apply bg-linear-to-br from-yellow-tint to-dawn-peach shadow-none; }
   .card-lavender { @apply bg-lavender-tint shadow-none; }
   .eyebrow { @apply text-sm font-medium text-sage-deep; }
 
@@ -166,9 +168,11 @@
 
   /* ---------- リングタイマー（空のリング → あんずで満ちる → 完了でセージ色） ---------- */
   /* .ring にすると Tailwind の ring ユーティリティ(1px の枠線)も当たるので、別名にする */
-  .timer-ring { @apply relative size-44; }
+  .timer-ring { @apply relative size-52; }
   .ring-track { fill: none; stroke: var(--color-beige); stroke-width: 9; }
-  .ring-progress { fill: none; stroke: var(--color-brand); stroke-width: 9; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 0.25s linear, stroke 1s var(--ease-calm); }
+  .ring-grad-a { stop-color: var(--color-brand-3); }
+  .ring-grad-b { stop-color: var(--color-brand); }
+  .ring-progress { fill: none; stroke: url(#ring-grad); stroke-width: 9; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 0.25s linear, stroke 1s var(--ease-calm); }
   .ring-done .ring-progress { stroke: var(--color-sage); }
   .ring-label { @apply absolute inset-0 flex flex-col items-center justify-center; }
   @media (prefers-reduced-motion: reduce) { .ring-progress { transition: none; } }
