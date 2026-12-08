@@ -65,6 +65,11 @@ ja:
       tree:
         name: 木
         body: しっかりした木になりました。
+  routines:
+    level_short: "レベル %{level} / %{max}"
+    done_today: 今日できました
+    check: できた
+    rest: 今日は休む
   custom_routines:
     title: 自分のルーティン
     add: ＋ 自分のルーティンを追加

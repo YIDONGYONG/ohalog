@@ -92,6 +92,10 @@
   .card { @apply rounded-card bg-card p-5 shadow-card md:p-6; }
   /* ルーティンカード: カテゴリ色のごく淡い面（ミント・サンド・ラベンダー）で、一覧にリズムを出す */
   .card-tone { background: color-mix(in srgb, var(--tone-soft) 55%, white); }
+  /* ルーティンの2列カード（円形リング + イラスト）。リングの中央にイラスト、下に名前・目標・ボタン */
+  .routine-card { background: color-mix(in srgb, var(--tone-soft) 55%, white); @apply flex min-w-0 scroll-mt-4 flex-col items-center rounded-3xl p-3 text-center shadow-card; }
+  .timer-ring.timer-ring-lg { @apply size-28; }
+  .routine-art { @apply size-16 object-contain; }
   .card-grid { @apply grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6; }
 
   /* ---------- ボタン ---------- */

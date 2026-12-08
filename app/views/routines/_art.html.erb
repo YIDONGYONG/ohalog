@@ -1,0 +1,3 @@
+<%# ルーティンのイラスト（リングの中央に置く）。locals: category %>
+<% art = { "exercise" => "running.png", "meditation" => "meditation.png", "reading" => "books.png", "planning" => "clipboard.png" } %>
+<%= image_tag art.fetch(category), alt: "", class: "routine-art", loading: "lazy", decoding: "async" %>
