@@ -107,6 +107,16 @@ ja:
       morning: 朝
       afternoon: 昼
       evening: 夜
+    presets_title: おすすめから選ぶ
+    presets:
+      water: 水を1杯飲む
+      window: 窓を開けて空気を入れ替える
+      breakfast: 朝ごはんを食べる
+      stretch: ストレッチをする
+      walk: 朝の散歩
+      sunlight: 朝日を浴びる
+      gratitude: 感謝を1つ書く
+      journal: 日記を1行書く
     weekday_names: [日, 月, 火, 水, 木, 金, 土]
     rest_day: 今日はお休みの日です
     title: 自分のルーティン

@@ -1,6 +1,17 @@
 <div class="page">
   <%= render "shared/hero", title: t("custom_routines.new_title"), compact: true %>
   <main class="page-body page-body-tight max-w-md space-y-4">
+    <%# おすすめの習慣: 押すと名前・アイコン・時間が入る（そのあと自由に直せる） %>
+    <section class="card space-y-3" aria-labelledby="presets-title">
+      <h2 id="presets-title" class="field-label !mb-0"><%= t("custom_routines.presets_title") %></h2>
+      <div class="flex flex-wrap gap-2">
+        <% CustomRoutine::PRESETS.each_key do |key| %>
+          <%= link_to t("custom_routines.presets.#{key}"), new_custom_routine_path(preset: key),
+                      class: ["rounded-full border-2 px-3.5 py-2.5 text-sm font-bold no-underline", params[:preset] == key ? "border-brand bg-amber-soft text-ink" : "border-transparent bg-surface-muted text-ink-body"] %>
+        <% end %>
+      </div>
+    </section>
+
     <%= render "form", custom_routine: @custom_routine %>
     <%= link_to t("custom_routines.back"), routines_path, class: "btn btn-secondary block" %>
   </main>

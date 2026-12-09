@@ -12,6 +12,19 @@ class CustomRoutine < ApplicationRecord
   # 時間帯の目安（表示だけで、時刻の判定には使わない）
   TIMES_OF_DAY = %w[anytime morning afternoon evening].freeze
 
+  # おすすめの習慣（作成画面でワンタップで入力できる）。名前は locale の custom_routines.presets.<key>
+  # 朝に人気の習慣を、アイコン・目安の時間・時間帯と一緒に持つ
+  PRESETS = {
+    "water"     => { icon: "water", minutes: 1,  time_of_day: "morning" },
+    "window"    => { icon: "leaf",  minutes: 1,  time_of_day: "morning" },
+    "breakfast" => { icon: "heart", minutes: 10, time_of_day: "morning" },
+    "stretch"   => { icon: "walk",  minutes: 5,  time_of_day: "morning" },
+    "walk"      => { icon: "walk",  minutes: 15, time_of_day: "morning" },
+    "sunlight"  => { icon: "star",  minutes: 5,  time_of_day: "morning" },
+    "gratitude" => { icon: "heart", minutes: 2,  time_of_day: "morning" },
+    "journal"   => { icon: "pen",   minutes: 3,  time_of_day: "evening" }
+  }.freeze
+
   belongs_to :user
   has_many :checks, class_name: "CustomRoutineCheck", dependent: :destroy
 
