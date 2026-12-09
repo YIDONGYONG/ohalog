@@ -52,3 +52,16 @@ RSpec.describe "ホームの今日までの歩み", type: :request do
     expect(response.body).to include("レベル").and include("バッジ")
   end
 end
+
+RSpec.describe "はじめての方への案内", type: :request do
+  it "ルーティンを始める前だけ表示し、始めたら消える" do
+    user = User.create!(email: "welcome@example.com", password: "password1", first_name: "a", last_name: "b")
+    post login_path, params: { email: user.email, password: "password1" }
+    get root_path
+    expect(response.body).to include("はじめての方へ").and include("休んでも大丈夫")
+
+    post routines_path
+    get root_path
+    expect(response.body).not_to include("はじめての方へ")
+  end
+end
