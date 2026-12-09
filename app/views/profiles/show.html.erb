@@ -41,6 +41,28 @@
       <p class="text-xs text-ink-muted"><%= t(".badges_note") %></p>
     </section>
 
+    <%# 朝の通知: 起きる時間に「今日の一歩」を知らせる。通知の鍵が設定されている環境だけ表示 %>
+    <% if PushSender.configured? %>
+      <section class="card space-y-3" data-controller="push" data-push-public-key-value="<%= PushSender.public_key %>"
+               data-push-on="<%= t("reminders.state.on") %>" data-push-off="<%= t("reminders.state.off") %>"
+               data-push-denied="<%= t("reminders.state.denied") %>" data-push-unsupported="<%= t("reminders.state.unsupported") %>"
+               data-push-error="<%= t("reminders.state.error") %>"
+               data-push-enable-label="<%= t("reminders.enable") %>" data-push-disable-label="<%= t("reminders.disable") %>">
+        <p class="eyebrow"><%= t("reminders.title") %></p>
+        <p class="text-sm leading-relaxed text-ink-muted"><%= t("reminders.body") %></p>
+        <%= form_with url: reminder_path, method: :patch, class: "flex items-end gap-2" do |form| %>
+          <div class="flex-1">
+            <%= form.label :wake_time, t("reminders.wake_time"), class: "field-label" %>
+            <%= form.time_field :wake_time, value: current_user.wake_time, class: "input" %>
+          </div>
+          <%= form.submit t("reminders.save"), class: "btn btn-primary" %>
+        <% end %>
+        <p class="text-xs text-ink-muted" data-push-target="status" role="status"></p>
+        <button type="button" class="btn btn-secondary w-full" data-push-target="button" data-action="push#toggle"><%= t("reminders.enable") %></button>
+        <p class="text-xs text-ink-muted"><%= t("reminders.note") %></p>
+      </section>
+    <% end %>
+
     <%# 広告なし: 購入済みなら状態を表示、未購入なら案内。購入の仕組みは配信段階で接続するため、ボタンはまだ押せない %>
     <section class="card space-y-3">
       <% if current_user.ad_free? %>

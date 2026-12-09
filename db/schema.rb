@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_160000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_170000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -56,6 +56,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_160000) do
     t.index ["user_id"], name: "index_custom_routines_on_user_id"
   end
 
+  create_table "push_subscriptions", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.text "endpoint", null: false
+    t.string "p256dh", null: false
+    t.string "auth", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["endpoint"], name: "index_push_subscriptions_on_endpoint", unique: true
+    t.index ["user_id"], name: "index_push_subscriptions_on_user_id"
+  end
+
   create_table "routine_logs", force: :cascade do |t|
     t.bigint "routine_id", null: false
     t.date "recorded_on", null: false
@@ -90,6 +101,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_160000) do
     t.date "rest_tickets_refilled_on"
     t.boolean "guest", default: false, null: false
     t.boolean "ad_free", default: false, null: false
+    t.integer "wake_minutes"
+    t.date "reminded_on"
+    t.date "followed_up_on"
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
@@ -124,6 +138,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_160000) do
   add_foreign_key "activity_logs", "users"
   add_foreign_key "custom_routine_checks", "custom_routines"
   add_foreign_key "custom_routines", "users"
+  add_foreign_key "push_subscriptions", "users"
   add_foreign_key "routine_logs", "routines"
   add_foreign_key "routines", "users"
   add_foreign_key "visions", "users"

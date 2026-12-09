@@ -3,6 +3,18 @@
 self.addEventListener("install", () => self.skipWaiting())
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()))
 
+// サーバーからの通知（起きる時間のお知らせ）。アプリを閉じていても届く
+self.addEventListener("push", (event) => {
+  const data = event.data ? event.data.json() : {}
+  event.waitUntil(
+    self.registration.showNotification(data.title || "おはログ", {
+      body: data.body || "",
+      icon: "/icon-192.png",
+      data: { path: data.path || "/routines" }
+    })
+  )
+})
+
 self.addEventListener("notificationclick", (event) => {
   event.notification.close()
   const path = event.notification.data?.path || "/routines"

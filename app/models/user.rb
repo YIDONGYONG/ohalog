@@ -8,6 +8,7 @@ class User < ApplicationRecord
   has_many :activity_logs, dependent: :destroy
   has_many :weekly_reviews, dependent: :destroy
   has_many :custom_routines, dependent: :destroy
+  has_many :push_subscriptions, dependent: :destroy
   validates :level, inclusion: { in: 1..Routine::MAX_LEVEL }
   validates :rest_tickets, numericality: { greater_than_or_equal_to: 0 }
 
@@ -30,6 +31,9 @@ class User < ApplicationRecord
   end
 
   # これまでに迎えた朝の数（1日でも達成があれば1回。休んでも減らない）
+  # 起きる時間を "07:30" の形で返す（未設定なら nil）
+  def wake_time = wake_minutes && format("%02d:%02d", *wake_minutes.divmod(60))
+
   def mornings_count = routine_logs.where(achieved: true).distinct.count(:recorded_on)
 
   # 4つのルーティンを、今日すべて達成したか（お祝いの演出に使う）
