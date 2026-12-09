@@ -3,7 +3,7 @@ class CustomRoutinesController < ApplicationController
   before_action :set_custom_routine, only: %i[edit update destroy check uncheck move]
 
   def new
-    @custom_routine = current_user.custom_routines.build(icon: CustomRoutine::ICONS.first)
+    @custom_routine = current_user.custom_routines.build(new_defaults)
   end
 
   def create
@@ -49,6 +49,14 @@ class CustomRoutinesController < ApplicationController
   end
 
   private
+
+  # 作成画面の初期値。おすすめを選んだとき(?preset=water)は、その内容を入れておく。知らないキーは無視する
+  def new_defaults
+    preset = CustomRoutine::PRESETS[params[:preset].to_s]
+    return { icon: CustomRoutine::ICONS.first } unless preset
+
+    preset.merge(name: t("custom_routines.presets.#{params[:preset]}"))
+  end
 
   # 他のユーザーのルーティンは触れない（current_user の中からだけ探す）
   def set_custom_routine

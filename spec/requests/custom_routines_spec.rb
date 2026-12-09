@@ -123,3 +123,33 @@ RSpec.describe "自分のルーティンの並べ替え", type: :request do
     expect(user.custom_routines.find_by(name: "夜の読書").time_of_day).to eq "evening"
   end
 end
+
+RSpec.describe "自分のルーティンのおすすめ", type: :request do
+  let!(:user) { User.create!(email: "ps@example.com", password: "password1", first_name: "a", last_name: "b") }
+
+  before { post login_path, params: { email: user.email, password: "password1" } }
+
+  it "作成画面におすすめの一覧を表示する" do
+    get new_custom_routine_path
+    expect(response.body).to include("おすすめから選ぶ").and include("水を1杯飲む").and include("朝の散歩")
+  end
+
+  it "おすすめを選ぶと、名前・目安の時間・時間帯が入った状態で開く" do
+    get new_custom_routine_path(preset: "walk")
+    expect(response.body).to include('value="朝の散歩"').and include('value="15"')
+    expect(response.body).to match(/checked="checked"[^>]*value="morning"|value="morning"[^>]*checked="checked"/)
+  end
+
+  it "知らないおすすめのキーは無視して、空の作成画面を開く" do
+    get new_custom_routine_path(preset: "nope")
+    expect(response).to have_http_status(:ok)
+    expect(response.body).not_to include('value="朝の散歩"')
+  end
+
+  it "全おすすめが、そのまま保存できる内容になっている" do
+    CustomRoutine::PRESETS.each_key do |key|
+      routine = user.custom_routines.build(CustomRoutine::PRESETS[key].merge(name: I18n.t("custom_routines.presets.#{key}")))
+      expect(routine).to be_valid, "#{key}: #{routine.errors.full_messages}"
+    end
+  end
+end
