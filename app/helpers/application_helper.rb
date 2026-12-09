@@ -11,6 +11,20 @@ module ApplicationHelper
     Rails.configuration.x.ad_slots && !current_user&.ad_free?
   end
 
+  # 「今日・目標・ルーティン・プロフィール」の4画面は、一番上と一番下に広告枠を置く（ログイン中のみ）
+  def ad_frame_page?
+    return false unless logged_in?
+
+    case controller_name
+    when "static_pages", "profiles" then true
+    when "visions", "routines" then action_name == "index"
+    else false
+    end
+  end
+
+  # 一番下の広告の大きさ。プロフィールは操作の少ない画面なので、大きい広告にする
+  def bottom_ad_size = controller_name == "profiles" ? :rectangle : :banner
+
   # フラッシュの種類を、.toast のバリアント(CSSクラス)に変換する。未知の種類は成功扱い
   def flash_class(message_type)
     { "notice" => "toast-success", "alert" => "toast-error" }.fetch(message_type.to_s, "toast-success")

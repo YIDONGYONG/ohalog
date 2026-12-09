@@ -20,33 +20,48 @@ RSpec.describe "広告枠", type: :request do
     end
   end
 
-  it "有効のときは、ホームとプロフィールに出す" do
+  it "有効のときは、今日・目標・ルーティン・プロフィールの一番上と一番下に出す" do
     with_ad_slots(true) do
-      [ root_path, profile_path ].each do |path|
+      [ root_path, visions_path, routines_path, profile_path ].each do |path|
         get path
-        expect(response.body).to include("ad-slot")
+        body = response.body
+        expect(body.scan("ad-frame-top").size).to eq(1), path
+        expect(body.scan("ad-frame-bottom").size).to eq(1), path
+        expect(body.index("ad-frame-top")).to be < body.index("<main")
+        expect(body.index("ad-frame-bottom")).to be > body.index("</main>")
       end
     end
   end
 
-  it "有効のときは、目標が規定の件数に達すると一覧の途中に出す（足りない間は出さない）" do
+  it "プロフィールの一番下は大きい広告、ほかは小さい広告にする" do
+    with_ad_slots(true) do
+      get profile_path
+      expect(response.body).to include("ad-slot-rectangle")
+      get routines_path
+      expect(response.body).not_to include("ad-slot-rectangle")
+    end
+  end
+
+  it "ログインしていない画面（紹介・ログイン）には出さない" do
+    delete logout_path
+    with_ad_slots(true) do
+      get root_path
+      expect(response.body).not_to include("ad-slot")
+    end
+  end
+
+  it "有効のときは、目標が規定の件数に達すると、上下の広告に加えて一覧の途中にも出す" do
     user = User.order(:created_at).last
     with_ad_slots(true) do
+      # 一番上と一番下の2枠は常にある。途中の広告は、規定の件数に達してから増える
       get visions_path
-      expect(response.body).not_to include("ad-slot") if user.visions.count < Rails.configuration.x.ad_every_n_visions
+      before_count = response.body.scan('class="ad-slot ').size
 
-      (Rails.configuration.x.ad_every_n_visions - user.visions.count).times do |i|
+      (Rails.configuration.x.ad_every_n_visions - user.visions.count).clamp(0, nil).times do |i|
         user.visions.create!(title: "追加の目標#{i}", content: "テスト用", target_date: Date.current + 30)
       end
       get visions_path
-      expect(response.body).to include("ad-slot")
-    end
-  end
-
-  it "有効でも、ルーティン画面（タイマーとボタンの画面）には出さない" do
-    with_ad_slots(true) do
-      get routines_path
-      expect(response.body).not_to include("ad-slot")
+      expect(response.body.scan('class="ad-slot ').size).to be > before_count
     end
   end
 end
