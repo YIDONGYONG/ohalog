@@ -1,5 +1,5 @@
 <%# 自分のルーティン1件の2列カード（基本の4つと同じ、リング＋アイコン）。locals: custom_routine, checked(今日できたか), movable/first/last(並べ替え用) %>
-<% sub = [ (t("custom_routines.minutes_label", count: custom_routine.minutes) if custom_routine.minutes),
+<% sub = [ (t("custom_routines.minutes_label", count: custom_routine.minutes) if custom_routine.minutes && !custom_routine.stepped?),
            (t("custom_routines.times_of_day.#{custom_routine.time_of_day}") unless custom_routine.time_of_day == "anytime"),
            (custom_routine.weekdays.map { |wday| t("custom_routines.weekday_names")[wday] }.join("・") unless custom_routine.every_day?) ].compact %>
 <section id="<%= dom_id(custom_routine) %>" class="routine-card tone-planning">
@@ -13,6 +13,11 @@
   </div>
 
   <strong class="routine-card-title"><%= custom_routine.name %></strong>
+  <%# おすすめから作った習慣は、いまの段階の内容を見せる（ごく小さな一歩から） %>
+  <% if custom_routine.stepped? %>
+    <span class="routine-card-sub"><%= custom_routine.step_text %></span>
+    <span class="mt-0.5 block text-[11px] text-ink-muted"><%= t("custom_routines.step_label", step: custom_routine.step, max: custom_routine.max_step) %></span>
+  <% end %>
   <% if sub.any? %><span class="routine-card-sub"><%= sub.join(" ・ ") %></span><% end %>
 
   <div class="routine-card-actions">
@@ -29,6 +34,12 @@
       <%= button_to t("custom_routines.check"), check_custom_routine_path(custom_routine), method: :post, class: "btn btn-primary w-full !py-2 text-xs", form: { class: "w-full" } %>
     <% end %>
 
+    <%# 十分できたら、次の一歩をそっと勧める（押すかどうかは本人しだい。勝手には上がらない） %>
+    <% if custom_routine.ready_for_next_step? %>
+      <p class="text-[11px] leading-snug text-sage-deep"><%= t("custom_routines.ready_note", count: custom_routine.checks_in_step) %></p>
+      <%= button_to t("custom_routines.next_step"), step_custom_routine_path(custom_routine, direction: "next"), method: :patch, class: "btn btn-secondary w-full !py-2 text-xs", form: { class: "w-full" } %>
+    <% end %>
+
     <%# 並べ替え(2つ以上あるとき)と編集 %>
     <div class="flex items-center justify-center gap-1">
       <% if local_assigns[:movable] %>
@@ -41,5 +52,8 @@
       <% end %>
       <%= link_to t("custom_routines.edit"), edit_custom_routine_path(custom_routine), class: "grid min-h-11 place-items-center px-2 text-xs font-bold text-ink-muted" %>
     </div>
+    <% if custom_routine.stepped? && custom_routine.step > 1 %>
+      <%= button_to t("custom_routines.back_step"), step_custom_routine_path(custom_routine, direction: "back"), method: :patch, class: "cursor-pointer border-0 bg-transparent px-3 py-2 text-[11px] font-bold text-ink-muted underline-offset-2 hover:underline", form: { class: "contents" } %>
+    <% end %>
   </div>
 </section>

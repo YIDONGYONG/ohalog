@@ -9,6 +9,9 @@
     </div>
   <% end %>
 
+  <%# おすすめから作るときは、段階の情報を一緒に送る（名前は自由に直せる） %>
+  <%= form.hidden_field :preset_key if custom_routine.preset_key.present? && custom_routine.new_record? %>
+
   <div>
     <%= form.label :name, t("custom_routines.form.name"), class: "field-label" %>
     <%= form.text_field :name, placeholder: t("custom_routines.form.name_placeholder"), maxlength: CustomRoutine::NAME_MAX, class: "field-input" %>

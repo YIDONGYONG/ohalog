@@ -26,6 +26,7 @@ Rails.application.routes.draw do
       post :check
       delete :uncheck
       patch :move
+      patch :step
     end
   end
   resources :routines, only: %i[index create] do
