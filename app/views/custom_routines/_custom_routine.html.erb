@@ -1,42 +1,45 @@
-<%# 自分のルーティン1件。locals: custom_routine, checked(今日できたか) %>
-<section id="<%= dom_id(custom_routine) %>" class="card !p-3.5 tone-planning scroll-mt-4">
-  <div class="flex items-center gap-3">
-    <div class="icon-circle"><%= render "custom_routines/icon", icon: custom_routine.icon %></div>
-    <div class="min-w-0 flex-1">
-      <strong class="block truncate text-base leading-tight text-ink"><%= custom_routine.name %></strong>
-      <% if custom_routine.minutes %><span class="block text-xs text-ink-muted"><%= t("custom_routines.minutes_label", count: custom_routine.minutes) %></span><% end %>
-      <% unless custom_routine.time_of_day == "anytime" %>
-        <span class="block text-xs text-ink-muted"><%= t("custom_routines.times_of_day.#{custom_routine.time_of_day}") %></span>
-      <% end %>
-      <% unless custom_routine.every_day? %>
-        <span class="block text-xs text-ink-muted"><%= custom_routine.weekdays.map { |wday| t("custom_routines.weekday_names")[wday] }.join("・") %></span>
-      <% end %>
-    </div>
-    <%# 並べ替え: 2つ以上あるときだけ、上へ・下へ。押し間違いに強いよう、1つずつ動く %>
-    <% if local_assigns[:movable] %>
-      <div class="flex flex-none gap-1">
-        <%= button_to move_custom_routine_path(custom_routine, direction: "up"), method: :patch, disabled: local_assigns[:first], class: "grid size-11 place-items-center rounded-full bg-surface-muted text-ink-muted disabled:opacity-30", aria: { label: t("custom_routines.move_up") }, form: { class: "contents" } do %>
-          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
-        <% end %>
-        <%= button_to move_custom_routine_path(custom_routine, direction: "down"), method: :patch, disabled: local_assigns[:last], class: "grid size-11 place-items-center rounded-full bg-surface-muted text-ink-muted disabled:opacity-30", aria: { label: t("custom_routines.move_down") }, form: { class: "contents" } do %>
-          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        <% end %>
-      </div>
-    <% end %>
-    <%= link_to t("custom_routines.edit"), edit_custom_routine_path(custom_routine), class: "grid min-h-11 place-items-center px-1 text-sm font-bold text-ink-muted" %>
+<%# 自分のルーティン1件の2列カード（基本の4つと同じ、リング＋アイコン）。locals: custom_routine, checked(今日できたか), movable/first/last(並べ替え用) %>
+<% sub = [ (t("custom_routines.minutes_label", count: custom_routine.minutes) if custom_routine.minutes),
+           (t("custom_routines.times_of_day.#{custom_routine.time_of_day}") unless custom_routine.time_of_day == "anytime"),
+           (custom_routine.weekdays.map { |wday| t("custom_routines.weekday_names")[wday] }.join("・") unless custom_routine.every_day?) ].compact %>
+<section id="<%= dom_id(custom_routine) %>" class="routine-card tone-planning">
+  <%# リング: できたら満ちて、セージ色。中央にえらんだアイコン %>
+  <div class="timer-ring timer-ring-lg <%= 'ring-done' if checked %>">
+    <svg viewBox="0 0 120 120" class="size-full" aria-hidden="true">
+      <circle class="ring-track" cx="60" cy="60" r="54"/>
+      <% if checked %><circle class="ring-progress" cx="60" cy="60" r="54" pathLength="1" style="stroke-dasharray: 1; stroke-dashoffset: 0"/><% end %>
+    </svg>
+    <div class="ring-label"><span class="routine-art"><%= render "custom_routines/icon", icon: custom_routine.icon %></span></div>
   </div>
-  <div class="mt-2.5">
+
+  <strong class="routine-card-title"><%= custom_routine.name %></strong>
+  <% if sub.any? %><span class="routine-card-sub"><%= sub.join(" ・ ") %></span><% end %>
+
+  <div class="routine-card-actions">
     <% if checked %>
-      <div class="success !py-2" role="status">
-        <svg viewBox="0 0 24 24" class="success-check size-6 flex-none" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-        <p class="flex-1 text-sm font-bold"><%= t("custom_routines.done") %></p>
-        <%= button_to t("custom_routines.undo"), uncheck_custom_routine_path(custom_routine), method: :delete, class: "text-xs font-bold text-sage-deep underline", form: { class: "contents" } %>
+      <div class="success w-full justify-center !gap-1.5 !px-2 !py-1.5" role="status">
+        <svg viewBox="0 0 24 24" class="success-check size-5 flex-none" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        <p class="text-xs font-bold"><%= t("custom_routines.done") %></p>
       </div>
+      <%= button_to t("custom_routines.undo"), uncheck_custom_routine_path(custom_routine), method: :delete, class: "cursor-pointer border-0 bg-transparent px-3 py-2.5 text-xs font-bold text-ink-muted underline-offset-2 hover:underline", form: { class: "contents" } %>
     <% elsif !custom_routine.active_on? %>
       <%# やらない曜日: 責めずに「今日はお休み」と見せる（チェックは出さない） %>
-      <p class="rounded-2xl bg-surface-muted px-4 py-2 text-sm text-ink-muted" role="status"><%= t("custom_routines.rest_day") %></p>
+      <p class="w-full rounded-2xl bg-surface-muted px-2 py-2 text-xs text-ink-muted" role="status"><%= t("custom_routines.rest_day") %></p>
     <% else %>
-      <%= button_to t("custom_routines.check"), check_custom_routine_path(custom_routine), method: :post, class: "btn btn-tone w-full", form: { class: "contents" } %>
+      <%= button_to t("custom_routines.check"), check_custom_routine_path(custom_routine), method: :post, class: "btn btn-primary w-full !py-2 text-xs", form: { class: "w-full" } %>
     <% end %>
+
+    <%# 並べ替え(2つ以上あるとき)と編集 %>
+    <div class="flex items-center justify-center gap-1">
+      <% if local_assigns[:movable] %>
+        <%= button_to move_custom_routine_path(custom_routine, direction: "up"), method: :patch, disabled: local_assigns[:first], class: "grid size-11 place-items-center rounded-full text-ink-muted disabled:opacity-30", aria: { label: t("custom_routines.move_up") }, form: { class: "contents" } do %>
+          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        <% end %>
+        <%= button_to move_custom_routine_path(custom_routine, direction: "down"), method: :patch, disabled: local_assigns[:last], class: "grid size-11 place-items-center rounded-full text-ink-muted disabled:opacity-30", aria: { label: t("custom_routines.move_down") }, form: { class: "contents" } do %>
+          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        <% end %>
+      <% end %>
+      <%= link_to t("custom_routines.edit"), edit_custom_routine_path(custom_routine), class: "grid min-h-11 place-items-center px-2 text-xs font-bold text-ink-muted" %>
+    </div>
   </div>
 </section>

@@ -20,8 +20,8 @@
     </div>
   <% end %>
 
-  <strong class="mt-2 block text-base leading-tight text-ink"><%= routine.category_label %></strong>
-  <span class="block text-xs text-ink-muted"><%= routine.goal %></span>
+  <strong class="routine-card-title"><%= routine.category_label %></strong>
+  <span class="routine-card-sub"><%= routine.goal %></span>
   <span class="mt-0.5 block text-[11px] text-ink-muted"><%= t("routines.level_short", level: routine.current_level, max: Routine::MAX_LEVEL) %></span>
 
   <% if done %>
@@ -41,7 +41,7 @@
       <%= render "routines/ring_timer", routine: routine, seconds: routine.timer_seconds, pauseable: activity[:seconds] >= 300 %>
     <% else %>
       <%= button_to t("routines.check"), activity_logs_path, method: :post, params: { activity_log: { activity_key: routine.category } },
-                    class: "btn btn-primary mt-2.5 w-full !py-2 text-xs", form: { class: "w-full" } %>
+                    class: "btn btn-primary mt-auto w-full !py-2 text-xs", form: { class: "mt-auto w-full" } %>
     <% end %>
     <%= button_to t("routines.rest"), miss_routine_path(routine), method: :post, class: "mt-1 cursor-pointer border-0 bg-transparent px-3 py-2.5 text-xs font-bold text-ink-muted underline-offset-2 hover:underline", form: { class: "contents" } %>
   <% end %>
