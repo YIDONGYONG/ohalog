@@ -43,6 +43,6 @@
       <%= button_to t("routines.check"), activity_logs_path, method: :post, params: { activity_log: { activity_key: routine.category } },
                     class: "btn btn-primary mt-2.5 w-full !py-2 text-xs", form: { class: "w-full" } %>
     <% end %>
-    <%= button_to t("routines.rest"), miss_routine_path(routine), method: :post, class: "mt-1 cursor-pointer border-0 bg-transparent p-1 text-xs font-bold text-ink-muted underline-offset-2 hover:underline", form: { class: "contents" } %>
+    <%= button_to t("routines.rest"), miss_routine_path(routine), method: :post, class: "mt-1 cursor-pointer border-0 bg-transparent px-3 py-2.5 text-xs font-bold text-ink-muted underline-offset-2 hover:underline", form: { class: "contents" } %>
   <% end %>
 </section>
