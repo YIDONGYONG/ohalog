@@ -4,6 +4,7 @@
     <%# おすすめの習慣: 押すと名前・アイコン・時間が入る（そのあと自由に直せる） %>
     <section class="card space-y-3" aria-labelledby="presets-title">
       <h2 id="presets-title" class="field-label !mb-0"><%= t("custom_routines.presets_title") %></h2>
+      <p class="text-xs leading-relaxed text-ink-muted"><%= t("custom_routines.presets_note") %></p>
       <div class="flex flex-wrap gap-2">
         <% CustomRoutine::PRESETS.each_key do |key| %>
           <%= link_to t("custom_routines.presets.#{key}"), new_custom_routine_path(preset: key),

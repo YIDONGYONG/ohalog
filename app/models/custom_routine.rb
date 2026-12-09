@@ -13,17 +13,20 @@ class CustomRoutine < ApplicationRecord
   TIMES_OF_DAY = %w[anytime morning afternoon evening].freeze
 
   # おすすめの習慣（作成画面でワンタップで入力できる）。名前は locale の custom_routines.presets.<key>
-  # 朝に人気の習慣を、アイコン・目安の時間・時間帯と一緒に持つ
+  # 朝に人気の習慣を、アイコン・時間帯と一緒に持つ。やる内容と時間は、段階ごとの文言（locale: custom_routines.preset_steps.<key>）で決まる
   PRESETS = {
-    "water"     => { icon: "water", minutes: 1,  time_of_day: "morning" },
-    "window"    => { icon: "leaf",  minutes: 1,  time_of_day: "morning" },
-    "breakfast" => { icon: "heart", minutes: 10, time_of_day: "morning" },
-    "stretch"   => { icon: "walk",  minutes: 5,  time_of_day: "morning" },
-    "walk"      => { icon: "walk",  minutes: 15, time_of_day: "morning" },
-    "sunlight"  => { icon: "star",  minutes: 5,  time_of_day: "morning" },
-    "gratitude" => { icon: "heart", minutes: 2,  time_of_day: "morning" },
-    "journal"   => { icon: "pen",   minutes: 3,  time_of_day: "evening" }
+    "water"     => { icon: "water", time_of_day: "morning" },
+    "window"    => { icon: "leaf",  time_of_day: "morning" },
+    "breakfast" => { icon: "heart", time_of_day: "morning" },
+    "stretch"   => { icon: "walk",  time_of_day: "morning" },
+    "walk"      => { icon: "walk",  time_of_day: "morning" },
+    "sunlight"  => { icon: "star",  time_of_day: "morning" },
+    "gratitude" => { icon: "heart", time_of_day: "morning" },
+    "journal"   => { icon: "pen",   time_of_day: "evening" }
   }.freeze
+
+  # 段階を上げる提案を出すまでの「できた」回数（この段階で、これだけできたら次の一歩を勧める）
+  STEP_UP_AFTER_CHECKS = 5
 
   belongs_to :user
   has_many :checks, class_name: "CustomRoutineCheck", dependent: :destroy
@@ -32,10 +35,13 @@ class CustomRoutine < ApplicationRecord
   validates :icon, inclusion: { in: ICONS }
   validates :minutes, numericality: { only_integer: true, in: MINUTES_RANGE }, allow_nil: true
   validates :time_of_day, inclusion: { in: TIMES_OF_DAY }
+  validates :preset_key, inclusion: { in: PRESETS.keys }, allow_nil: true
+  validate :step_within_range
   validates :weekdays, presence: true
   validate :weekdays_in_range
   validate :within_limit, on: :create
   before_validation :normalize_weekdays
+  before_create :start_first_step
 
   # 並び順（小さい順）。同じ並び順なら作った順
   scope :in_order, -> { order(:position, :created_at, :id) }
@@ -51,6 +57,26 @@ class CustomRoutine < ApplicationRecord
 
     list[from], list[to] = list[to], list[from]
     transaction { list.each_with_index { |routine, index| routine.update_columns(position: index) } }
+  end
+
+  # ---- 段階（おすすめから作った習慣だけ） ----
+  def stepped? = preset_key.present?
+  def steps = stepped? ? I18n.t("custom_routines.preset_steps.#{preset_key}") : []
+  def max_step = steps.size
+  def step_text = steps[step - 1]
+
+  # この段階を始めてから「できた」を何回押したか
+  def checks_in_step = checks.where(checked_on: (step_started_on || created_at.to_date)..).count
+
+  # 十分できたので、次の一歩を勧める（上げるかどうかは本人が決める。勝手には上がらない）
+  def ready_for_next_step? = stepped? && step < max_step && checks_in_step >= STEP_UP_AFTER_CHECKS
+
+  # 段階を1つ上げる / 戻す。範囲外なら何もしない。戻しても責めない（記録は消えない）
+  def change_step!(direction)
+    target = direction.to_s == "next" ? step + 1 : step - 1
+    return unless stepped? && target.between?(1, max_step)
+
+    update!(step: target, step_started_on: Date.current)
   end
 
   # この日にやる習慣か（やらない曜日は「今日はお休み」として見せる）
@@ -73,6 +99,17 @@ class CustomRoutine < ApplicationRecord
   private
 
   # フォームからは文字列で届くので、整数に直して重複を除き、並べておく（空欄は取り除く）
+  # 作ったその日から、最初の段階を数え始める
+  def start_first_step
+    self.step_started_on ||= Date.current
+  end
+
+  def step_within_range
+    return unless stepped? && !step.between?(1, [ max_step, 1 ].max)
+
+    errors.add(:step, :inclusion)
+  end
+
   def normalize_weekdays
     self.weekdays = Array(weekdays).reject(&:blank?).map(&:to_i).uniq.sort
   end

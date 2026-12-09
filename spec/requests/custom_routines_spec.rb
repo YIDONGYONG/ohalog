@@ -136,7 +136,7 @@ RSpec.describe "自分のルーティンのおすすめ", type: :request do
 
   it "おすすめを選ぶと、名前・目安の時間・時間帯が入った状態で開く" do
     get new_custom_routine_path(preset: "walk")
-    expect(response.body).to include('value="朝の散歩"').and include('value="15"')
+    expect(response.body).to include('value="朝の散歩"').and include('value="walk"')
     expect(response.body).to match(/checked="checked"[^>]*value="morning"|value="morning"[^>]*checked="checked"/)
   end
 
@@ -148,8 +148,78 @@ RSpec.describe "自分のルーティンのおすすめ", type: :request do
 
   it "全おすすめが、そのまま保存できる内容になっている" do
     CustomRoutine::PRESETS.each_key do |key|
-      routine = user.custom_routines.build(CustomRoutine::PRESETS[key].merge(name: I18n.t("custom_routines.presets.#{key}")))
+      routine = user.custom_routines.build(CustomRoutine::PRESETS[key].merge(name: I18n.t("custom_routines.presets.#{key}"), preset_key: key))
       expect(routine).to be_valid, "#{key}: #{routine.errors.full_messages}"
+    end
+  end
+end
+
+RSpec.describe "習慣の段階（ステップ）", type: :request do
+  let!(:user) { User.create!(email: "st@example.com", password: "password1", first_name: "a", last_name: "b") }
+
+  before { post login_path, params: { email: user.email, password: "password1" } }
+
+  def create_walk
+    post custom_routines_path, params: { custom_routine: { name: "朝の散歩", icon: "walk", time_of_day: "morning", preset_key: "walk", weekdays: [ "0", "1", "2", "3", "4", "5", "6" ] } }
+    user.custom_routines.find_by!(name: "朝の散歩")
+  end
+
+  it "おすすめから作ると、ステップ1（ごく小さな一歩）から始まる" do
+    routine = create_walk
+    expect(routine).to have_attributes(preset_key: "walk", step: 1)
+    get routines_path
+    expect(response.body).to include("玄関に、靴を出しておく").and include("ステップ 1 / 5")
+  end
+
+  it "決まった回数できるまでは次の段階を勧めず、できたら勧める（勝手には上がらない）" do
+    routine = create_walk
+    (CustomRoutine::STEP_UP_AFTER_CHECKS - 1).times { |i| routine.check!(Date.current + i) }
+    get routines_path
+    expect(response.body).not_to include("次の一歩へ進む")
+
+    routine.check!(Date.current + CustomRoutine::STEP_UP_AFTER_CHECKS)
+    get routines_path
+    expect(response.body).to include("次の一歩へ進む")
+    expect(routine.reload.step).to eq 1
+  end
+
+  it "次へ・戻るで段階が変わり、範囲の外には出ない" do
+    routine = create_walk
+    patch step_custom_routine_path(routine, direction: "next")
+    expect(routine.reload.step).to eq 2
+    expect(routine.step_text).to eq "玄関の外に出る"
+    patch step_custom_routine_path(routine, direction: "back")
+    patch step_custom_routine_path(routine, direction: "back")
+    expect(routine.reload.step).to eq 1
+    4.times { patch step_custom_routine_path(routine, direction: "next") }
+    patch step_custom_routine_path(routine, direction: "next")
+    expect(routine.reload.step).to eq 5
+  end
+
+  it "知らない向きは無視し、他人の習慣は動かせない" do
+    routine = create_walk
+    patch step_custom_routine_path(routine, direction: "jump")
+    expect(routine.reload.step).to eq 1
+
+    other = User.create!(email: "st2@example.com", password: "password1", first_name: "c", last_name: "d")
+    theirs = other.custom_routines.create!(name: "x", icon: "leaf", preset_key: "water")
+    patch step_custom_routine_path(theirs, direction: "next")
+    expect(response).to have_http_status(:not_found)
+  end
+
+  it "自分で名前をつけた習慣には段階がない" do
+    post custom_routines_path, params: { custom_routine: { name: "自由な習慣", icon: "leaf", weekdays: [ "1" ] } }
+    routine = user.custom_routines.find_by!(name: "自由な習慣")
+    expect(routine.stepped?).to be false
+    patch step_custom_routine_path(routine, direction: "next")
+    expect(routine.reload.step).to eq 1
+  end
+
+  it "全おすすめに、1〜5つの段階の文言がある" do
+    CustomRoutine::PRESETS.each_key do |key|
+      steps = I18n.t("custom_routines.preset_steps.#{key}")
+      expect(steps.size).to be_between(3, 5), key
+      expect(steps).to all(be_present)
     end
   end
 end

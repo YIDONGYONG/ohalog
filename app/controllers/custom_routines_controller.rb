@@ -1,6 +1,6 @@
 # 自分のルーティンの作成・編集・削除と、今日のチェック。基本の4つ（RoutinesController）とは別に扱う
 class CustomRoutinesController < ApplicationController
-  before_action :set_custom_routine, only: %i[edit update destroy check uncheck move]
+  before_action :set_custom_routine, only: %i[edit update destroy check uncheck move step]
 
   def new
     @custom_routine = current_user.custom_routines.build(new_defaults)
@@ -36,6 +36,12 @@ class CustomRoutinesController < ApplicationController
     redirect_to routines_path(anchor: helpers.dom_id(@custom_routine)), status: :see_other
   end
 
+  # 段階を上げる(next) / 戻す(back)
+  def step
+    @custom_routine.change_step!(params[:direction]) if %w[next back].include?(params[:direction])
+    redirect_to routines_path(anchor: helpers.dom_id(@custom_routine)), status: :see_other, notice: t("custom_routines.flash.step_changed")
+  end
+
   # 今日の「できた」
   def check
     @custom_routine.check!
@@ -55,7 +61,7 @@ class CustomRoutinesController < ApplicationController
     preset = CustomRoutine::PRESETS[params[:preset].to_s]
     return { icon: CustomRoutine::ICONS.first } unless preset
 
-    preset.merge(name: t("custom_routines.presets.#{params[:preset]}"))
+    preset.merge(name: t("custom_routines.presets.#{params[:preset]}"), preset_key: params[:preset])
   end
 
   # 他のユーザーのルーティンは触れない（current_user の中からだけ探す）
@@ -64,6 +70,6 @@ class CustomRoutinesController < ApplicationController
   end
 
   def custom_routine_params
-    params.require(:custom_routine).permit(:name, :icon, :minutes, :time_of_day, weekdays: [])
+    params.require(:custom_routine).permit(:name, :icon, :minutes, :time_of_day, :preset_key, weekdays: [])
   end
 end
