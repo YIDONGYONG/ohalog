@@ -7,6 +7,9 @@
 
   <main class="page-body max-w-md space-y-4">
 
+    <%# はじめての方へ（ルーティンをまだ始めていない間だけ） %>
+    <%= render "static_pages/welcome" unless home.started? %>
+
     <%# いちばん大事な目標（最優先に選んだもの。なければ達成予定日が近いもの）を、最初に見せる %>
     <%= render "static_pages/top_vision", home: home %>
 
