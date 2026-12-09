@@ -21,3 +21,6 @@ application.register("timer-clear", TimerClearController)
 
 import MenuController from "./menu_controller"
 application.register("menu", MenuController)
+
+import PushController from "./push_controller"
+application.register("push", PushController)
