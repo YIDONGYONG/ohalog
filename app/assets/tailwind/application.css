@@ -201,7 +201,11 @@
   .card-amber { @apply bg-amber-soft shadow-none; }
   .card-yellow { @apply bg-yellow-tint shadow-none; }
   /* 最優先の目標: 夜明け色のやわらかいグラデーション */
-  .card-vision { @apply bg-linear-to-br from-yellow-tint to-dawn-peach shadow-none; }
+  .card-vision { @apply bg-linear-to-br from-brand to-brand-2 text-white shadow-cta; }
+  /* 濃い面の上の文字は白にする（「⋯」メニューの中身は白い面なので対象外） */
+  .card-vision h3, .card-vision > p, .card-vision [data-menu-target="button"] { @apply text-white!; }
+  .card-vision .vision-check { @apply text-white/70!; }
+  .card-vision [data-menu-target="button"]:hover { @apply bg-white/15!; }
   .card-lavender { @apply bg-lavender-tint shadow-none; }
   .eyebrow { @apply text-sm font-medium text-sage-deep; }
 
