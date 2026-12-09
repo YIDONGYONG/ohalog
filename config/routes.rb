@@ -38,6 +38,7 @@ Rails.application.routes.draw do
   # プロフィール（ログアウトはここから）
   resource :profile, only: :show
   # 朝の通知: 起きる時間の設定(update)・端末の登録/解除・外部の定期実行からの呼び出し(create)
+  resource :coach, only: :show
   resource :reminder, only: %i[create update]
   resources :push_subscriptions, only: :create do
     delete :destroy, on: :collection
