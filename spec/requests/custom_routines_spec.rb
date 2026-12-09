@@ -94,3 +94,32 @@ RSpec.describe "自分のルーティンのやる曜日", type: :request do
     end
   end
 end
+
+RSpec.describe "自分のルーティンの並べ替え", type: :request do
+  let!(:user) { User.create!(email: "mv@example.com", password: "password1", first_name: "a", last_name: "b") }
+  let!(:a) { user.custom_routines.create!(name: "A", icon: "leaf") }
+  let!(:b) { user.custom_routines.create!(name: "B", icon: "leaf") }
+
+  before { post login_path, params: { email: user.email, password: "password1" } }
+
+  it "下へ動かすと順番が入れ替わる" do
+    patch move_custom_routine_path(a, direction: "down")
+    expect(response).to have_http_status(:see_other)
+    expect(user.custom_routines.in_order.map(&:name)).to eq %w[B A]
+  end
+
+  it "up / down 以外の値や、他人のルーティンは動かせない" do
+    patch move_custom_routine_path(a, direction: "sideways")
+    expect(user.custom_routines.in_order.map(&:name)).to eq %w[A B]
+
+    other = User.create!(email: "ot@example.com", password: "password1", first_name: "c", last_name: "d")
+    theirs = other.custom_routines.create!(name: "Z", icon: "leaf")
+    patch move_custom_routine_path(theirs, direction: "up")
+    expect(response).to have_http_status(:not_found)
+  end
+
+  it "時間帯を指定して作れる" do
+    post custom_routines_path, params: { custom_routine: { name: "夜の読書", icon: "pen", time_of_day: "evening", weekdays: [ "0" ] } }
+    expect(user.custom_routines.find_by(name: "夜の読書").time_of_day).to eq "evening"
+  end
+end

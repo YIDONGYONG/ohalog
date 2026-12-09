@@ -1,6 +1,6 @@
 # 自分のルーティンの作成・編集・削除と、今日のチェック。基本の4つ（RoutinesController）とは別に扱う
 class CustomRoutinesController < ApplicationController
-  before_action :set_custom_routine, only: %i[edit update destroy check uncheck]
+  before_action :set_custom_routine, only: %i[edit update destroy check uncheck move]
 
   def new
     @custom_routine = current_user.custom_routines.build(icon: CustomRoutine::ICONS.first)
@@ -30,6 +30,12 @@ class CustomRoutinesController < ApplicationController
     redirect_to routines_path, status: :see_other, notice: t("custom_routines.flash.destroyed")
   end
 
+  # 並び順を1つ上げる / 下げる（up / down 以外は何もしない）
+  def move
+    @custom_routine.move!(params[:direction]) if %w[up down].include?(params[:direction])
+    redirect_to routines_path(anchor: helpers.dom_id(@custom_routine)), status: :see_other
+  end
+
   # 今日の「できた」
   def check
     @custom_routine.check!
@@ -50,6 +56,6 @@ class CustomRoutinesController < ApplicationController
   end
 
   def custom_routine_params
-    params.require(:custom_routine).permit(:name, :icon, :minutes, weekdays: [])
+    params.require(:custom_routine).permit(:name, :icon, :minutes, :time_of_day, weekdays: [])
   end
 end

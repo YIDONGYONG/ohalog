@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_150000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -48,6 +48,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_120000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "weekdays", default: [0, 1, 2, 3, 4, 5, 6], null: false, array: true
+    t.integer "position", default: 0, null: false
+    t.string "time_of_day", default: "anytime", null: false
     t.index ["user_id"], name: "index_custom_routines_on_user_id"
   end
 

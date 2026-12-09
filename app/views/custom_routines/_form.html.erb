@@ -42,6 +42,18 @@
     </div>
   </fieldset>
 
+  <fieldset>
+    <legend class="field-label"><%= t("custom_routines.form.time_of_day") %></legend>
+    <div class="grid grid-cols-4 gap-1.5">
+      <% CustomRoutine::TIMES_OF_DAY.each do |time| %>
+        <label class="cursor-pointer">
+          <%= form.radio_button :time_of_day, time, class: "peer sr-only" %>
+          <span class="grid h-11 place-items-center rounded-xl border-2 border-transparent bg-surface-muted text-xs font-bold text-ink-muted peer-checked:border-brand peer-checked:bg-amber-soft peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40"><%= t("custom_routines.times_of_day.#{time}") %></span>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+
   <div>
     <%= form.label :minutes, t("custom_routines.form.minutes"), class: "field-label" %>
     <%= form.number_field :minutes, min: CustomRoutine::MINUTES_RANGE.min, max: CustomRoutine::MINUTES_RANGE.max, placeholder: t("custom_routines.form.minutes_placeholder"), class: "field-input" %>
