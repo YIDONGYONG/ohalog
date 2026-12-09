@@ -1,9 +1,12 @@
-<%# ビジョン一覧: 上部にカバー画像、下にカード一覧 %>
+<%# 目標一覧: 上に見出し、下にカード一覧（ルーティン画面と同じ、飾りの少ない見出し） %>
 <div class="page">
-  <%= render "visions/cover" %>
+  <header class="mx-auto flex max-w-md items-end justify-between px-6 pt-8 pb-4 md:max-w-5xl md:px-8">
+    <h1 class="text-3xl leading-tight font-extrabold tracking-tight text-ink">目標</h1>
+    <p class="text-right text-sm text-ink-body">大きな夢も、<br><strong class="text-base text-ink">今日の一歩から。</strong></p>
+  </header>
 
-  <main class="page-body -mt-10">
-    <%= link_to "新しいビジョンを作る", new_vision_path, class: "btn btn-primary mb-4 block shadow-card" %>
+  <main class="mx-auto max-w-md px-4 md:max-w-5xl md:px-8">
+    <%= link_to "新しい目標を作る", new_vision_path, class: "btn btn-primary mb-4 block shadow-card" %>
 
     <%= render "visions/progress", user: current_user %>
 

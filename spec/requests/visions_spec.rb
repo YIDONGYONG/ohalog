@@ -6,10 +6,10 @@ RSpec.describe "Visions", type: :request do
 
   before { post login_path, params: { email: user.email, password: "password1" } }
 
-  it "shows the cover image on index" do
+  it "shows the goals header and the new-goal button on index" do
     get visions_path
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include('class="cover"').and include("<svg")
+    expect(response.body).to include("今日の一歩から").and include("新しい目標を作る")
   end
 
   it "still supports deleting" do
