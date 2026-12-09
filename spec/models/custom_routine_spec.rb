@@ -93,3 +93,31 @@ RSpec.describe CustomRoutine, "のやる曜日" do
     expect(user.custom_routines.build(name: "x", icon: "leaf", weekdays: [ 7 ])).not_to be_valid
   end
 end
+
+RSpec.describe CustomRoutine, "の並び順と時間帯" do
+  let(:user) { User.create!(email: "ord@example.com", password: "password1", first_name: "a", last_name: "b") }
+  let!(:first)  { user.custom_routines.create!(name: "A", icon: "leaf") }
+  let!(:second) { user.custom_routines.create!(name: "B", icon: "leaf") }
+  let!(:third)  { user.custom_routines.create!(name: "C", icon: "leaf") }
+
+  it "並び順が重複していても、作った順に並ぶ" do
+    expect(user.custom_routines.in_order.map(&:name)).to eq %w[A B C]
+  end
+
+  it "上へ・下へ動かせ、端では何も起きない" do
+    third.move!(:up)
+    expect(user.custom_routines.in_order.map(&:name)).to eq %w[A C B]
+    first.move!(:up)
+    expect(user.custom_routines.in_order.map(&:name)).to eq %w[A C B]
+    first.move!(:down)
+    expect(user.custom_routines.in_order.map(&:name)).to eq %w[C A B]
+  end
+
+  it "時間帯は既定が「いつでも」で、決められた値だけ受け付ける" do
+    expect(first.time_of_day).to eq "anytime"
+    first.time_of_day = "morning"
+    expect(first).to be_valid
+    first.time_of_day = "midnight"
+    expect(first).not_to be_valid
+  end
+end

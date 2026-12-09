@@ -12,6 +12,7 @@ ja:
         icon: アイコン
         minutes: 目安の時間
         weekdays: やる曜日
+        time_of_day: 時間帯
       vision:
         title: タイトル
         content: 詳細
@@ -99,6 +100,13 @@ ja:
     check: できた
     rest: 今日は休む
   custom_routines:
+    move_up: 1つ上へ
+    move_down: 1つ下へ
+    times_of_day:
+      anytime: いつでも
+      morning: 朝
+      afternoon: 昼
+      evening: 夜
     weekday_names: [日, 月, 火, 水, 木, 金, 土]
     rest_day: 今日はお休みの日です
     title: 自分のルーティン
@@ -115,6 +123,7 @@ ja:
     note: 自分のルーティンは、基本の4つとは別です。レベルの判定には影響しません。
     form:
       weekdays: やる曜日
+      time_of_day: 時間帯
       errors: "%{count}件のエラーがあるため保存できません"
       name: 名前
       name_placeholder: 例）水を1杯飲む

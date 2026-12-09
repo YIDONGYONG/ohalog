@@ -9,6 +9,8 @@ class CustomRoutine < ApplicationRecord
   ICONS = %w[leaf water heart pen walk star].freeze
   # やる曜日。Date#wday と同じ（0=日曜 … 6=土曜）。既定は毎日
   WEEKDAYS = (0..6).to_a.freeze
+  # 時間帯の目安（表示だけで、時刻の判定には使わない）
+  TIMES_OF_DAY = %w[anytime morning afternoon evening].freeze
 
   belongs_to :user
   has_many :checks, class_name: "CustomRoutineCheck", dependent: :destroy
@@ -16,14 +18,27 @@ class CustomRoutine < ApplicationRecord
   validates :name, presence: true, length: { maximum: NAME_MAX }
   validates :icon, inclusion: { in: ICONS }
   validates :minutes, numericality: { only_integer: true, in: MINUTES_RANGE }, allow_nil: true
+  validates :time_of_day, inclusion: { in: TIMES_OF_DAY }
   validates :weekdays, presence: true
   validate :weekdays_in_range
   validate :within_limit, on: :create
   before_validation :normalize_weekdays
 
-  scope :in_order, -> { order(:created_at, :id) }
+  # 並び順（小さい順）。同じ並び順なら作った順
+  scope :in_order, -> { order(:position, :created_at, :id) }
 
   def checked_on?(date = Date.current) = checks.exists?(checked_on: date)
+
+  # 1つ上(:up)または下(:down)へ動かす。いまの並びを 0,1,2… と振り直してから入れ替えるので、並び順が重複していても安全
+  def move!(direction)
+    list = user.custom_routines.in_order.to_a
+    from = list.index(self)
+    to = direction.to_s == "up" ? from - 1 : from + 1
+    return if to.negative? || to >= list.size
+
+    list[from], list[to] = list[to], list[from]
+    transaction { list.each_with_index { |routine, index| routine.update_columns(position: index) } }
+  end
 
   # この日にやる習慣か（やらない曜日は「今日はお休み」として見せる）
   def active_on?(date = Date.current) = weekdays.include?(date.wday)
