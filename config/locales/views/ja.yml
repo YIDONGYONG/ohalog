@@ -54,6 +54,15 @@ ja:
     badges: バッジ
     unit_times: 回
     unit_days: 日
+  # 達成したときの一言（記録のIDで選ぶので、再表示しても同じ文言になる）
+  activity_log:
+    success_messages:
+      - よくできました
+      - ばっちりです
+      - 今日もひとつ、積み上がりました
+      - すてきな一歩です
+      - やりましたね
+    partial: "%{duration}できました。ここまでで、じゅうぶん立派な一歩です"
   garden:
     title: 朝の庭
     next: "あと%{count}回の朝で「%{name}」になります。"
