@@ -23,23 +23,26 @@
     </div>
 
     <%# 自分のルーティン: 基本の4つとは別枠。レベルや週ごとの判定には影響しない %>
-    <section class="mt-6 space-y-2.5" aria-labelledby="custom-routines-title">
+    <section class="mt-6 space-y-3" aria-labelledby="custom-routines-title">
       <div class="flex items-baseline justify-between px-1">
         <h2 id="custom-routines-title" class="eyebrow"><%= t("custom_routines.title") %></h2>
         <span class="text-xs text-ink-muted"><%= @custom_routines.size %> / <%= CustomRoutine::MAX_PER_USER %></span>
       </div>
-      <% @custom_routines.each_with_index do |custom_routine, index| %>
-        <%= render "custom_routines/custom_routine", custom_routine: custom_routine, checked: @custom_checked_ids.include?(custom_routine.id),
-                   movable: @custom_routines.size > 1, first: index.zero?, last: index == @custom_routines.size - 1 %>
-      <% end %>
-      <% if @custom_routines.size < CustomRoutine::MAX_PER_USER %>
-        <%# 追加カード: 鉛筆アイコン + 白い角丸の「+」ボタン %>
-        <%= link_to new_custom_routine_path, class: "add-card" do %>
+      <div class="grid grid-cols-2 gap-3.5 md:grid-cols-4">
+        <% @custom_routines.each_with_index do |custom_routine, index| %>
+          <%= render "custom_routines/custom_routine", custom_routine: custom_routine, checked: @custom_checked_ids.include?(custom_routine.id),
+                     movable: @custom_routines.size > 1, first: index.zero?, last: index == @custom_routines.size - 1 %>
+        <% end %>
+        <%# 追加カード: 2列ぶんの幅。鉛筆アイコン + 白い角丸の「+」ボタン %>
+        <% if @custom_routines.size < CustomRoutine::MAX_PER_USER %>
+        <%= link_to new_custom_routine_path, class: "add-card col-span-2" do %>
           <span class="add-card-icon"><svg viewBox="0 0 48 48" class="size-6" fill="currentColor" aria-hidden="true"><path d="M32.5 8.5a3.6 3.6 0 0 1 5.1 0l2 2a3.6 3.6 0 0 1 0 5.1L19 36.2l-9.2 2.3 2.3-9.2Z"/><rect x="9" y="41" width="30" height="3" rx="1.5" opacity=".5"/></svg></span>
           <span class="min-w-0 flex-1 text-left"><span class="block text-base font-bold text-ink"><%= t("custom_routines.title") %></span><span class="block text-xs text-ink-muted"><%= t("custom_routines.add") %></span></span>
           <span class="add-card-plus" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
         <% end %>
-      <% else %>
+        <% end %>
+      </div>
+      <% if @custom_routines.size >= CustomRoutine::MAX_PER_USER %>
         <p class="px-1 text-xs text-ink-muted"><%= t("custom_routines.limit_note", count: CustomRoutine::MAX_PER_USER) %></p>
       <% end %>
       <p class="px-1 text-xs leading-relaxed text-ink-muted"><%= t("custom_routines.note") %></p>

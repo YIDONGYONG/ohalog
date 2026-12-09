@@ -105,6 +105,10 @@
   /* ルーティンの2列カード（円形リング + 塗りつぶしアイコン）。最初の1枚だけ白、残りはミント */
   .routine-card { @apply flex min-w-0 scroll-mt-4 flex-col items-center rounded-3xl bg-amber-soft p-4 text-center shadow-card; }
   .routine-card:first-child { @apply bg-card; }
+  .routine-card-title { @apply mt-2 block max-w-full truncate text-base leading-tight font-bold text-ink; }
+  .routine-card-sub { @apply block max-w-full px-1 text-xs leading-snug text-balance break-words text-ink-muted; }
+  /* ボタン類は、カードの高さが違っても下にそろえる */
+  .routine-card-actions { @apply mt-auto flex w-full flex-col items-center gap-1 pt-2.5; }
   .timer-ring.timer-ring-lg { @apply size-32; }
   .timer-ring-lg svg { overflow: visible; }
   .timer-ring-lg .ring-track, .timer-ring-lg .ring-progress { stroke-width: 12; }
