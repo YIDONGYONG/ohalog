@@ -61,7 +61,7 @@ export default class extends Controller {
     if (!this.model || this.model.status === "finished") return
     const stopped = timerStore.stop()
     if (!stopped) { timerStore.clear(this.activityKeyValue); return this.sync() } // 1秒未満は記録せず待機に戻す
-    this.announce(`${this.durationEn(M.actualSeconds(stopped))} counts. Nice start!`)
+    this.announce(`${this.durationJa(M.actualSeconds(stopped))}できました。ここまでで、じゅうぶん立派な一歩です`)
     this.sync()
   }
 
@@ -130,9 +130,9 @@ export default class extends Controller {
     this.render()
     if (s.finishedKind === "complete") {
       this.face().classList.add("ring-done") // リングがセージ色に変わる
-      this.announce("Well done!")
+      this.announce("やりました。今日の一歩、できました")
     } else {
-      this.announce(`${this.durationEn(M.actualSeconds(s))} counts. Nice start!`)
+      this.announce(`${this.durationJa(M.actualSeconds(s))}できました。ここまでで、じゅうぶん立派な一歩です`)
     }
     this.submitIfNeeded()
   }
@@ -227,10 +227,10 @@ export default class extends Controller {
   // 読み上げ(aria-live)は、はじまりと完了のときだけ(同じ文言のときは更新しない)
   announce(message) { if (this.statusTarget.textContent !== message) this.statusTarget.textContent = message }
 
-  durationEn(seconds) {
+  durationJa(seconds) {
     const m = Math.floor(seconds / 60), s = seconds % 60
-    if (m === 0) return `${s} sec`
-    return s === 0 ? `${m} min` : `${m} min ${s} sec`
+    if (m === 0) return `${s}秒`
+    return s === 0 ? `${m}分` : `${m}分${s}秒`
   }
 
   // タブが隠れて戻ったとき、経過時間を時計から計算し直す

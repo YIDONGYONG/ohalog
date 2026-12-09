@@ -43,13 +43,12 @@ class ActivityLog < ApplicationRecord
     nil
   end
 
-  SUCCESS_MESSAGES = [ "Great job!", "Well done!", "Nice work!", "Awesome!", "You did it!" ].freeze
-
   # 画面用の成功メッセージ。再表示しても同じ文言になるよう、記録のIDで決める。途中でやめても、できた分を認める
   def message
-    return SUCCESS_MESSAGES[id.to_i % SUCCESS_MESSAGES.size] if completed_fully?
+    messages = I18n.t("activity_log.success_messages")
+    return messages[id.to_i % messages.size] if completed_fully?
 
-    "#{ActivityText.duration_en(actual_seconds)} counts. Nice start!"
+    I18n.t("activity_log.partial", duration: ActivityText.duration(actual_seconds))
   end
 
   private
