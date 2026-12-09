@@ -9,6 +9,7 @@ class User < ApplicationRecord
   has_many :weekly_reviews, dependent: :destroy
   has_many :custom_routines, dependent: :destroy
   has_many :push_subscriptions, dependent: :destroy
+  has_many :coach_messages, dependent: :destroy
   validates :level, inclusion: { in: 1..Routine::MAX_LEVEL }
   validates :rest_tickets, numericality: { greater_than_or_equal_to: 0 }
 
