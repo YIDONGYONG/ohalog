@@ -171,6 +171,10 @@
 
   /* ---------- 広告枠（shared/_ad_slot）。大きさは広告の標準サイズに合わせる。見た目は控えめに ---------- */
   .ad-slot { @apply relative mx-auto grid w-full place-items-center rounded-2xl border border-dashed border-beige-deep bg-surface-muted text-xs text-ink-faint; }
+  /* 広告の置き場（レイアウトで一番上・一番下）。一番下は、ページ末尾の下部タブ用の余白を打ち消して、タブの真上に収める */
+  .ad-frame { @apply mx-auto max-w-md px-4; }
+  .ad-frame-top { @apply pt-2; }
+  .ad-frame-bottom { margin-top: calc(-6.5rem - env(safe-area-inset-bottom)); padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); @apply relative pt-4 md:-mt-10 md:pb-10; }
   .ad-slot-rectangle { @apply h-62.5 max-w-75; }
   .ad-slot-native { @apply h-25 max-w-80; }
   .ad-slot-banner { @apply h-12.5 max-w-80; }

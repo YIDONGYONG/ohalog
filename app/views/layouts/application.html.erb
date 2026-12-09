@@ -23,7 +23,12 @@
     <%= render "shared/navbar" %>
     <%= render "shared/flash_message" %>
 
+    <%# 広告枠: 4つの主要画面の一番上と一番下（広告なしのユーザーや無効の間は、中で何も出さない） %>
+    <% if ad_frame_page? && ad_slots_visible? %><div class="ad-frame ad-frame-top"><%= render "shared/ad_slot", size: :banner %></div><% end %>
+
     <%= yield %>
+
+    <% if ad_frame_page? && ad_slots_visible? %><div class="ad-frame ad-frame-bottom"><%= render "shared/ad_slot", size: bottom_ad_size %></div><% end %>
 
     <%# 進行中のタイマーを、どの画面でも小さく表示する（タップでルーティンへ） %>
     <%= render "shared/timer_badge" if logged_in? %>
