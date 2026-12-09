@@ -173,11 +173,11 @@ RSpec.describe "習慣の段階（ステップ）", type: :request do
 
   it "決まった回数できるまでは次の段階を勧めず、できたら勧める（勝手には上がらない）" do
     routine = create_walk
-    (CustomRoutine::STEP_UP_AFTER_CHECKS - 1).times { |i| routine.check!(Date.current + i) }
+    (HabitSteps::UP_AFTER_CHECKS - 1).times { |i| routine.check!(Date.current + i) }
     get routines_path
     expect(response.body).not_to include("次の一歩へ進む")
 
-    routine.check!(Date.current + CustomRoutine::STEP_UP_AFTER_CHECKS)
+    routine.check!(Date.current + HabitSteps::UP_AFTER_CHECKS)
     get routines_path
     expect(response.body).to include("次の一歩へ進む")
     expect(routine.reload.step).to eq 1
@@ -187,7 +187,7 @@ RSpec.describe "習慣の段階（ステップ）", type: :request do
     routine = create_walk
     patch step_custom_routine_path(routine, direction: "next")
     expect(routine.reload.step).to eq 2
-    expect(routine.step_text).to eq "玄関の外に出る"
+    expect(routine.steps.current_text).to eq "玄関の外に出る"
     patch step_custom_routine_path(routine, direction: "back")
     patch step_custom_routine_path(routine, direction: "back")
     expect(routine.reload.step).to eq 1
@@ -210,7 +210,7 @@ RSpec.describe "習慣の段階（ステップ）", type: :request do
   it "自分で名前をつけた習慣には段階がない" do
     post custom_routines_path, params: { custom_routine: { name: "自由な習慣", icon: "leaf", weekdays: [ "1" ] } }
     routine = user.custom_routines.find_by!(name: "自由な習慣")
-    expect(routine.stepped?).to be false
+    expect(routine.steps.available?).to be false
     patch step_custom_routine_path(routine, direction: "next")
     expect(routine.reload.step).to eq 1
   end

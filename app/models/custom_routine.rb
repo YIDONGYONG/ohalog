@@ -25,9 +25,6 @@ class CustomRoutine < ApplicationRecord
     "journal"   => { icon: "pen",   time_of_day: "evening" }
   }.freeze
 
-  # 段階を上げる提案を出すまでの「できた」回数（この段階で、これだけできたら次の一歩を勧める）
-  STEP_UP_AFTER_CHECKS = 5
-
   belongs_to :user
   has_many :checks, class_name: "CustomRoutineCheck", dependent: :destroy
 
@@ -59,25 +56,8 @@ class CustomRoutine < ApplicationRecord
     transaction { list.each_with_index { |routine, index| routine.update_columns(position: index) } }
   end
 
-  # ---- 段階（おすすめから作った習慣だけ） ----
-  def stepped? = preset_key.present?
-  def steps = stepped? ? I18n.t("custom_routines.preset_steps.#{preset_key}") : []
-  def max_step = steps.size
-  def step_text = steps[step - 1]
-
-  # この段階を始めてから「できた」を何回押したか
-  def checks_in_step = checks.where(checked_on: (step_started_on || created_at.to_date)..).count
-
-  # 十分できたので、次の一歩を勧める（上げるかどうかは本人が決める。勝手には上がらない）
-  def ready_for_next_step? = stepped? && step < max_step && checks_in_step >= STEP_UP_AFTER_CHECKS
-
-  # 段階を1つ上げる / 戻す。範囲外なら何もしない。戻しても責めない（記録は消えない）
-  def change_step!(direction)
-    target = direction.to_s == "next" ? step + 1 : step - 1
-    return unless stepped? && target.between?(1, max_step)
-
-    update!(step: target, step_started_on: Date.current)
-  end
+  # 段階（ステップ）の進み方は HabitSteps が担当する
+  def steps = HabitSteps.new(self)
 
   # この日にやる習慣か（やらない曜日は「今日はお休み」として見せる）
   def active_on?(date = Date.current) = weekdays.include?(date.wday)
@@ -98,18 +78,18 @@ class CustomRoutine < ApplicationRecord
 
   private
 
-  # フォームからは文字列で届くので、整数に直して重複を除き、並べておく（空欄は取り除く）
   # 作ったその日から、最初の段階を数え始める
   def start_first_step
     self.step_started_on ||= Date.current
   end
 
   def step_within_range
-    return unless stepped? && !step.between?(1, [ max_step, 1 ].max)
+    return unless steps.available? && !step.between?(1, [ steps.max, 1 ].max)
 
     errors.add(:step, :inclusion)
   end
 
+  # フォームからは文字列で届くので、整数に直して重複を除き、並べておく（空欄は取り除く）
   def normalize_weekdays
     self.weekdays = Array(weekdays).reject(&:blank?).map(&:to_i).uniq.sort
   end
