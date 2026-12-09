@@ -15,15 +15,15 @@
     <%# 並べ替え: 2つ以上あるときだけ、上へ・下へ。押し間違いに強いよう、1つずつ動く %>
     <% if local_assigns[:movable] %>
       <div class="flex flex-none gap-1">
-        <%= button_to move_custom_routine_path(custom_routine, direction: "up"), method: :patch, disabled: local_assigns[:first], class: "grid size-9 place-items-center rounded-full bg-surface-muted text-ink-muted disabled:opacity-30", aria: { label: t("custom_routines.move_up") }, form: { class: "contents" } do %>
+        <%= button_to move_custom_routine_path(custom_routine, direction: "up"), method: :patch, disabled: local_assigns[:first], class: "grid size-11 place-items-center rounded-full bg-surface-muted text-ink-muted disabled:opacity-30", aria: { label: t("custom_routines.move_up") }, form: { class: "contents" } do %>
           <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
         <% end %>
-        <%= button_to move_custom_routine_path(custom_routine, direction: "down"), method: :patch, disabled: local_assigns[:last], class: "grid size-9 place-items-center rounded-full bg-surface-muted text-ink-muted disabled:opacity-30", aria: { label: t("custom_routines.move_down") }, form: { class: "contents" } do %>
+        <%= button_to move_custom_routine_path(custom_routine, direction: "down"), method: :patch, disabled: local_assigns[:last], class: "grid size-11 place-items-center rounded-full bg-surface-muted text-ink-muted disabled:opacity-30", aria: { label: t("custom_routines.move_down") }, form: { class: "contents" } do %>
           <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         <% end %>
       </div>
     <% end %>
-    <%= link_to t("custom_routines.edit"), edit_custom_routine_path(custom_routine), class: "text-sm font-bold text-ink-muted" %>
+    <%= link_to t("custom_routines.edit"), edit_custom_routine_path(custom_routine), class: "grid min-h-11 place-items-center px-1 text-sm font-bold text-ink-muted" %>
   </div>
   <div class="mt-2.5">
     <% if checked %>

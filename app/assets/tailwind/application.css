@@ -15,8 +15,8 @@
   --color-card: #fff;             /* カード・ナビ背景 */
   --color-ink: #1f3d31;           /* 見出し（深い森の緑） */
   --color-ink-body: #2f4a3e;      /* 本文 */
-  --color-ink-muted: #5c6f64;     /* 補足 */
-  --color-ink-faint: #5c6f64;     /* 非活性・タブ（コントラスト確保のため補足と同色） */
+  --color-ink-muted: #4f6257;     /* 補足 */
+  --color-ink-faint: #4f6257;     /* 非活性・タブ（コントラスト確保のため補足と同色） */
   --color-line: #e3eae0;          /* 区切り線 */
   --color-surface-muted: #eaf0e6; /* 二次ボタン背景 */
 
@@ -69,6 +69,11 @@
 
   /* モーション: ゆっくり穏やかに */
   --ease-calm: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+  /* キーボードや支援技術で操作したとき、いまの位置が見えるようにする（マウスでは出ない） */
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
 }
 
 @layer components {
