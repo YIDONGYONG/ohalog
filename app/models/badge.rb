@@ -2,7 +2,7 @@
 # 「もらえた」ことだけを見せる設計。連続日数など、途切れると失う条件は使わない（休んでも消えない）。
 # 既にある記録から毎回計算するので、保存先（テーブル）は持たない。
 class Badge
-  # 迎えた朝の回数（User#mornings_count）が、この数に達したらもらえる
+  # 何かひとつでもできた日の数（User#practiced_dates）が、この数に達したらもらえる
   MORNING_MILESTONES = { first_morning: 1, mornings_10: 10, mornings_30: 30, mornings_100: 100 }.freeze
   # ユーザーのレベルが、この数に達したらもらえる
   LEVEL_MILESTONES = { level_2: 2, level_5: 5 }.freeze
@@ -50,7 +50,7 @@ class Badge
   def mornings = achieved_dates.size
 
   def achieved_dates
-    @achieved_dates ||= @user.routine_logs.where(achieved: true).distinct.order(:recorded_on).pluck(:recorded_on)
+    @achieved_dates ||= @user.practiced_dates
   end
 
   # 4つのルーティンを、同じ日にすべて達成した日がある

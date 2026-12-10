@@ -32,7 +32,7 @@ class MonthlyChallenge
   def month_for(date) = Month.new(date: date, days: days_by_month.fetch(date, 0))
 
   def days_by_month
-    @days_by_month ||= @user.routine_logs.where(achieved: true, recorded_on: ..@today).distinct.pluck(:recorded_on)
+    @days_by_month ||= @user.practiced_dates.select { |date| date <= @today }
                             .group_by(&:beginning_of_month).transform_values(&:size)
   end
 end

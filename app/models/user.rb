@@ -41,6 +41,13 @@ class User < ApplicationRecord
 
   def mornings_count = routine_logs.where(achieved: true).distinct.count(:recorded_on)
 
+  # 何かひとつでもできた日（古い順）。基本の4つと自分で追加した習慣の両方を数える。バッジはこの日で決める
+  def practiced_dates
+    basic = routine_logs.where(achieved: true).distinct.pluck(:recorded_on)
+    own = CustomRoutineCheck.joins(:custom_routine).where(custom_routines: { user_id: id }).distinct.pluck(:checked_on)
+    (basic | own).sort
+  end
+
   # 4つのルーティンを、今日すべて達成したか（お祝いの演出に使う）
   def cleared_all_today?
     routines.count == Routine.categories.size &&
