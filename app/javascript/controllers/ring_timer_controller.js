@@ -7,14 +7,14 @@ import { ensurePermission } from "../timer/notifier.js"
 // 画面を移動しても、リロードしても、アプリを閉じて開き直しても、正しい残り時間から続きを描く。
 // 経過時間は、開始時刻との差(endAt - 現在時刻)で毎回計算する。1秒ずつ引く方式は使わない。
 // 描画は requestAnimationFrame、隠れたタブで止まる間は setTimeout と visibilitychange で補う。
-// 終わった(または「ここまででOK」)ら、開始時刻と「できた秒数」を Turbo のフォームで送る。
+// 終わったら、開始時刻と「できた秒数」を Turbo のフォームで送る。
 const RADIUS = 52
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 const WARN_BEFORE_SECONDS = (total) => (total >= 60 ? 10 : 3) // 終わる何秒前に知らせるか
 const RETRY_SHOWN_AFTER_MS = 4000 // 送ったのにカードが差し替わらないとき、再送ボタンを出すまでの時間
 
 export default class extends Controller {
-  static targets = ["face", "ring", "remaining", "percent", "status", "startButton", "pauseButton", "stopButton",
+  static targets = ["face", "ring", "remaining", "percent", "status", "startButton", "pauseButton",
                     "retryButton", "form", "startedAt", "actualSeconds"]
   static values = { seconds: Number, pauseable: Boolean, activityKey: String, label: String, anchor: String }
 
@@ -43,25 +43,15 @@ export default class extends Controller {
     ensurePermission() // 完了通知の許可は、ユーザーのタップの中で求める
     this.prepareAudio() // 音も、タップの中で準備する(ブラウザの自動再生制限のため)
     // 連打・複数タブでも、タイマーは1つだけ(すでにあれば作らず、いまの状態に合わせるだけ)
-    const result = timerStore.start({
+    timerStore.start({
       activityKey: this.activityKeyValue, label: this.labelValue, anchor: this.anchorValue, totalMs: this.secondsValue * 1000
     })
-    if (result.ok) this.announce("はじまりました")
     this.sync()
   }
 
   togglePause() {
     if (this.model?.status === "running") timerStore.pause()
     else if (this.model?.status === "paused") timerStore.resume()
-    this.sync()
-  }
-
-  // 途中でやめても、できた分をそのまま認める
-  stop() {
-    if (!this.model || this.model.status === "finished") return
-    const stopped = timerStore.stop()
-    if (!stopped) { timerStore.clear(this.activityKeyValue); return this.sync() } // 1秒未満は記録せず待機に戻す
-    this.announce(`${this.durationJa(M.actualSeconds(stopped))}できました。ここまでで、じゅうぶん立派な一歩です`)
     this.sync()
   }
 
@@ -91,13 +81,12 @@ export default class extends Controller {
     this.ringTarget.style.strokeDashoffset = CIRCUMFERENCE
     this.setRemaining(this.secondsValue)
     this.percentTarget.textContent = "0"
-    this.stopButtonTarget.classList.add("hidden")
     this.retryButtonTarget.classList.add("hidden")
     if (this.hasPauseButtonTarget) this.pauseButtonTarget.classList.add("hidden")
     this.startButtonTarget.classList.remove("hidden")
     // 別のタイマーが進行中なら、2つ目は始められない
     this.startButtonTarget.disabled = this.otherActive
-    this.startButtonTarget.textContent = this.otherActive ? "他のタイマーが実行中" : "はじめる"
+    this.startButtonTarget.textContent = this.otherActive ? "他のタイマーが実行中" : "Start"
     this.statusTarget.textContent = ""
   }
 
@@ -105,7 +94,6 @@ export default class extends Controller {
     const s = this.model
     this.face().classList.remove("ring-done")
     this.startButtonTarget.classList.add("hidden")
-    this.stopButtonTarget.classList.remove("hidden")
     this.retryButtonTarget.classList.add("hidden")
     if (this.hasPauseButtonTarget) {
       this.pauseButtonTarget.classList.remove("hidden")
@@ -220,11 +208,10 @@ export default class extends Controller {
   face() { return this.faceTarget }
   hideButtons() {
     this.startButtonTarget.classList.add("hidden")
-    this.stopButtonTarget.classList.add("hidden")
     if (this.hasPauseButtonTarget) this.pauseButtonTarget.classList.add("hidden")
   }
 
-  // 読み上げ(aria-live)は、はじまりと完了のときだけ(同じ文言のときは更新しない)
+  // 読み上げ(aria-live)は、完了のときだけ(同じ文言のときは更新しない)
   announce(message) { if (this.statusTarget.textContent !== message) this.statusTarget.textContent = message }
 
   durationJa(seconds) {

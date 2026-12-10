@@ -1,5 +1,5 @@
 <%# 円形のリングタイマー（kind: :timer）。動きは ring_timer_controller.js。locals: routine, seconds
-    状態: 待機(空のリング + はじめる) → 進行中(リングが時計回りに満ちる) → 完了(セージ色 + できました) %>
+    状態: 待機(空のリング + Start) → 進行中(リングが時計回りに満ちる) → 完了(セージ色 + できました) %>
 <% pauseable = local_assigns.fetch(:pauseable, seconds >= 300) %>
 <div class="contents"
      data-controller="ring-timer"
@@ -18,15 +18,14 @@
     <span class="ring-label routine-ring-text"><span><span data-ring-timer-target="percent">0</span>%</span></span>
   </div>
 
-  <%# 残り時間。読み上げは「はじまり」と「完了」のときだけ(残り時間そのものは読み上げない) %>
+  <%# 残り時間。読み上げは「完了」のときだけ(残り時間そのものは読み上げない) %>
   <span class="col-start-1 row-start-2 mt-3 justify-self-center text-sm font-extrabold text-ink tabular-nums" data-ring-timer-target="remaining"><%= seconds < 60 ? seconds : format("%d:%02d", seconds / 60, seconds % 60) %></span>
 
   <div class="col-span-2 col-start-2 row-start-2 mt-3 flex w-full gap-1.5 whitespace-nowrap [&>button]:!px-2 [&>button]:!py-2 [&>button]:text-xs">
-    <button type="button" class="btn btn-primary w-full" data-ring-timer-target="startButton" data-action="ring-timer#start">はじめる</button>
+    <button type="button" class="btn btn-primary w-full" data-ring-timer-target="startButton" data-action="ring-timer#start">Start</button>
     <% if pauseable %>
       <button type="button" class="btn btn-secondary hidden w-full" data-ring-timer-target="pauseButton" data-action="ring-timer#togglePause">一時停止</button>
     <% end %>
-    <button type="button" class="btn btn-secondary hidden w-full" data-ring-timer-target="stopButton" data-action="ring-timer#stop">ここまででOK</button>
     <%# 送ったのに記録されなかったとき(通信の失敗など)だけ表示される。タイマーの結果は消えない %>
     <button type="button" class="btn btn-secondary hidden w-full" data-ring-timer-target="retryButton" data-action="ring-timer#retry">もう一度送る</button>
   </div>

@@ -18,7 +18,7 @@ RSpec.describe "自分のルーティン", type: :request do
     expect(response.body).to include("追加しました")
     expect(response.body).to include("水を飲む")
     expect(response.body).not_to include("{checked")
-    expect(response.body).to include("できた")
+    expect(response.body).to include("Start")
     expect(response.body).to include("自分のルーティン")
   end
 

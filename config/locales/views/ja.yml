@@ -124,7 +124,7 @@ ja:
   routines:
     level_short: "レベル %{level} / %{max}"
     done_today: 今日できました
-    check: できた
+    check: Start
   custom_routines:
     add_label: ルーティンを追加
     move_up: 1つ上へ
@@ -200,7 +200,7 @@ ja:
     edit_title: ルーティンを編集
     back: ルーティンへ戻る
     edit: 編集
-    check: できた
+    check: Start
     done: 今日できました
     undo: 取り消す
     minutes_label: 目安 %{count}分
