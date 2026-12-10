@@ -56,8 +56,8 @@ class CustomRoutine < ApplicationRecord
     "lib_mood" => { icon: "heart", minutes: [ nil, nil, nil, nil, nil, nil ] },
     "lib_study" => { icon: "pen", minutes: [ 5, 10, 15, 20, 30, 30 ] }
   }.freeze
-  # 「目標」の画面に最初から出す、人気の上位の数
-  TOP_LIBRARY_COUNT = 10
+  # 新しい習慣の画面で最初に見せる5つ。選びやすいように、分野（睡眠・水・食事・勉強・日記）を散らす。残りは「もっと見る」の中
+  FEATURED_LIBRARY_KEYS = %w[lib_sleep lib_water lib_meal lib_study lib_diary].freeze
   # 段階を選んで始められる習慣すべて
   STAGED_PRESETS = GOAL_PRESETS.merge(LIBRARY_PRESETS).freeze
   # 期限の欄にはじめから入れておく日数

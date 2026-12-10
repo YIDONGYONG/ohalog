@@ -12,7 +12,7 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     get root_path
     expect(response.body).to include(%(href="#{new_goal_path}"))
     get new_goal_path
-    expect(response.body).to include("人気の習慣 TOP10", "睡眠をしっかりとる")
+    expect(response.body).to include("人気の習慣", "睡眠をしっかりとる")
   end
 
   it "段階の数とタイマーの分数がそろっている" do
@@ -184,12 +184,14 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     end
   end
 
-  it "目標の画面に、人気の上位10個が順番どおりに出る。11位より下は出ない" do
+  it "最初は5つだけ見せて、残りは「もっと見る」の中にある" do
     get new_goal_path
-    names = CustomRoutine::LIBRARY_PRESETS.keys.map { |key| I18n.t("goals.habits.#{key}") }
-    shown = Nokogiri::HTML(response.body).css("main a strong").map { |node| node.text.strip }
-    expect(shown).to eq names.first(10)
-    expect(response.body).not_to include("1位", "人気No.1", "筋トレ")
+    page = Nokogiri::HTML(response.body)
+    names = ->(nodes) { nodes.map { |node| node.text.strip } }
+    expect(names.(page.css("main > a strong"))).to eq %w[睡眠をしっかりとる 水を2リットル飲む 体にいい食事] + [ I18n.t("goals.habits.lib_study"), I18n.t("goals.habits.lib_diary") ]
+    expect(page.at_css("main details summary").text.strip).to eq "もっと見る"
+    expect(page.css("main details a strong").size).to eq CustomRoutine::LIBRARY_PRESETS.size - 5
+    expect(response.body).not_to include("TOP10", "筋トレ")
   end
 
   it "目標の画面にも、ルーティンと同じ「＋」がある。段階を選ぶ画面にはない" do

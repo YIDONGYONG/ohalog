@@ -1,13 +1,24 @@
-<%# 目標設定の入口: 人気の上位10個。どれも小さな段階から始める %>
+<%# 目標設定の入口: まず5つ。どれも小さな段階から始める %>
 <div class="page">
   <%= render "shared/hero", title: t(".title"), compact: true %>
   <main class="page-body page-body-tight max-w-md space-y-3">
     <p class="px-1 text-sm text-ink-muted"><%= t(".lead") %></p>
     <% added = current_user.custom_routines.where(preset_key: CustomRoutine::STAGED_PRESETS.keys).index_by(&:preset_key) %>
-    <h2 class="px-1 text-lg font-bold text-ink"><%= t(".ranking", count: CustomRoutine::TOP_LIBRARY_COUNT) %></h2>
-    <% CustomRoutine::LIBRARY_PRESETS.keys.first(CustomRoutine::TOP_LIBRARY_COUNT).each do |key| %>
-      <%= render "goals/card", key: key, routine: added[key], note: t("goals.library.goal", step: t("custom_routines.preset_steps.#{key}").last) %>
+    <h2 class="px-1 text-lg font-bold text-ink"><%= t(".popular") %></h2>
+    <% card = ->(key) { render "goals/card", key: key, routine: added[key], note: t("goals.library.goal", step: t("custom_routines.preset_steps.#{key}").last) } %>
+    <% CustomRoutine::FEATURED_LIBRARY_KEYS.each do |key| %>
+      <%= card.(key) %>
     <% end %>
+
+    <%# 一度に並べると選びにくいので、残りは開いたときだけ %>
+    <details class="group">
+      <summary class="btn btn-secondary w-full cursor-pointer list-none group-open:hidden [&::-webkit-details-marker]:hidden"><%= t(".more") %></summary>
+      <div class="space-y-3">
+        <% (CustomRoutine::LIBRARY_PRESETS.keys - CustomRoutine::FEATURED_LIBRARY_KEYS).each do |key| %>
+          <%= card.(key) %>
+        <% end %>
+      </div>
+    </details>
     <p class="pt-2 text-center text-sm"><%= link_to t(".own"), new_custom_routine_path, class: "topnav-link" %></p>
   </main>
 </div>
