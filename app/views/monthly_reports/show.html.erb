@@ -5,14 +5,22 @@
   <%= render "shared/hero", title: t(".title"), compact: true %>
 
   <main class="page-body page-body-tight max-w-md space-y-4">
-    <%# 月の切り替え（未来の月へは進めない） %>
-    <nav class="card flex items-center justify-between !p-3" aria-label="月の切り替え">
-      <%= link_to "‹", monthly_report_path(month: report.previous_month.strftime("%Y-%m")), class: "btn btn-secondary !px-4", aria: { label: "前の月" } %>
-      <h2 class="text-lg font-bold text-ink"><%= l(report.month_start, format: t(".month_format")) %></h2>
-      <% if report.current_month? %>
-        <span class="btn btn-secondary !px-4 opacity-40" aria-hidden="true">›</span>
-      <% else %>
-        <%= link_to "›", monthly_report_path(month: report.next_month.strftime("%Y-%m")), class: "btn btn-secondary !px-4", aria: { label: "次の月" } %>
+    <%# 月の切り替え: 選んでいる月を真ん中に、前後2か月のカードを並べる。未来と登録前の月は薄くして押せない %>
+    <h2 class="sr-only"><%= l(report.month_start, format: t(".month_format")) %></h2>
+    <nav class="grid grid-cols-5 gap-2" aria-label="月の切り替え">
+      <% @months.each do |month| %>
+        <% selected = month == report.month_start %>
+        <% card = "flex flex-col items-center gap-1 rounded-2xl py-3 no-underline #{selected ? "bg-brand text-white shadow-card" : "bg-card text-ink"}" %>
+        <% content = capture do %>
+          <span class="text-xs <%= "text-ink-muted" unless selected %>"><%= month.year %></span>
+          <span class="text-2xl font-bold tabular-nums"><%= month.month %></span>
+          <span class="text-xs <%= "text-ink-muted" unless selected %>">月</span>
+        <% end %>
+        <% if @selectable.cover?(month) %>
+          <%= link_to content, monthly_report_path(month: month.strftime("%Y-%m")), class: card, aria: { label: l(month, format: t(".month_format")), current: ("date" if selected) } %>
+        <% else %>
+          <span class="<%= card %> opacity-40" aria-hidden="true"><%= content %></span>
+        <% end %>
       <% end %>
     </nav>
 
