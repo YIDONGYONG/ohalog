@@ -251,6 +251,8 @@ ja:
     check: Start
     done: Success!
     undo: 取り消す
+    remove: "「%{name}」を削除"
+    remove_confirm: "「%{name}」を削除しますか？\n記録もいっしょに削除されます。"
     minutes_label: 目安 %{count}分
     form:
       weekdays: やる曜日

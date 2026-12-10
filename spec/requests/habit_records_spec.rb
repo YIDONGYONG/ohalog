@@ -81,6 +81,16 @@ RSpec.describe "SMART目標の今日の記録", type: :request do
     expect(response.body).not_to include("取り消す")
   end
 
+  it "右上の×は、確認してから削除する" do
+    get routines_path
+    form = Nokogiri::HTML(response.body).at_css(%(form[data-turbo-confirm][action="#{custom_routine_path(routine)}"]))
+    expect(form["data-turbo-confirm"]).to include("「#{routine.name}」を削除しますか？")
+    expect(form.at_css('input[name="_method"]')["value"]).to eq "delete"
+
+    expect { delete custom_routine_path(routine) }.to change(CustomRoutine, :count).by(-1)
+    expect(response).to redirect_to(routines_path)
+  end
+
   it "ホームに今日やることが出て、目標の画面を開ける。記録すると「できました」" do
     get root_path
     expect(response.body).to include("読む本を、目につく所に置く", %(href="#{habit_plan_path(plan)}"))
