@@ -194,14 +194,15 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     CustomRoutine::LIBRARY_PRESETS.each_key { |key| expect(response.body).to include(I18n.t("goals.habits.#{key}")) }
   end
 
-  it "目標の画面にも、ルーティンと同じ「＋」がある。段階を選ぶ画面にはない" do
+  it "「＋」は一覧のいちばん下にある。下部タブには置かない" do
     get new_goal_path
-    plus = Nokogiri::HTML(response.body).at_css("a.tab-add")
-    expect(plus["href"]).to eq new_custom_routine_path
-    expect(plus["data-controller"]).to eq "scroll-reveal"
+    page = Nokogiri::HTML(response.body)
+    expect(page.css("main > a").last["href"]).to eq new_custom_routine_path
+    expect(page.css("main > a").last["aria-label"]).to eq "ルーティンを追加"
+    expect(page.at_css("a.tab-add")).to be_nil
 
-    get new_goal_path(habit: "lib_sleep")
-    expect(response.body).not_to include('class="tab-add"')
+    get routines_path
+    expect(Nokogiri::HTML(response.body).at_css("a.tab-add")).to be_present
   end
 
   it "下部の「新しい習慣」タブから開く" do

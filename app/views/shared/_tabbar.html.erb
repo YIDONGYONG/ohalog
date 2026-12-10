@@ -8,8 +8,8 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
     <%= t("nav.goals") %>
   <% end %>
-  <%# 中央の丸い「＋」: ルーティン一覧と目標の一覧に置き、下へスクロールしたら現れる %>
-  <% if (controller_name == "routines" && action_name == "index") || (controller_name == "goals" && action_name == "new" && params[:habit].blank?) %>
+  <%# 中央の丸い「＋」: ルーティン一覧に置き、下へスクロールしたら現れる %>
+  <% if controller_name == "routines" && action_name == "index" %>
     <%= link_to new_custom_routine_path, class: "tab-add", aria: { label: t("custom_routines.add_label") }, data: { controller: "scroll-reveal" } do %>
       <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
     <% end %>
