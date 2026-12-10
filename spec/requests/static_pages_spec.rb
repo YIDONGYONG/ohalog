@@ -18,22 +18,19 @@ RSpec.describe "StaticPages", type: :request do
       expect(response.body).not_to include("レベル1からスタート", 'id="today_habit"')
     end
 
-    it "shows a single step with one start button, then the finished state" do
+    it "基本の4つを同じカードで出し、終わったら伝える" do
       post routines_path
       get root_path
-      expect(response.body).to include("goal-card").and include("玄関の前に10秒立つ")
-
-      expect(response.body.scan('class="goal-card"').size).to eq 2
+      expect(response.body).to include("玄関の前に10秒立つ")
+      expect(response.body.scan("habit-card-title").size).to eq 4
 
       user.routines.find_by(category: :meditation).record_missed!
       get root_path
-      expect(response.body.scan('class="goal-card"').size).to eq 2
       expect(response.body).to include("今日はお休み")
 
       user.routines.reject(&:meditation?).each { |r| r.record_achieved! }
       get root_path
-      expect(response.body).to include("今日の一歩、できました")
-      expect(response.body.scan('class="goal-card"').size).to eq 1 # 瞑想だけ残る
+      expect(response.body).to include("今日の習慣、できました")
     end
   end
 end

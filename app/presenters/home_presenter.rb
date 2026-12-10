@@ -54,9 +54,12 @@ class HomePresenter
   def habits = @habits ||= @user.custom_routines.in_order.includes(:habit_plan, :levels).to_a
   def todays_habits = @todays_habits ||= habits.select { |habit| habit.active_on?(today) }
 
-  # 大きく見せる1つ。いま「できた」にしたもの（結果を見せる）、なければ今日まだの最初のもの。全部できていれば nil
-  def focus_habit(just_done_id = nil)
-    todays_habits.find { |habit| habit.id == just_done_id } || todays_habits.find { |habit| !habit.checked_on?(today) }
+  # ホームに並べるカード。いま「できた」にしたもの（結果を見せる）→ まだのもの → 終わったもの の順。
+  # 同じ中では、自分で選んだ習慣を基本の4つより先に出す
+  def todays_cards(just_done_id = nil)
+    cards = todays_habits.map { |habit| HabitCard.for(habit, fresh: habit.id == just_done_id) } +
+            routines.map { |routine| HabitCard.for(routine) }
+    cards.sort_by.with_index { |card, index| [ card.fresh ? 0 : (card.pending? ? 1 : 2), index ] }
   end
 
   # 今日もう記録したルーティンに添える状態。まだなら nil

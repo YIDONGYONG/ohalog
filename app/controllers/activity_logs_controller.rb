@@ -7,7 +7,13 @@ class ActivityLogsController < ApplicationController
     # 連打・同時リクエストでも1日1回しか記録されないよう、ルーティンの行をロックして確認から保存までを直列にする
     @routine.with_lock do
       if @routine.recorded_today?
+        # 「最小だけ」の日は、あとから全部できたに直せる
+        @routine.upgrade_today! if log_params[:kind] == "full"
         @notice = "今日はすでに記録済みです"
+      elsif log_params[:kind] == "minimum"
+        # 最小だけ: できた日にはなるが、全部ではないので週のクリア日には数えない
+        @routine.record_achieved!(fully: false)
+        @fresh = true
       else
         @log = ActivityLog.build_for(@routine, started_at: log_params[:started_at], actual_seconds: log_params[:actual_seconds])
         if @log.save
@@ -28,7 +34,7 @@ class ActivityLogsController < ApplicationController
   private
 
   def log_params
-    params.require(:activity_log).permit(:activity_key, :started_at, :actual_seconds)
+    params.require(:activity_log).permit(:activity_key, :started_at, :actual_seconds, :kind)
   end
 
   def render_streams(status: :ok)

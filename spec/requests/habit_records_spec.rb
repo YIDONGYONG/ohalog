@@ -75,7 +75,7 @@ RSpec.describe "SMART目標の今日の記録", type: :request do
     expect(response.body).to include("最小だけ")
     post check_custom_routine_path(routine, kind: "minimum")
     follow_redirect!
-    expect(response.body).to include("（最小）")
+    expect(response.body).to include("最小の行動ができました", "全部もできた")
   end
 
   it "ふつうの自分のルーティンでも「最小だけ」を押せる" do
@@ -91,7 +91,7 @@ RSpec.describe "SMART目標の今日の記録", type: :request do
     record("minimum")
     follow_redirect!
     get root_path
-    expect(response.body).to include("読書を習慣にする ・ できました")
+    expect(response.body).to include("読書を習慣にする", "Success!")
   end
 
   it "他の人の目標には記録できない" do

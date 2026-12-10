@@ -1,29 +1,21 @@
-<%# 自分で選んだ習慣: 今日のひとつを大きく見せ、残りは下に小さく並べる。locals: home %>
-<% focus = home.focus_habit(flash[:fresh_custom_routine_id]) %>
-<% if focus %>
-  <%= render "static_pages/today_habit", habit: focus %>
-<% else %>
+<%# 今日の習慣: 自分で選んだものも基本の4つも、同じカードで並べる。locals: home %>
+<% cards = home.todays_cards(flash[:fresh_custom_routine_id]) %>
+<% if cards.empty? %>
   <section class="card rise space-y-1 text-center">
     <p class="eyebrow"><%= t("home.today_habit") %></p>
-    <p class="text-xl font-bold text-ink"><%= t(home.todays_habits.any? ? "home.all_done" : "home.rest_day") %></p>
-    <p class="text-sm text-ink-muted"><%= t(home.todays_habits.any? ? "home.all_done_note" : "home.rest_day_note") %></p>
+    <p class="text-xl font-bold text-ink"><%= t("home.rest_day") %></p>
+    <p class="text-sm text-ink-muted"><%= t("home.rest_day_note") %></p>
+  </section>
+<% elsif cards.none?(&:pending?) && cards.none?(&:fresh) %>
+  <section class="card card-amber rise space-y-1 text-center">
+    <p class="text-xl font-bold text-ink"><%= t("home.all_done") %></p>
+    <p class="text-sm text-ink-muted"><%= t("home.all_done_note") %></p>
   </section>
 <% end %>
 
-<% others = home.todays_habits - [ focus ] %>
-<% if others.any? %>
-  <section class="space-y-2" aria-labelledby="other-habits-title">
-    <h2 id="other-habits-title" class="eyebrow px-1"><%= t("home.others") %></h2>
-    <% others.each do |habit| %>
-      <%= link_to (habit.habit_plan ? habit_plan_path(habit.habit_plan) : routines_path(anchor: dom_id(habit))), class: "goal-card" do %>
-        <span class="goal-card-icon"><%= render "custom_routines/icon", icon: habit.icon %></span>
-        <span class="min-w-0 flex-1">
-          <%# 他のボタンと同じ高さにするため、2行に収める（状態は上の小さい行に添える） %>
-          <span class="block truncate text-xs leading-4 opacity-80"><%= [ habit.name, (t("home.done") if habit.checked_on?) ].compact.join(" ・ ") %></span>
-          <span class="block truncate text-[15px] leading-6 font-bold"><%= habit.todays_text %></span>
-        </span>
-        <span class="goal-card-go" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      <% end %>
-    <% end %>
-  </section>
+<% cards.each_with_index do |card, index| %>
+  <%# いちばん上の1枚には目印を付ける %>
+  <div <% if index.zero? %>id="today_habit"<% end %>>
+    <%= render "habits/card", card: card, back_to: "home" %>
+  </div>
 <% end %>

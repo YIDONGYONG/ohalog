@@ -7,7 +7,8 @@ RSpec.describe "ホームは自分で選んだ習慣が主役", type: :request d
 
   def start(habit, extra = {}) = post(goal_path, params: { habit: habit }.merge(extra))
   def page = Nokogiri::HTML(response.body)
-  def focus_title = page.at_css("#today-habit-title")&.text&.strip
+  def focus_title = page.at_css("#today_habit .habit-card-title")&.text&.strip
+  def card_titles = page.css(".habit-card-title").map { |node| node.text.strip }
   def habit(key) = user.custom_routines.find_by!(preset_key: key)
 
   it "習慣・段階・いつやるかを選ぶと、ホームに今日の習慣が出る" do
@@ -27,13 +28,14 @@ RSpec.describe "ホームは自分で選んだ習慣が主役", type: :request d
     expect(habit("lib_sleep")).to have_attributes(cue: nil, time_of_day: "anytime")
   end
 
-  it "大きく出すのは1つだけで、残りは下に並べる" do
+  it "どの習慣も同じカードで、まだのものから順に並ぶ" do
     start("lib_sleep")
     start("lib_early_bed")
     get root_path
-    expect(page.css("#today_habit").size).to eq 1
-    expect(focus_title).to eq "いつもより15分長く寝る"
-    expect(page.at_css('[aria-labelledby="other-habits-title"]').text).to include("早く寝る")
+    expect(card_titles).to eq [ "いつもより15分長く寝る", "寝る時間のアラームを設定する" ]
+    page.css("section.card:has(.habit-card-title)").each do |card|
+      expect(card.text).to include("今日の習慣", "Start", "最小だけできた")
+    end
   end
 
   it "ホームで押すとホームに戻り、Success が出る。開き直すと次の習慣になる" do
@@ -84,7 +86,6 @@ RSpec.describe "ホームは自分で選んだ習慣が主役", type: :request d
     habit("lib_sleep").check!
     get root_path
     expect(response.body).to include("今日の習慣、できました")
-    expect(page.at_css("#today_habit")).to be_nil
   end
 
   it "分の段階は、ホームでタイマーになる" do
@@ -95,10 +96,49 @@ RSpec.describe "ホームは自分で選んだ習慣が主役", type: :request d
     expect(timer.at_css("form")["action"]).to eq check_custom_routine_path(habit("lib_study"), back_to: "home")
   end
 
-  it "基本のルーティンがある人は、自分の習慣の下に出る" do
+  it "基本の4つも同じカードで、自分の習慣の下に並ぶ" do
     post routines_path
     start("lib_sleep")
     get root_path
-    expect(response.body.index('id="today_habit"')).to be < response.body.index("今日の一歩")
+    expect(card_titles.size).to eq 5
+    expect(card_titles.first).to eq "いつもより15分長く寝る"
+    page.css("section.card:has(.habit-card-title)").each do |card|
+      expect(card.text).to include("今日の習慣", "最小だけできた")
+    end
+
+    get routines_path
+    expect(card_titles.size).to eq 5
+  end
+
+  describe "基本の4つのカード" do
+    before { post routines_path }
+
+    let(:headers) { { "Accept" => "text/vnd.turbo-stream.html", "Referer" => root_url } }
+    let(:exercise) { user.routines.find_by!(category: :exercise) }
+    def record(kind) = post(activity_logs_path(activity_log: { activity_key: "exercise", kind: kind }), headers: headers)
+
+    it "「最小だけできた」はできたになるが、全部には数えない。あとで全部に直せる" do
+      record("minimum")
+      expect(response.body).to include("Success!", "全部もできた", "back_to=home")
+      expect(exercise.logs.sole).to have_attributes(achieved: true, completed_fully: false)
+
+      record("full")
+      expect(exercise.logs.sole.completed_fully).to be true
+    end
+
+    it "取り消すと、まだの状態に戻る" do
+      record("minimum")
+      delete undo_routine_path(exercise, back_to: "home")
+      expect(response).to redirect_to(root_path)
+      expect(exercise.reload).not_to be_recorded_today
+      expect(exercise.logs).to be_empty
+    end
+
+    it "他の人の記録は取り消せない" do
+      other = User.create!(email: "x@example.com", password: "password1", first_name: "c", last_name: "d")
+      theirs = other.routines.create!(category: :reading, current_level: 1)
+      delete undo_routine_path(theirs)
+      expect(response).to have_http_status(:not_found)
+    end
   end
 end

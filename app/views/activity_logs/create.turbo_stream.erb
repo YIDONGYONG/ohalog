@@ -1,5 +1,7 @@
-<%= turbo_stream.replace dom_id(@routine), partial: "routines/routine",
-      locals: { routine: @routine, today_log: @today_logs[@routine.category], notice: @notice, fresh: @fresh } %>
+<%# ホームから押したときは、押したあともホームに戻れるように戻り先を引き継ぐ %>
+<%= turbo_stream.replace dom_id(@routine), partial: "habits/card",
+      locals: { card: HabitCard.for(@routine, message: @today_logs[@routine.category]&.message, notice: @notice, fresh: @fresh),
+                back_to: (URI(request.referer.to_s).path == root_path ? "home" : nil) } %>
 <%= turbo_stream.replace "routine_summary", partial: "routines/summary", locals: { summary: TodaySummary.new(current_user) } %>
 <%= turbo_stream.update "mornings_count", current_user.mornings_count %>
 <%# 4つすべて達成した瞬間だけ、画面中央にお祝いの演出を出す %>

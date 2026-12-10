@@ -1,4 +1,4 @@
-<%# ルーティン一覧: 4つのコアルーティンをカードで表示 %>
+<%# ルーティン一覧: 基本の4つも自分の習慣も、共通のカード(habits/_card)で表示 %>
 <div class="page">
   <header class="mx-auto flex max-w-md items-center gap-2 px-5 pt-6 pb-3">
     <h1 class="text-2xl font-extrabold tracking-tight text-ink">Routine</h1>
@@ -19,7 +19,7 @@
 
     <div class="space-y-3">
       <% @routines.each do |routine| %>
-        <%= render "routines/routine", routine: routine, today_log: @today_logs[routine.category] %>
+        <%= render "habits/card", card: HabitCard.for(routine, message: @today_logs[routine.category]&.message) %>
       <% end %>
     </div>
 
@@ -31,7 +31,7 @@
       </div>
       <div class="space-y-3">
         <% @custom_routines.each do |custom_routine| %>
-          <%= render "custom_routines/custom_routine", custom_routine: custom_routine, checked: @custom_checked_ids.include?(custom_routine.id) %>
+          <%= render "habits/card", card: HabitCard.for(custom_routine, fresh: flash[:fresh_custom_routine_id] == custom_routine.id) %>
         <% end %>
         <%# 追加カード(PC用): スマホでは下部タブ中央の「＋」から追加する %>
         <% if @custom_routines.size < CustomRoutine::MAX_PER_USER %>
