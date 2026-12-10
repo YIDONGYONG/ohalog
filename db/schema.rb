@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_140000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_150400) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -56,8 +56,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_140000) do
     t.date "checked_on", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "kind", default: "full", null: false
+    t.integer "level_number"
     t.index ["custom_routine_id", "checked_on"], name: "idx_on_custom_routine_id_checked_on_cd0535858a", unique: true
     t.index ["custom_routine_id"], name: "index_custom_routine_checks_on_custom_routine_id"
+    t.check_constraint "kind::text = ANY (ARRAY['full'::character varying, 'minimum'::character varying]::text[])", name: "custom_routine_checks_kind"
   end
 
   create_table "custom_routines", force: :cascade do |t|
@@ -74,7 +77,34 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_140000) do
     t.integer "step", default: 1, null: false
     t.date "step_started_on"
     t.string "cue"
+    t.datetime "archived_at"
     t.index ["user_id"], name: "index_custom_routines_on_user_id"
+  end
+
+  create_table "habit_plans", force: :cascade do |t|
+    t.bigint "custom_routine_id", null: false
+    t.string "behavior"
+    t.string "measure"
+    t.string "minimum_action"
+    t.integer "daily_minutes"
+    t.string "reason"
+    t.string "place"
+    t.date "starts_on"
+    t.date "review_on"
+    t.boolean "ai_used", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["custom_routine_id"], name: "index_habit_plans_on_custom_routine_id", unique: true
+  end
+
+  create_table "level_changes", force: :cascade do |t|
+    t.bigint "custom_routine_id", null: false
+    t.integer "from_level", null: false
+    t.integer "to_level", null: false
+    t.date "changed_on", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["custom_routine_id"], name: "index_level_changes_on_custom_routine_id"
   end
 
   create_table "mood_checks", force: :cascade do |t|
@@ -105,6 +135,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_140000) do
     t.datetime "updated_at", null: false
     t.index ["endpoint"], name: "index_push_subscriptions_on_endpoint", unique: true
     t.index ["user_id"], name: "index_push_subscriptions_on_user_id"
+  end
+
+  create_table "routine_levels", force: :cascade do |t|
+    t.bigint "custom_routine_id", null: false
+    t.integer "level_number", null: false
+    t.string "action_title", null: false
+    t.text "action_description"
+    t.string "minimum_action", null: false
+    t.decimal "target_value", precision: 12, scale: 2
+    t.string "target_unit"
+    t.integer "estimated_minutes"
+    t.string "completion_condition"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["custom_routine_id", "level_number"], name: "index_routine_levels_on_custom_routine_id_and_level_number", unique: true
+    t.check_constraint "level_number >= 1 AND level_number <= 8", name: "routine_levels_level_number_range"
   end
 
   create_table "routine_logs", force: :cascade do |t|
@@ -196,9 +242,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_140000) do
   add_foreign_key "coach_messages", "users"
   add_foreign_key "custom_routine_checks", "custom_routines"
   add_foreign_key "custom_routines", "users"
+  add_foreign_key "habit_plans", "custom_routines"
+  add_foreign_key "level_changes", "custom_routines"
   add_foreign_key "mood_checks", "users"
   add_foreign_key "progress_logs", "smart_goals"
   add_foreign_key "push_subscriptions", "users"
+  add_foreign_key "routine_levels", "custom_routines"
   add_foreign_key "routine_logs", "routines"
   add_foreign_key "routines", "users"
   add_foreign_key "smart_goals", "users"
