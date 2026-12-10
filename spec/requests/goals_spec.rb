@@ -12,7 +12,7 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     get root_path
     expect(response.body).to include(%(href="#{new_goal_path}"))
     get new_goal_path
-    expect(response.body).to include("筋トレ", "人気No.1", "ストレッチ", "読書", "水を飲む")
+    expect(response.body).to include("人気の習慣 TOP10", "睡眠をしっかりとる")
   end
 
   it "段階の数とタイマーの分数がそろっている" do
@@ -164,9 +164,8 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     get new_goal_path
     names = CustomRoutine::LIBRARY_PRESETS.keys.map { |key| I18n.t("goals.habits.#{key}") }
     shown = Nokogiri::HTML(response.body).css("main a strong").map { |node| node.text.strip }
-    expect(shown.last(10)).to eq names.first(10)
-    expect(shown).not_to include(names[10])
-    expect(response.body).to include("人気の習慣 TOP10", "10位")
+    expect(shown).to eq names.first(10)
+    expect(response.body).not_to include("1位", "人気No.1", "筋トレ")
   end
 
   it "目標の画面にも、ルーティンと同じ「＋」がある。段階を選ぶ画面にはない" do
@@ -186,7 +185,7 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
   end
 
   it "上限まで作っても一覧は開ける。新しく選ぶと知らせる" do
-    %w[muscle_goal stretch_goal water_goal].each { |key| start(key) }
+    %w[lib_sleep lib_early_bed lib_wake].each { |key| start(key) }
     get new_goal_path
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("追加済み")

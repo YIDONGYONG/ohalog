@@ -1,18 +1,12 @@
-<%# 目標設定の入口: おすすめの4つと、その下に人気の上位10個。どれも小さな段階から始める %>
+<%# 目標設定の入口: 人気の上位10個。どれも小さな段階から始める %>
 <div class="page">
   <%= render "shared/hero", title: t(".title"), compact: true %>
   <main class="page-body page-body-tight max-w-md space-y-3">
     <p class="px-1 text-sm text-ink-muted"><%= t(".lead") %></p>
     <% added = current_user.custom_routines.where(preset_key: CustomRoutine::STAGED_PRESETS.keys).index_by(&:preset_key) %>
-    <% CustomRoutine::GOAL_PRESETS.each_key.with_index do |key, index| %>
-      <%= render "goals/card", key: key, routine: added[key], badge: (t(".popular") if index.zero?),
-                               note: t("goals.ranges.#{key}", count: t("custom_routines.preset_steps.#{key}").size) %>
-    <% end %>
-
-    <h2 class="px-1 pt-3 text-lg font-bold text-ink"><%= t(".ranking", count: CustomRoutine::TOP_LIBRARY_COUNT) %></h2>
-    <% CustomRoutine::LIBRARY_PRESETS.keys.first(CustomRoutine::TOP_LIBRARY_COUNT).each.with_index(1) do |key, rank| %>
-      <%= render "goals/card", key: key, routine: added[key], badge: t(".rank", rank: rank),
-                               note: t("goals.library.goal", step: t("custom_routines.preset_steps.#{key}").last) %>
+    <h2 class="px-1 text-lg font-bold text-ink"><%= t(".ranking", count: CustomRoutine::TOP_LIBRARY_COUNT) %></h2>
+    <% CustomRoutine::LIBRARY_PRESETS.keys.first(CustomRoutine::TOP_LIBRARY_COUNT).each do |key| %>
+      <%= render "goals/card", key: key, routine: added[key], note: t("goals.library.goal", step: t("custom_routines.preset_steps.#{key}").last) %>
     <% end %>
     <p class="pt-2 text-center text-sm"><%= link_to t(".own"), new_custom_routine_path, class: "topnav-link" %></p>
   </main>

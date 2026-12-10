@@ -712,9 +712,7 @@ ja:
     new:
       title: 目標設定
       lead: 人気の習慣から選んでください。小さく始めて、できたら少しずつ増やします。
-      popular: 人気No.1
       ranking: 人気の習慣 TOP%{count}
-      rank: "%{rank}位"
       added: 追加済み
       own: 自分で決めて作る
     deadline:

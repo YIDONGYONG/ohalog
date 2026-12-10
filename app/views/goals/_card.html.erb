@@ -1,11 +1,8 @@
-<%# 習慣を選ぶカード1枚。追加済みならルーティン画面のその行へ。locals: key, routine(追加済みなら), badge(任意), note %>
+<%# 習慣を選ぶカード1枚。追加済みならルーティン画面のその行へ。locals: key, routine(追加済みなら), note %>
 <%= link_to (routine ? routines_path(anchor: dom_id(routine)) : new_goal_path(habit: key)), class: "card flex items-center gap-3.5 !py-4 no-underline transition active:scale-[0.98]" do %>
   <span class="grid size-12 flex-none place-items-center rounded-2xl bg-surface-muted text-brand [&>svg]:size-6"><%= render "custom_routines/icon", icon: CustomRoutine::STAGED_PRESETS[key][:icon] %></span>
   <span class="min-w-0 flex-1">
-    <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <strong class="text-base text-ink"><%= t("goals.habits.#{key}") %></strong>
-      <% if badge %><span class="rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold text-white"><%= badge %></span><% end %>
-    </span>
+    <strong class="block text-base text-ink"><%= t("goals.habits.#{key}") %></strong>
     <span class="block truncate text-xs leading-relaxed text-ink-muted"><%= note %></span>
   </span>
   <span class="flex-none text-xs font-bold text-ink-muted"><%= routine ? t("goals.new.added") : "›" %></span>
