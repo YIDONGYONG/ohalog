@@ -70,19 +70,15 @@ RSpec.describe "SMART目標の今日の記録", type: :request do
     expect(routine.checks.order(:checked_on).pluck(:checked_on)).to eq [ Date.new(2026, 12, 14), Date.new(2026, 12, 15) ]
   end
 
-  it "ルーティン一覧にも「最小だけ」がある" do
+  it "ルーティン一覧には「最小だけ」「取り消す」を置かず、アイコンから編集を開く" do
     get routines_path
-    expect(response.body).to include("最小だけ")
+    expect(response.body).not_to include("最小だけ")
+    expect(response.body).to include(%(href="#{edit_custom_routine_path(routine)}"))
+
     post check_custom_routine_path(routine, kind: "minimum")
     follow_redirect!
     expect(response.body).to include("（最小）")
-  end
-
-  it "ふつうの自分のルーティンでも「最小だけ」を押せる" do
-    routine.destroy
-    user.custom_routines.create!(name: "水を飲む", icon: "water")
-    get routines_path
-    expect(response.body).to include("最小だけ")
+    expect(response.body).not_to include("取り消す")
   end
 
   it "ホームに今日やることが出て、目標の画面を開ける。記録すると「できました」" do

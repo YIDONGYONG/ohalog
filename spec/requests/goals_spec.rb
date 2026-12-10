@@ -97,16 +97,16 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     count.times { |i| routine.check!(Date.current - i, kind: kind) }
   end
 
-  it "あと何回かを見せて、5回できるまでは勧めない" do
+  it "5回できるまでは次の段階を勧めない。ホームには、あと何回かを出す" do
     start("muscle_goal")
-    get routines_path
-    expect(response.body).to include("あと5回できたら")
-
     done_days(4)
+    routine.checks.where(checked_on: Date.current).delete_all
+    routine.check!(Date.current - 4)
     expect(routine.steps).to have_attributes(remaining_for_next: 1, ready_for_next?: false)
-    get routines_path
+    get root_path
     expect(response.body).to include("あと1回できたら")
-    expect(response.body).not_to include("次の一歩へ進む")
+    get routines_path
+    expect(response.body).not_to include("次の一歩へ進む", "回できたら")
   end
 
   it "5回できたら次の段階を勧める。押すと10分になり、回数は数え直し" do

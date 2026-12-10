@@ -21,7 +21,7 @@ RSpec.describe "質問3つの目標設定", type: :request do
     get root_path
     expect(response.body).to include("起きたらすぐ", "スクワットを1回する")
     get routines_path
-    expect(response.body).to include("起きたらすぐ")
+    expect(response.body).to include("スクワットを1回する")
   end
 
   it "一歩が空や長すぎるときは、日本語で知らせて作らない" do

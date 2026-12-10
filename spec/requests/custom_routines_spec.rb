@@ -115,7 +115,7 @@ RSpec.describe "自分のルーティンのやる曜日", type: :request do
     travel_to Time.zone.local(2026, 12, 8, 9) do # 火曜
       user.custom_routines.create!(name: "筋トレ", icon: "walk", weekdays: [ 1 ])
       get routines_path
-      expect(response.body).to include("今日はお休みの日です").and include("月")
+      expect(response.body).to include("今日はお休みの日です")
     end
   end
 end
@@ -193,7 +193,8 @@ RSpec.describe "習慣の段階（ステップ）", type: :request do
     routine = create_walk
     expect(routine).to have_attributes(preset_key: "walk", step: 1)
     get routines_path
-    expect(response.body).to include("玄関に、靴を出しておく").and include("ステップ 1 / 5")
+    # 一覧は文字を少なく: 名前だけで、段階の内容は出さない
+    expect(response.body).not_to include("玄関に、靴を出しておく", "ステップ 1 / 5")
   end
 
   it "決まった回数できるまでは次の段階を勧めず、できたら勧める（勝手には上がらない）" do

@@ -1,13 +1,12 @@
-<%# 自分のルーティン1件の行。基本の4つと同じ配置: [アイコン] [名前] [輪] の下に、[ボタン(2列ぶん)] [右端のリンク]。locals: custom_routine, checked(今日できたか) %>
+<%# 自分のルーティン1件の行。基本の4つと同じ配置: [アイコン] [名前] [輪] の下に、ボタン。
+    文字を少なくするため、アイコンを押すと編集（段階を戻す・削除もそこで）。locals: custom_routine, checked(今日できたか) %>
 <% steps = custom_routine.steps %>
 <%# 今日まだで、タイマーで行う段階なら、輪とボタンをタイマーに置き換える %>
 <% timer_seconds = custom_routine.timer_seconds if !checked && custom_routine.active_on? %>
-<% sub = [ (t("tiny_goals.cues.#{custom_routine.cue}") if custom_routine.cue),
-           (t("custom_routines.minutes_label", count: custom_routine.minutes) if custom_routine.minutes && !steps.available?),
-           (t("custom_routines.times_of_day.#{custom_routine.time_of_day}") unless custom_routine.time_of_day == "anytime" || custom_routine.cue),
-           (custom_routine.weekdays.map { |wday| t("custom_routines.weekday_names")[wday] }.join("・") unless custom_routine.every_day?) ].compact %>
 <section id="<%= dom_id(custom_routine) %>" class="routine-row tone-planning">
-  <span class="routine-row-icon [&>svg]:size-6"><%= render "custom_routines/icon", icon: custom_routine.icon %></span>
+  <%= link_to edit_custom_routine_path(custom_routine), class: "routine-row-icon [&>svg]:size-6", aria: { label: "#{custom_routine.name} #{t("custom_routines.edit")}" } do %>
+    <%= render "custom_routines/icon", icon: custom_routine.icon %>
+  <% end %>
   <div class="min-w-0">
     <strong class="routine-row-title"><%= custom_routine.name %></strong>
     <%# SMART の質問で作った目標は、目標の内容へのリンクを添える（段階がなければ、具体的な行動も） %>
@@ -15,23 +14,15 @@
       <% if plan.behavior.present? && !steps.available? %><span class="routine-row-sub"><%= plan.behavior %></span><% end %>
       <%= link_to t("habit_plans.view"), habit_plan_path(plan), class: "block py-1 text-xs font-bold text-sage-deep underline" %>
     <% end %>
-    <%# おすすめから作った習慣は、いまの段階の内容を見せる（ごく小さな一歩から） %>
-    <% if steps.available? %><span class="routine-row-sub"><%= steps.current_text %></span><% end %>
-    <% details = [ (steps.own_levels? ? t("habit_levels.step", number: steps.current) : (t("custom_routines.step_label", step: steps.current, max: steps.max) if steps.available?)), *sub ].compact %>
-    <% if details.any? %><span class="block text-[11px] text-ink-muted"><%= details.join(" ・ ") %></span><% end %>
     <% if custom_routine.deadline_on %><span class="block text-[11px] font-bold text-sage-deep"><%= deadline_text(custom_routine.deadline_on) %></span><% end %>
   </div>
   <% if timer_seconds %>
     <%= render "routines/ring_timer", activity_key: custom_routine.timer_key, label: custom_routine.name, anchor: dom_id(custom_routine),
                                       url: check_custom_routine_path(custom_routine), seconds: timer_seconds, pauseable: true %>
-    <div class="col-span-3 mt-2 flex items-center justify-between gap-2">
-      <%= button_to t("habit_records.minimum"), check_custom_routine_path(custom_routine, kind: "minimum"), method: :post, class: "btn btn-secondary !py-2 text-xs", form: { class: "min-w-0" } %>
-      <%= link_to t("custom_routines.edit"), edit_custom_routine_path(custom_routine), class: "routine-row-link grid place-items-center" %>
-    </div>
   <% else %>
   <%= render "routines/progress_ring", percent: checked ? 100 : 0 %>
 
-  <div class="col-span-2 col-start-1 row-start-2 mt-3">
+  <div class="col-span-3 col-start-1 row-start-2 mt-3">
     <% if checked %>
       <%# ブラウザに残っているタイマーの状態を片付ける %>
       <span data-controller="timer-clear" data-timer-clear-activity-key-value="<%= custom_routine.timer_key %>" hidden></span>
@@ -46,26 +37,10 @@
       <%# やらない曜日: 責めずに「今日はお休み」と見せる（チェックは出さない） %>
       <p class="w-full rounded-2xl bg-surface-muted px-2 py-2 text-center text-xs text-ink-muted" role="status"><%= t("custom_routines.rest_day") %></p>
     <% else %>
-      <div class="flex gap-2">
-        <%= button_to t("custom_routines.check"), check_custom_routine_path(custom_routine), method: :post, class: "btn btn-primary w-full !py-2 text-xs", form: { class: "min-w-0 flex-1" } %>
-        <%# 忙しい日は「最小だけ」でもできたになる %>
-        <%= button_to t("habit_records.minimum_short"), check_custom_routine_path(custom_routine, kind: "minimum"), method: :post, class: "btn btn-secondary w-full !py-2 text-xs", form: { class: "min-w-0 flex-1" } %>
-      </div>
+      <%= button_to t("custom_routines.check"), check_custom_routine_path(custom_routine), method: :post, class: "btn btn-primary w-full !py-2 text-xs", form: { class: "w-full" } %>
     <% end %>
   </div>
-  <%# 右端は編集（並べ替え・段階を戻す操作は、編集画面にまとめる） %>
-  <div class="col-start-3 row-start-2 mt-3 flex flex-col items-end justify-self-end">
-    <%= link_to t("custom_routines.edit"), edit_custom_routine_path(custom_routine), class: "routine-row-link grid place-items-center" %>
-  </div>
   <% end %>
-  <% if checked %>
-    <%= button_to t("custom_routines.undo"), uncheck_custom_routine_path(custom_routine), method: :delete, class: "routine-row-link", form: { class: "col-span-3 mt-1 justify-self-center" } %>
-  <% end %>
-
-  <% if steps.more_steps? && !steps.ready_for_next? %>
-    <p class="col-span-3 mt-2 text-center text-[11px] text-sage-deep"><%= t("home.remaining", count: steps.remaining_for_next) %></p>
-  <% end %>
-
   <%# 十分できたら、次の一歩をそっと勧める（押すかどうかは本人しだい。勝手には上がらない） %>
   <% if steps.ready_for_next? %>
     <div class="col-span-3 mt-2 space-y-1 text-center">

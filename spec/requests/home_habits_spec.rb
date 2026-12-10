@@ -75,8 +75,6 @@ RSpec.describe "ホームは自分で選んだ習慣が主役", type: :request d
     start("lib_study")
     get root_path
     expect(page.at_css("#today_habit").text).to include("最小だけできた")
-    get routines_path
-    expect(response.body).to include("最小だけできた")
   end
 
   it "全部できたら、できたことを伝える" do
