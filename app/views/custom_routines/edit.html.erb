@@ -2,6 +2,8 @@
   <%= render "shared/hero", title: t("custom_routines.edit_title"), compact: true %>
   <main class="page-body page-body-tight max-w-md space-y-4">
     <%= render "form", custom_routine: @custom_routine %>
+    <%# 段階は保存のフォームとは別の操作なので、外に置く %>
+    <%= render "ai_steps", custom_routine: @custom_routine if @custom_routine.preset_key.blank? %>
     <%= render "arrange", custom_routine: @custom_routine %>
     <%= link_to t("custom_routines.back"), routines_path, class: "btn btn-secondary block" %>
   </main>

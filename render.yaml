@@ -31,6 +31,9 @@ services:
       - key: CONTACT_EMAIL
         sync: false
       # 定期購入の確認（手順は docs/SETUP.md）
+      # AI（今日のひとこと・段階づくり・週のふりかえり）。未設定なら定型文になる
+      - key: ANTHROPIC_API_KEY
+        sync: false
       - key: GOOGLE_PLAY_PACKAGE_NAME
         sync: false
       - key: GOOGLE_PLAY_SERVICE_ACCOUNT_JSON

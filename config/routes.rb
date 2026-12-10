@@ -33,6 +33,8 @@ Rails.application.routes.draw do
       patch :step
       # 水の習慣: 飲んだ杯数
       patch :cups
+      # AI で小さな段階に分ける
+      post :ai_steps, to: "ai_steps#create"
     end
   end
   resources :routines, only: %i[index create] do

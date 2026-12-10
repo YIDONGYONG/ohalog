@@ -1,0 +1,38 @@
+<%# 自分で作った習慣にだけ出す。AI の鍵がない環境では、まだ段階がなければ何も出さない。locals: custom_routine %>
+<% generator = AiStepGenerator.new(current_user) %>
+<% levels = custom_routine.levels.to_a %>
+<% if levels.any? || generator.available? || (current_user.guest? && AnthropicClient.new.configured?) %>
+  <section id="ai-steps" class="card scroll-mt-4 space-y-3" aria-labelledby="ai-steps-title">
+    <h2 id="ai-steps-title" class="field-label !mb-0"><%= t("ai_steps.title") %></h2>
+
+    <% if levels.any? %>
+      <ol class="divide-y divide-surface-muted">
+        <% levels.each do |level| %>
+          <li class="flex items-start gap-3 py-2" <%= 'aria-current="step"'.html_safe if level.level_number == custom_routine.step %>>
+            <span class="grid size-7 flex-none place-items-center rounded-full text-xs font-bold <%= level.level_number == custom_routine.step ? "bg-brand text-white" : "bg-surface-muted text-ink-muted" %>"><%= level.level_number %></span>
+            <span class="min-w-0 flex-1 [overflow-wrap:anywhere]">
+              <span class="block text-sm text-ink"><%= level.action_title %></span>
+              <span class="block text-xs text-ink-muted"><%= t("habit_levels.minimum", action: level.minimum_action) %></span>
+            </span>
+          </li>
+        <% end %>
+      </ol>
+    <% end %>
+
+    <% if current_user.guest? %>
+      <p class="text-xs leading-relaxed text-ink-muted"><%= t("ai_steps.guest") %></p>
+    <% elsif generator.available? %>
+      <p class="text-xs leading-relaxed text-ink-muted"><%= t("ai_steps.note", count: RoutineLevel::COUNT) %></p>
+      <% if generator.remaining.positive? %>
+        <%= button_to t(levels.any? ? "ai_steps.again" : "ai_steps.create"), ai_steps_custom_routine_path(custom_routine),
+                      class: "btn btn-primary w-full", data: { turbo_submits_with: t("ai_steps.creating") },
+                      form: { class: "contents", data: ({ turbo_confirm: t("ai_steps.confirm") } if levels.any?) } %>
+        <p class="text-center text-xs text-ink-muted"><%= t(current_user.premium? ? "ai_steps.left_month" : "ai_steps.left_free", count: generator.remaining) %></p>
+      <% elsif !current_user.premium? %>
+        <%= link_to t("ai_steps.upgrade"), premium_path, class: "btn btn-secondary block text-center" %>
+      <% else %>
+        <p class="text-center text-xs text-ink-muted"><%= t("ai_steps.limit") %></p>
+      <% end %>
+    <% end %>
+  </section>
+<% end %>
