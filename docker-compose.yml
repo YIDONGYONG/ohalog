@@ -37,6 +37,9 @@ services:
       TZ: Asia/Tokyo
       POSTGRES_PASSWORD: password
       SELENIUM_DRIVER_URL: http://chrome:4444/wd/hub
+      # Google ログイン（値はホストの環境変数から渡す。未設定なら空）
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
     ports:
       - "3000:3000"
     depends_on:

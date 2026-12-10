@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_150400) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_160000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -60,7 +60,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_150400) do
     t.integer "level_number"
     t.index ["custom_routine_id", "checked_on"], name: "idx_on_custom_routine_id_checked_on_cd0535858a", unique: true
     t.index ["custom_routine_id"], name: "index_custom_routine_checks_on_custom_routine_id"
-    t.check_constraint "kind::text = ANY (ARRAY['full'::character varying, 'minimum'::character varying]::text[])", name: "custom_routine_checks_kind"
+    t.check_constraint "kind::text = ANY (ARRAY['full'::character varying::text, 'minimum'::character varying::text])", name: "custom_routine_checks_kind"
   end
 
   create_table "custom_routines", force: :cascade do |t|
@@ -203,7 +203,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_150400) do
     t.integer "wake_minutes"
     t.date "reminded_on"
     t.date "followed_up_on"
+    t.string "google_uid"
     t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["google_uid"], name: "index_users_on_google_uid", unique: true
   end
 
   create_table "visions", force: :cascade do |t|

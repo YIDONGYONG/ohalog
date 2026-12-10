@@ -19,7 +19,8 @@
     <% end %>
 
     <%# ログインフォームの中に入れると入れ子のフォームになるので、外に置く %>
-    <div class="mt-4">
+    <div class="mt-4 space-y-3">
+      <%= render "shared/google_login" %>
       <%= render "shared/guest_login" %>
     </div>
   </main>

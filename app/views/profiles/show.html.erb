@@ -102,6 +102,15 @@
       <% end %>
     </section>
 
+    <%# Google の連携: メールで登録した人が、Google でも入れるようにする %>
+    <% unless current_user.guest? %>
+      <% if current_user.google_uid? %>
+        <p class="text-center text-xs text-ink-muted"><%= t("google_sessions.connected") %></p>
+      <% else %>
+        <%= render "shared/google_login", label: t("google_sessions.connect") %>
+      <% end %>
+    <% end %>
+
     <section class="space-y-3">
       <%= button_to t(".logout"), logout_path, method: :delete, class: "btn btn-secondary w-full", form: { class: "contents" } %>
       <p class="text-center text-xs text-ink-muted"><%= t(".logout_note") %></p>

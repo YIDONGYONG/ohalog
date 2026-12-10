@@ -2,7 +2,8 @@
 <div class="page">
   <%= render "shared/hero", title: t(".title") %>
 
-  <main class="page-body max-w-md">
+  <main class="page-body max-w-md space-y-4">
+    <%= render "shared/google_login" %>
     <%= form_with model: @user, class: "card space-y-4" do |f| %>
       <% if @user.errors.any? %>
         <ul class="field-error list-inside list-disc space-y-1">

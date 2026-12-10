@@ -66,6 +66,9 @@ Rails.application.routes.draw do
   get "login", to: "user_sessions#new"
   post "login", to: "user_sessions#create"
   delete "logout", to: "user_sessions#destroy"
+  # Google でログイン（開始は POST。戻り先の URL は Google Cloud に登録する）
+  post "auth/google", to: "google_sessions#create", as: :google_session
+  get "auth/google/callback", to: "google_sessions#callback", as: :google_callback
   # 登録せずに試せるゲストログイン
   post "guest_login", to: "guest_sessions#create"
 end

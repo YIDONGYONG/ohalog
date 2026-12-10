@@ -10,6 +10,7 @@
       <div class="space-y-4 p-6">
         <p class="leading-relaxed text-ink-body">今日は、ひとつだけ。休んだ日があっても、積み上げた朝は消えません。</p>
         <%= link_to "はじめる", new_user_path, class: "btn btn-primary btn-lg" %>
+        <%= render "shared/google_login" %>
         <%= render "shared/guest_login" %>
         <p class="text-center text-sm"><%= link_to "ログインはこちら", login_path, class: "topnav-link" %></p>
       </div>
