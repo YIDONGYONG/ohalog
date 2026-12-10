@@ -77,7 +77,8 @@ RSpec.describe "SMART目標の今日の記録", type: :request do
 
     post check_custom_routine_path(routine, kind: "minimum")
     follow_redirect!
-    expect(response.body).to include("（最小）")
+    expect(response.body).to include("Success!")
+    expect(response.body).not_to include("（最小）")
     expect(response.body).not_to include("取り消す")
   end
 

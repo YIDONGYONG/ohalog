@@ -26,7 +26,8 @@ RSpec.describe "ActivityLogs", type: :request do
   it "keeps what was done when stopped early" do
     finish("exercise", started_ago: 5, actual: 3)
     expect(ActivityLog.last).to have_attributes(actual_seconds: 3, completed_fully: false)
-    expect(response.body).to include("3秒できました。ここまでで、じゅうぶん立派な一歩です")
+    expect(ActivityLog.last.message).to eq "3秒できました。ここまでで、じゅうぶん立派な一歩です"
+    expect(response.body).to include("Success!")
   end
 
   it "does not trust a client that claims more time than elapsed" do
@@ -44,7 +45,9 @@ RSpec.describe "ActivityLogs", type: :request do
   it "ignores a second record on the same day" do
     finish("exercise", started_ago: 11, actual: 10)
     expect { finish("exercise", started_ago: 11, actual: 10) }.not_to change(ActivityLog, :count)
-    expect(response.body).to include("class=\"success ").and(satisfy { |b| I18n.t("activity_log.success_messages").any? { |m| b.include?(m) } })
+    expect(response.body).to include("class=\"success ")
+    # カードには Success! だけで、ほめ言葉は添えない
+    I18n.t("activity_log.success_messages").each { |message| expect(response.body).not_to include(message) }
     expect(response.body).not_to include("success-fresh")
   end
 

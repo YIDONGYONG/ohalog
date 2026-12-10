@@ -40,7 +40,6 @@
       <div class="success w-full justify-center !gap-1.5 !px-2 !py-1.5 <%= "success-fresh" if fresh %>" role="status">
         <svg viewBox="0 0 24 24" class="success-check size-5 flex-none" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>
         <p class="text-xs font-bold"><%= t("custom_routines.done") %></p>
-        <% if custom_routine.checks.find_by(checked_on: Date.current)&.minimum? %><p class="text-[11px]"><%= t("habit_records.minimum_badge") %></p><% end %>
         <%= render "shared/success_burst" if fresh %>
       </div>
     <% elsif !custom_routine.active_on? %>

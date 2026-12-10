@@ -787,7 +787,6 @@ ja:
     full: 全部できた
     minimum: 最小だけできた
     minimum_short: 最小だけ
-    minimum_badge: （最小）
     upgrade: 全部もできた
     done:
       full: 今日は、全部できました

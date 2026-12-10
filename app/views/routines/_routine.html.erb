@@ -27,7 +27,6 @@
         <%= render "shared/success_burst" %>
       <% end %>
     </div>
-    <% if today_log&.message.present? %><p class="col-span-3 mt-1.5 text-center text-xs text-ink-muted"><%= today_log.message %></p><% end %>
   <% else %>
     <% if activity[:kind] == :timer %>
       <%# 輪・残り時間・ボタンは partial 内で、この行のグリッドに直接並ぶ %>
