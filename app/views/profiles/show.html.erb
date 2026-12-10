@@ -20,6 +20,25 @@
       <span class="text-ink-muted" aria-hidden="true">›</span>
     <% end %>
 
+    <%# 月間チャレンジ: 今月の進み具合と、これまでにもらえた月のバッジ %>
+    <% challenge = MonthlyChallenge.new(current_user) %>
+    <section class="card space-y-3" aria-labelledby="monthly-challenge-title">
+      <h2 id="monthly-challenge-title" class="eyebrow"><%= t("monthly_challenge.title") %></h2>
+      <p class="text-sm text-ink-body">
+        <% if challenge.current.earned? %>
+          <%= t("monthly_challenge.done_note", month: challenge.current.number) %>
+        <% else %>
+          <%= t("monthly_challenge.remaining_note", month: challenge.current.number, count: MonthlyChallenge::REQUIRED_DAYS - challenge.current.days) %>
+        <% end %>
+      </p>
+      <ul class="grid grid-cols-3 gap-x-2 gap-y-4">
+        <% challenge.months.each do |month| %>
+          <%= render "profiles/monthly_badge", month: month, this_year: Date.current.year %>
+        <% end %>
+      </ul>
+      <p class="text-xs text-ink-muted"><%= t("monthly_challenge.note", required: MonthlyChallenge::REQUIRED_DAYS) %></p>
+    </section>
+
     <%# バッジ: 既にある記録から自動でもらえる。もらえた数と、まだの条件を見せる %>
     <% badges = Badge.new(current_user) %>
     <section class="card space-y-4">

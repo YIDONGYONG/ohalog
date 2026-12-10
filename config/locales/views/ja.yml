@@ -469,3 +469,14 @@ ja:
       created: ペース目標を作りました
       updated: 目標を更新しました
       destroyed: 目標を削除しました
+
+  monthly_challenge:
+    title: 月間チャレンジ
+    month: "%{month}月"
+    year_month: "%{year}年%{month}月"
+    earned: もらえました
+    earned_label: "%{month}月のバッジ（獲得済み）"
+    progress_label: "%{month}月のチャレンジ %{required}回中%{days}回"
+    remaining_note: あと%{count}回で、%{month}月のバッジがもらえます。
+    done_note: "%{month}月のバッジをもらいました。おめでとうございます。"
+    note: 月に%{required}回（1日1回まで）達成するともらえます。連続でなくても大丈夫です。

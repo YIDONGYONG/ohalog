@@ -1,0 +1,22 @@
+<%# 月のバッジ（六角形に月の数字）。もらえた月は月ごとの色、まだの今月は灰色と進み具合のバー。locals: month, this_year %>
+<% hues = { 1 => 215, 2 => 200, 3 => 188, 4 => 165, 5 => 130, 6 => 80, 7 => 62, 8 => 48, 9 => 38, 10 => 22, 11 => 350, 12 => 265 } %>
+<% color = month.earned? ? "hsl(#{hues.fetch(month.number)} 65% 45%)" : "#c4d0c4" %>
+<li class="flex flex-col items-center gap-1 text-center">
+  <svg viewBox="0 0 100 100" class="size-20" role="img"
+       aria-label="<%= t(month.earned? ? "monthly_challenge.earned_label" : "monthly_challenge.progress_label", month: month.number, days: month.days, required: MonthlyChallenge::REQUIRED_DAYS) %>">
+    <path d="M50 4 90 27V73L50 96 10 73V27Z" fill="<%= color %>" stroke="<%= color %>" stroke-width="6" stroke-linejoin="round"/>
+    <%# 下側の明るい帯で、少し立体的に %>
+    <path d="M10 73 90 42V73L50 96Z" fill="#fff" opacity="0.28"/>
+    <circle cx="50" cy="48" r="27" fill="none" stroke="#fff" stroke-width="3" opacity="0.55"/>
+    <text x="50" y="61" text-anchor="middle" font-size="36" font-weight="800" fill="#fff"><%= month.number %></text>
+  </svg>
+  <span class="text-xs font-bold text-ink">
+    <%= month.date.year == this_year ? t("monthly_challenge.month", month: month.number) : t("monthly_challenge.year_month", year: month.date.year, month: month.number) %>
+  </span>
+  <% if month.earned? %>
+    <span class="text-[11px] text-ink-muted"><%= t("monthly_challenge.earned") %></span>
+  <% else %>
+    <span class="block h-1.5 w-14 overflow-hidden rounded-full bg-ring-track" aria-hidden="true"><span class="block h-full rounded-full bg-sage" style="width: <%= month.percent %>%"></span></span>
+    <span class="text-[11px] text-ink-muted"><%= month.days %> / <%= MonthlyChallenge::REQUIRED_DAYS %></span>
+  <% end %>
+</li>
