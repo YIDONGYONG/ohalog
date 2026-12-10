@@ -109,6 +109,57 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     expect(response.body).to include("本を1ページ読む")
   end
 
+  describe "人気の習慣20個" do
+    it "どれも6段階で、名前は上限以内。タイマーの分数の数もそろっている" do
+      expect(CustomRoutine::LIBRARY_PRESETS.size).to eq 20
+      CustomRoutine::LIBRARY_PRESETS.each do |key, preset|
+        expect(I18n.t("custom_routines.preset_steps.#{key}").size).to eq(6), key
+        expect(preset[:minutes].size).to eq(6), key
+        expect(preset[:icon]).to be_in(CustomRoutine::ICONS)
+        expect(I18n.t("goals.habits.#{key}").length).to be <= CustomRoutine::NAME_MAX
+      end
+    end
+
+    it "「自分で決めて作る」の画面の上に、順番どおりに並ぶ" do
+      get new_custom_routine_path
+      names = CustomRoutine::LIBRARY_PRESETS.keys.map { |key| I18n.t("goals.habits.#{key}") }
+      list = Nokogiri::HTML(response.body).css("ol li strong").map { |node| node.text.strip }
+      expect(list).to eq names
+      expect(response.body.index("人気の習慣")).to be < response.body.index('id="own-habit"')
+    end
+
+    it "選ぶと、6つの段階から始める段階を選べる。はじめは1段階" do
+      get new_goal_path(habit: "lib_sleep")
+      radios = Nokogiri::HTML(response.body).css('input[type="radio"][name="step"]')
+      expect(radios.map { |r| r["value"] }).to eq %w[1 2 3 4 5 6]
+      expect(radios.select { |r| r["checked"] }.map { |r| r["value"] }).to eq %w[1]
+    end
+
+    it "選んだ段階から始める" do
+      start("lib_sleep", step: "3")
+      expect(routine).to have_attributes(name: "睡眠をしっかりとる", step: 3)
+      expect(routine.todays_text).to eq "いつもより45分長く寝る"
+    end
+
+    it "ない段階の番号は、最初の段階にする" do
+      %w[0 7 abc].each do |step|
+        CustomRoutine.where(user_id: user.id).destroy_all
+        start("lib_diary", step: step)
+        expect(routine.step).to eq(1), step
+      end
+    end
+
+    it "勉強は、選んだ段階の分数のタイマーになる" do
+      start("lib_study", step: "4")
+      expect(routine.timer_seconds).to eq 20 * 60
+    end
+
+    it "目標タブの人気の習慣も、段階を選んで始められる" do
+      start("muscle_goal", step: "3")
+      expect(routine.timer_seconds).to eq 15 * 60
+    end
+  end
+
   it "下部の「目標」タブから開く" do
     get routines_path
     tab = Nokogiri::HTML(response.body).css("nav.tabbar a").find { |a| a.text.strip == "目標" }

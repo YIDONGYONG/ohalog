@@ -33,6 +33,31 @@ class CustomRoutine < ApplicationRecord
     "reading_goal" => { icon: "pen",   minutes: [ nil, 3, 5, 8, 10, 13, 16, 20 ] },
     "water_goal"   => { icon: "water", minutes: [ nil, nil, nil, nil, nil ] }
   }.freeze
+  # 「自分で決めて作る」の上に並べる人気の習慣20個（並び順 = 順位）。どれも6段階で、形は GOAL_PRESETS と同じ
+  LIBRARY_PRESETS = {
+    "lib_sleep" => { icon: "heart", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_early_bed" => { icon: "star", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_wake" => { icon: "star", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_no_phone" => { icon: "leaf", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_routine" => { icon: "star", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_meal" => { icon: "heart", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_water" => { icon: "water", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_snack" => { icon: "leaf", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_sugar" => { icon: "leaf", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_medicine" => { icon: "heart", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_alcohol" => { icon: "water", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_smoking" => { icon: "leaf", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_screen" => { icon: "leaf", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_delivery" => { icon: "heart", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_money" => { icon: "pen", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_saving" => { icon: "star", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_diary" => { icon: "pen", minutes: [ nil, nil, 5, nil, nil, 5 ] },
+    "lib_gratitude" => { icon: "heart", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_mood" => { icon: "heart", minutes: [ nil, nil, nil, nil, nil, nil ] },
+    "lib_study" => { icon: "pen", minutes: [ 5, 10, 15, 20, 30, 30 ] }
+  }.freeze
+  # 段階を選んで始められる習慣すべて
+  STAGED_PRESETS = GOAL_PRESETS.merge(LIBRARY_PRESETS).freeze
   # 期限の欄にはじめから入れておく日数
   DEFAULT_DEADLINE_DAYS = 30
 
@@ -46,7 +71,7 @@ class CustomRoutine < ApplicationRecord
   validates :icon, inclusion: { in: ICONS }
   validates :minutes, numericality: { only_integer: true, in: MINUTES_RANGE }, allow_nil: true
   validates :time_of_day, inclusion: { in: TIMES_OF_DAY }
-  validates :preset_key, inclusion: { in: PRESETS.keys + GOAL_PRESETS.keys }, allow_nil: true
+  validates :preset_key, inclusion: { in: PRESETS.keys + STAGED_PRESETS.keys }, allow_nil: true
   validate :deadline_not_past, if: :deadline_on_changed?
   validates :cue, inclusion: { in: ->(_) { TinyGoal::CUES.keys } }, allow_nil: true
   validate :step_within_range
@@ -75,12 +100,12 @@ class CustomRoutine < ApplicationRecord
   # 今日やること。段階がある習慣は、いまの段階の内容
   def todays_text = steps.available? ? steps.current_text : name
 
-  # 目標設定で選んだ習慣か
-  def goal_preset? = GOAL_PRESETS.key?(preset_key)
+  # 目標設定の画面で選んだ習慣か
+  def goal_preset? = STAGED_PRESETS.key?(preset_key)
 
   # いまの段階をタイマーで行うときの秒数。タイマーがない段階は nil
   def timer_seconds
-    minutes = GOAL_PRESETS.dig(preset_key, :minutes, step - 1)
+    minutes = STAGED_PRESETS.dig(preset_key, :minutes, step - 1)
     Routine::DEBUG_TIMER_SECONDS || minutes * 60 if minutes
   end
 
