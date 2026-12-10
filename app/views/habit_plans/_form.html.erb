@@ -1,0 +1,108 @@
+<%# SMART の質問。1画面に1問（habit_wizard_controller.js が切り替える）。locals: form_object, url, method, start(最初に開く番号) %>
+<% chip = "grid min-h-11 place-items-center rounded-2xl border-2 border-transparent bg-surface-muted px-3 py-2 text-center text-sm font-bold text-ink-muted peer-checked:border-brand peer-checked:bg-amber-soft peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40" %>
+<%= form_with model: form_object, scope: :habit_plan, url: url, method: method, class: "space-y-4", html: { novalidate: true },
+              data: { controller: "habit-wizard", habit_wizard_start_value: start, habit_wizard_empty_value: t("habit_plans.empty"),
+                      habit_wizard_every_day_value: t("habit_plans.every_day"), action: "keydown->habit-wizard#enter" } do |form| %>
+  <% if form_object.errors.any? %>
+    <div class="field-error space-y-1" role="alert">
+      <% form_object.errors.full_messages.each do |message| %><p><%= message %></p><% end %>
+    </div>
+  <% end %>
+
+  <div class="flex items-center gap-3" data-habit-wizard-target="progress">
+    <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-muted"><i class="block h-full rounded-full bg-brand transition-all" data-habit-wizard-target="bar"></i></div>
+    <span class="text-xs font-bold text-ink-muted tabular-nums" data-habit-wizard-target="count" aria-live="polite"></span>
+  </div>
+
+  <section class="card space-y-3" data-habit-wizard-target="step">
+    <%= render "habit_plans/question", form: form, field: :title, letter: nil %>
+    <%= form.text_field :title, maxlength: CustomRoutine::NAME_MAX, placeholder: t("habit_plans.questions.title.placeholder"), class: "field-input" %>
+    <p class="field-error hidden" role="alert" data-habit-wizard-target="titleError"><%= t("habit_plans.title_required") %></p>
+  </section>
+
+  <% [ [ :behavior, "S" ], [ :measure, "M" ] ].each do |field, letter| %>
+    <section class="card space-y-3" data-habit-wizard-target="step">
+      <%= render "habit_plans/question", form: form, field: field, letter: letter %>
+      <%= form.text_field field, maxlength: HabitPlan::TEXT_MAX, placeholder: t("habit_plans.questions.#{field}.placeholder"), class: "field-input" %>
+    </section>
+  <% end %>
+
+  <section class="card space-y-3" data-habit-wizard-target="step">
+    <%= render "habit_plans/question", form: form, field: :daily_minutes, letter: "A" %>
+    <div class="grid grid-cols-3 gap-2">
+      <% HabitPlan::MINUTE_CHOICES.each do |minutes| %>
+        <label class="cursor-pointer">
+          <%= radio_button_tag "habit_plan[daily_minutes]", minutes, form_object.daily_minutes.to_s == minutes.to_s, class: "peer sr-only", data: { label: t("habit_plans.minutes", count: minutes) } %>
+          <span class="<%= chip %>"><%= t("habit_plans.minutes", count: minutes) %></span>
+        </label>
+      <% end %>
+    </div>
+  </section>
+
+  <% [ [ :minimum_action, "A" ], [ :reason, "R" ] ].each do |field, letter| %>
+    <section class="card space-y-3" data-habit-wizard-target="step">
+      <%= render "habit_plans/question", form: form, field: field, letter: letter %>
+      <%= form.text_field field, maxlength: HabitPlan::TEXT_MAX, placeholder: t("habit_plans.questions.#{field}.placeholder"), class: "field-input" %>
+    </section>
+  <% end %>
+
+  <section class="card space-y-3" data-habit-wizard-target="step">
+    <%= render "habit_plans/question", form: form, field: :weekdays, letter: nil %>
+    <%= hidden_field_tag "habit_plan[weekdays][]", "", id: nil %>
+    <div class="grid grid-cols-7 gap-1.5">
+      <% CustomRoutine::WEEKDAYS.each do |wday| %>
+        <label class="cursor-pointer">
+          <%= check_box_tag "habit_plan[weekdays][]", wday, Array(form_object.weekdays).map(&:to_s).include?(wday.to_s), id: "habit_plan_weekdays_#{wday}", class: "peer sr-only", data: { label: t("custom_routines.weekday_names")[wday] } %>
+          <span class="<%= chip %> !px-0"><%= t("custom_routines.weekday_names")[wday] %></span>
+        </label>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="card space-y-3" data-habit-wizard-target="step">
+    <%= render "habit_plans/question", form: form, field: :time_of_day, letter: nil %>
+    <div class="grid grid-cols-2 gap-2">
+      <% CustomRoutine::TIMES_OF_DAY.each do |time| %>
+        <label class="cursor-pointer">
+          <%= radio_button_tag "habit_plan[time_of_day]", time, form_object.time_of_day == time, class: "peer sr-only", data: { label: t("custom_routines.times_of_day.#{time}") } %>
+          <span class="<%= chip %>"><%= t("custom_routines.times_of_day.#{time}") %></span>
+        </label>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="card space-y-3" data-habit-wizard-target="step">
+    <%= render "habit_plans/question", form: form, field: :place, letter: nil %>
+    <%= form.text_field :place, maxlength: HabitPlan::TEXT_MAX, placeholder: t("habit_plans.questions.place.placeholder"), class: "field-input" %>
+  </section>
+
+  <section class="card space-y-3" data-habit-wizard-target="step">
+    <%= render "habit_plans/question", form: form, field: :starts_on, letter: "T" %>
+    <%= form.date_field :starts_on, class: "field-input" %>
+    <%= form.label :review_on, t("habit_plans.questions.review_on.label"), class: "field-label" %>
+    <%= form.date_field :review_on, class: "field-input" %>
+  </section>
+
+  <%# 確認: どの項目も「直す」でその質問へ戻れる %>
+  <section class="card space-y-3" data-habit-wizard-target="step">
+    <h2 class="text-lg font-bold text-ink"><%= t("habit_plans.confirm_title") %></h2>
+    <dl class="divide-y divide-surface-muted">
+      <% HabitPlansHelper::SUMMARY_ROWS.each do |field, letter, index| %>
+        <div class="flex items-start gap-3 py-2">
+          <div class="min-w-0 flex-1">
+            <dt class="text-xs font-bold text-sage-deep"><%= [ letter, t("habit_plans.labels.#{field}") ].compact.join(" ・ ") %></dt>
+            <dd class="text-sm text-ink [overflow-wrap:anywhere]" data-habit-wizard-target="summary" data-field="<%= field %>"></dd>
+          </div>
+          <button type="button" class="min-h-11 cursor-pointer border-0 bg-transparent px-2 text-xs font-bold text-ink-muted underline" data-action="habit-wizard#jump" data-habit-wizard-index-param="<%= index %>"><%= t("habit_plans.fix") %></button>
+        </div>
+      <% end %>
+    </dl>
+    <%= form.submit t("habit_plans.submit"), class: "btn btn-primary btn-lg w-full" %>
+  </section>
+
+  <div class="grid grid-cols-2 gap-2">
+    <button type="button" class="btn btn-secondary w-full" data-habit-wizard-target="back" data-action="habit-wizard#back"><%= t("habit_plans.back") %></button>
+    <button type="button" class="btn btn-primary col-start-2 w-full" data-habit-wizard-target="next" data-action="habit-wizard#next"><%= t("habit_plans.next") %></button>
+  </div>
+  <button type="button" class="w-full cursor-pointer border-0 bg-transparent py-2 text-sm font-bold text-ink-muted underline" data-habit-wizard-target="skip" data-action="habit-wizard#skip"><%= t("habit_plans.skip") %></button>
+<% end %>

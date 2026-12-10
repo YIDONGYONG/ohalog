@@ -6,8 +6,8 @@ RSpec.describe "質問3つの目標設定", type: :request do
 
   before { post login_path, params: { email: user.email, password: "password1" } }
 
-  it "ホームの「目標設定する」から開き、3つの質問を表示する" do
-    get root_path
+  it "目標の作成画面から開き、3つの質問を表示する" do
+    get new_habit_plan_path
     expect(response.body).to include('href="/tiny_goal/new"')
     get new_tiny_goal_path
     expect(response.body).to include("どんな習慣をつくりたいですか？", "いちばん小さな一歩は？", "いつやりますか？", "くわしい目標を書く")

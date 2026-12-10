@@ -36,3 +36,6 @@ application.register("tiny-goal", TinyGoalController)
 
 import SuccessController from "./success_controller"
 application.register("success", SuccessController)
+
+import HabitWizardController from "./habit_wizard_controller"
+application.register("habit-wizard", HabitWizardController)

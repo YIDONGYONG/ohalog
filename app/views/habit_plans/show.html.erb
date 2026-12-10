@@ -1,0 +1,19 @@
+<div class="page">
+  <%= render "shared/hero", title: @plan.custom_routine.name, compact: true %>
+  <main class="page-body page-body-tight max-w-md space-y-4">
+    <section class="card">
+      <dl class="divide-y divide-surface-muted">
+        <% HabitPlansHelper::SUMMARY_ROWS.drop(1).each do |field, letter, _| %>
+          <% value = habit_plan_value(@plan, field) %>
+          <% next unless value %>
+          <div class="py-2">
+            <dt class="text-xs font-bold text-sage-deep"><%= [ letter, t("habit_plans.labels.#{field}") ].compact.join(" ・ ") %></dt>
+            <dd class="text-sm text-ink [overflow-wrap:anywhere]"><%= value %></dd>
+          </div>
+        <% end %>
+      </dl>
+    </section>
+    <%= link_to t("habit_plans.to_routine"), routines_path(anchor: dom_id(@plan.custom_routine)), class: "btn btn-primary block text-center" %>
+    <%= link_to t("habit_plans.edit"), edit_habit_plan_path(@plan), class: "btn btn-secondary block text-center" %>
+  </main>
+</div>

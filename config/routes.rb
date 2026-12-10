@@ -39,6 +39,8 @@ Rails.application.routes.draw do
       post :miss
     end
   end
+  # SMART の質問で目標を作る
+  resources :habit_plans, only: %i[new create show edit update]
   # 質問3つの目標設定
   resource :tiny_goal, only: %i[new create]
   # 出席（ホーム右上の稲妻）

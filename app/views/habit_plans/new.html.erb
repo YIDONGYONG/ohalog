@@ -1,0 +1,8 @@
+<div class="page">
+  <%= render "shared/hero", title: t("habit_plans.new_title"), compact: true %>
+  <main class="page-body page-body-tight max-w-md space-y-4">
+    <%= render "form", form_object: @form, url: habit_plans_path, method: :post,
+                       start: @form.errors.any? ? HabitPlansHelper::SUMMARY_ROWS.last.last + 1 : 0 %>
+    <p class="text-center text-sm"><%= link_to t("habit_plans.quick"), new_tiny_goal_path, class: "topnav-link" %></p>
+  </main>
+</div>
