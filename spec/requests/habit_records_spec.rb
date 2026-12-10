@@ -89,6 +89,7 @@ RSpec.describe "SMART目標の今日の記録", type: :request do
     get root_path
     expect(response.body).to include("読む本を、目につく所に置く", %(href="#{habit_plan_path(plan)}"))
     record("minimum")
+    follow_redirect!
     get root_path
     expect(response.body).to include("読書を習慣にする ・ できました")
   end

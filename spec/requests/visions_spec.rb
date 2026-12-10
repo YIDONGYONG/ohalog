@@ -131,9 +131,9 @@ RSpec.describe "Visions", type: :request do
       expect(theirs.reload).not_to be_achieved
     end
 
-    it "shows the goal setting button first on the home page" do
+    it "shows the habit button first on the home page" do
       get root_path
-      expect(response.body.index("目標設定する")).to be < response.body.index("はじめの一歩")
+      expect(response.body.index("習慣をひとつ選ぶ")).to be < response.body.index("はじめての方へ")
     end
   end
 end

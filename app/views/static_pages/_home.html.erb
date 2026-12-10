@@ -1,31 +1,22 @@
-<%# ホーム: 挨拶 → いちばん大事な目標 → 今日の気分 → 今日の一歩 → また始める → 明日の私へ %>
+<%# ホーム: 挨拶 → 今日の習慣（自分で選んだもの） → 基本のルーティン → 今日の気分 → また始める → 明日の私へ %>
 <% home = @home %>
 <div class="page">
-  <%= render "static_pages/top_vision" %>
+  <%# 習慣がある人には写真の部分を小さくして、今日やることをすぐ見せる %>
+  <%= render "static_pages/top_vision", compact: home.habits.any? %>
 
   <main class="mx-auto mt-4 max-w-md space-y-4 px-4">
 
-    <%# はじめての方へ（ルーティンをまだ始めていない間だけ） %>
-    <%= render "static_pages/welcome" unless home.started? %>
-
-    <%# 今日の気分（今日まだ選んでいないときだけ） %>
-    <%= render "mood_checks/card" unless current_user.mood_checks.exists?(checked_on: Date.current) %>
-
-    <%# 今日のひとこと（AIコーチ）。始めている人にだけ、後から読み込んで表示する（読み込み中は小さな枠） %>
-    <% if home.started? && !current_user.guest? %>
-      <%= turbo_frame_tag "coach", src: coach_path, loading: :lazy do %>
-        <section class="card" aria-busy="true"><p class="eyebrow"><%= t("coach.title") %></p><p class="text-sm text-ink-muted"><%= t("coach.loading") %></p></section>
-      <% end %>
+    <% if home.habits.any? %>
+      <%= render "static_pages/habits", home: home %>
+    <% elsif !home.started? %>
+      <%= render "static_pages/welcome" %>
     <% end %>
 
-    <%# 今日の一歩（ヒーローカード） %>
+    <%# 基本の4つのルーティン。始めている人にだけ、自分で選んだ習慣の下に出す %>
+    <% if home.started? %>
     <section class="card rise overflow-hidden p-0 md:p-0">
       <div class="space-y-4 p-6">
-        <% if !home.started? %>
-          <p class="eyebrow">はじめの一歩</p>
-          <p class="text-xl leading-relaxed font-bold text-ink">まずは、ごく小さな目標から。</p>
-          <%= button_to "レベル1からスタート", routines_path, method: :post, class: "btn btn-primary btn-lg", form: { class: "contents" } %>
-        <% elsif home.all_done_today? %>
+        <% if home.all_done_today? %>
           <p class="eyebrow">今日の一歩</p>
           <p class="text-xl leading-relaxed font-bold text-ink">今日の一歩、できました。</p>
           <p class="text-sm leading-relaxed text-ink-muted">
@@ -45,21 +36,19 @@
         <% if (meditation = home.extra_meditation) %>
           <%= render "static_pages/goal_button", routine: meditation, label: home.step_goal(meditation), note: home.today_note(meditation) %>
         <% end %>
-
-        <%# 自分で決めた目標（きっかけか目標名と一緒に、今日やることを見せる） %>
-        <% home.goal_routines.each do |goal| %>
-          <%= link_to (goal.habit_plan ? habit_plan_path(goal.habit_plan) : routines_path(anchor: dom_id(goal))), class: "goal-card" do %>
-            <span class="goal-card-icon"><%= render "custom_routines/icon", icon: goal.icon %></span>
-            <span class="min-w-0 flex-1">
-              <%# 他のボタンと同じ高さにするため、2行に収める（状態は上の小さい行に添える） %>
-              <span class="block truncate text-xs leading-4 opacity-80"><%= [ (goal.cue ? t("tiny_goals.cues.#{goal.cue}") : goal.name), ("できました" if goal.checked_on?) ].compact.join(" ・ ") %></span>
-              <span class="block truncate text-[15px] leading-6 font-bold"><%= goal.todays_text %></span>
-            </span>
-            <span class="goal-card-go" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          <% end %>
-        <% end %>
       </div>
     </section>
+    <% end %>
+
+    <%# 今日の気分（今日まだ選んでいないときだけ） %>
+    <%= render "mood_checks/card" unless current_user.mood_checks.exists?(checked_on: Date.current) %>
+
+    <%# 今日のひとこと（AIコーチ）。始めている人にだけ、後から読み込んで表示する（読み込み中は小さな枠） %>
+    <% if home.started? && !current_user.guest? %>
+      <%= turbo_frame_tag "coach", src: coach_path, loading: :lazy do %>
+        <section class="card" aria-busy="true"><p class="eyebrow"><%= t("coach.title") %></p><p class="text-sm text-ink-muted"><%= t("coach.loading") %></p></section>
+      <% end %>
+    <% end %>
 
     <%# 先週の振り返り（休み券・一段階軽くする提案）。ある時だけ表示。レベルアップのお知らせは出さない %>
     <%= render "weekly_reviews/notice", review: home.review, user: current_user if home.review && !home.review.promoted? %>

@@ -29,8 +29,9 @@ export default class extends Controller {
   sync() {
     clearTimeout(this.timer)
     const { state } = timerStore.settle()
-    // ルーティン画面では、カード自身がタイマーを見せるのでバッジは出さない
-    if (!state || window.location.pathname.startsWith(this.routinesPathValue)) return this.hide()
+    // ルーティン画面や、そのタイマー自体が出ている画面(ホーム)では、バッジは出さない
+    if (!state || window.location.pathname.startsWith(this.routinesPathValue) ||
+        document.querySelector(`[data-ring-timer-activity-key-value="${state.activityKey}"]`)) return this.hide()
 
     this.element.classList.remove("hidden")
     this.element.href = `${this.routinesPathValue}#${state.anchor}`

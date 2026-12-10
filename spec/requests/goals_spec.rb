@@ -8,7 +8,7 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
   def start(habit, extra = {}) = post(goal_path, params: { habit: habit }.merge(extra))
   def routine = user.custom_routines.sole
 
-  it "ホームの「目標設定する」から、人気の習慣の一覧が開く" do
+  it "ホームの「習慣をひとつ選ぶ」から、人気の習慣の一覧が開く" do
     get root_path
     expect(response.body).to include(%(href="#{new_goal_path}"))
     get new_goal_path
@@ -35,7 +35,7 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
   it "期限を決めて始める" do
     start("muscle_goal", deadline_on: Date.current + 10)
     expect(routine).to have_attributes(name: "筋トレ", step: 1, deadline_on: Date.current + 10)
-    expect(response).to redirect_to(routines_path(anchor: "custom_routine_#{routine.id}"))
+    expect(response).to redirect_to(root_path)
     follow_redirect!
     expect(response.body).to include("筋トレ 5分", "あと10日")
   end

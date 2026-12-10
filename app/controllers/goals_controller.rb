@@ -1,6 +1,6 @@
-# 目標設定: 人気の習慣から1つ選び、始める段階と期限を決めて始める。下部タブの「目標」と、ホームの「目標設定する」から開く
+# 新しい習慣: 人気の習慣から1つ選び、始める段階・いつやるか・期限を決めて始める。下部タブの「目標」と、ホームの「目標設定する」から開く
 class GoalsController < ApplicationController
-  # ?habit= がなければ一覧、あれば段階と期限を決める画面。一覧は「目標」タブなので、上限でもいつでも開ける
+  # ?habit= がなければ一覧、あれば段階などを決める画面。一覧は「目標」タブなので、上限でもいつでも開ける
   def new
     @key = params[:habit].to_s
     return unless CustomRoutine::STAGED_PRESETS.key?(@key)
@@ -23,9 +23,12 @@ class GoalsController < ApplicationController
 
     @routine = build_routine(@key)
     @routine.step = chosen_step(@routine)
+    # いつやるか（きっかけ）は決めなくてもよい
+    @routine.cue = params[:cue].presence_in(TinyGoal::CUES.keys)
+    @routine.time_of_day = TinyGoal::CUES.fetch(@routine.cue, "anytime")
     @routine.deadline_on = params[:deadline_on].presence unless params[:skip_deadline]
     if @routine.save
-      redirect_to routines_path(anchor: helpers.dom_id(@routine)), notice: t("goals.created", name: @routine.name)
+      redirect_to root_path, notice: t("goals.created", name: @routine.name)
     else
       render :deadline, status: :unprocessable_entity
     end

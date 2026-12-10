@@ -8,7 +8,7 @@ class TinyGoal
     "writing" => "pen", "water" => "water", "other" => "star"
   }.freeze
   # きっかけと、そこから決まる時間帯。名前は locale の tiny_goals.cues.<key>
-  CUES = { "wake" => "morning", "teeth" => "morning", "coffee" => "morning", "bed" => "evening" }.freeze
+  CUES = { "wake" => "morning", "teeth" => "morning", "coffee" => "morning", "lunch" => "afternoon", "home" => "evening", "bed" => "evening" }.freeze
 
   # 決まった段階を順に進む習慣（習慣の種類 → CustomRoutine::PRESETS のキー）。一歩は自分で書かず、最初の段階から始める
   STAGED = { "water" => "water" }.freeze

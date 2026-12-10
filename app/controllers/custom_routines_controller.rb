@@ -63,8 +63,10 @@ class CustomRoutinesController < ApplicationController
 
   private
 
-  # 目標の画面から押したときは目標の画面に、それ以外はルーティン一覧のその行に戻る
+  # ホームや目標の画面から押したときは同じ画面に、それ以外はルーティン一覧のその行に戻る
   def return_path
+    return root_path if params[:back_to] == "home"
+
     plan = @custom_routine.habit_plan if params[:back_to] == "plan"
     plan ? habit_plan_path(plan) : routines_path(anchor: helpers.dom_id(@custom_routine))
   end

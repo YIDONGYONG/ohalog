@@ -1,5 +1,5 @@
-<%# ホームのいちばん上: 画面の左右いっぱいの朝焼けの写真に、挨拶・出席・顔アイコンと、目標設定への丸いボタンを重ねる %>
-<section id="top_vision" class="relative flex min-h-[max(42svh,20rem)] w-full flex-col overflow-hidden text-white">
+<%# ホームのいちばん上: 朝焼けの写真に、挨拶・出席・顔アイコンを重ねる。まだ習慣がない人には大きく見せて、最初のひとつを選ぶボタンを置く。locals: compact %>
+<section id="top_vision" class="relative flex w-full flex-col overflow-hidden text-white <%= compact ? "pb-5" : "min-h-[max(42svh,20rem)]" %>">
   <%= image_tag "top_goal.jpg", alt: "", class: "absolute inset-0 size-full object-cover" %>
   <span class="absolute inset-0 bg-linear-to-b from-black/35 via-transparent to-black/45" aria-hidden="true"></span>
 
@@ -12,6 +12,7 @@
     <%= render "static_pages/face" %>
   </header>
 
+  <% unless compact %>
   <div class="relative flex flex-1 flex-col items-center justify-center gap-6 px-5 py-6 text-center">
     <%# 2行とも同じ大きさ・同じ色 %>
     <h2 class="text-2xl leading-snug font-extrabold tracking-tight text-white [text-shadow:0_1px_6px_rgb(0_0_0/0.5)]">
@@ -20,4 +21,5 @@
     </h2>
     <%= link_to t("top_vision.button"), new_goal_path, class: "flex min-h-9 items-center rounded-full bg-white px-6.5 text-[13px] font-bold text-ink no-underline shadow-card transition active:scale-95" %>
   </div>
+  <% end %>
 </section>

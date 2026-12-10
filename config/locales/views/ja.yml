@@ -116,14 +116,14 @@ ja:
     partial: "%{duration}できました。ここまでで、じゅうぶん立派な一歩です"
   welcome:
     eyebrow: はじめての方へ
-    title: おはログは、小さな一歩を重ねるアプリです
+    title: 小さく始めて、習慣にするアプリです
     steps:
-      - title: ごく小さな目標から
-        body: 運動・瞑想・読書・計画の4つを、10秒や1分など、ほんの少しから始めます。
+      - title: 習慣をひとつ選ぶ
+        body: 身につけたいことを、ひとつだけ。できそうな段階から始めます。
       - title: 休んでも大丈夫
-        body: 休んだ日があっても、積み上げた朝は消えません。責めたりしません。
-      - title: 続けるとレベルが上がる
-        body: 少しずつ目標が大きくなり、朝の庭の植物も育っていきます。
+        body: 休んだ日があっても、積み上げた記録は消えません。責めたりしません。
+      - title: できたら、少しだけ増やす
+        body: 次の段階へ進むかどうかは、あなたが決めます。
   garden:
     title: 朝の庭
     next: "あと%{count}回の朝で「%{name}」になります。"
@@ -585,9 +585,20 @@ ja:
       great: とてもいい
 
   top_vision:
-    slogan_small: 小さな目標を
-    slogan_big: 設定しましょう
-    button: 目標設定する
+    slogan_small: 続けたい習慣を
+    slogan_big: ひとつだけ
+    button: 習慣をひとつ選ぶ
+
+  home:
+    today_habit: 今日の習慣
+    step: "ステップ %{step} / %{max}"
+    timer: "タイマー %{duration}"
+    others: ほかの習慣
+    done: できました
+    all_done: 今日の習慣、できました
+    all_done_note: よくがんばりました。また明日。
+    rest_day: 今日はお休みの日です
+    rest_day_note: ゆっくり過ごしてください。
 
   attendance:
     check_in: 今日の出席をする（これまで%{count}日）
@@ -634,6 +645,8 @@ ja:
       wake: 起きたらすぐ
       teeth: 歯みがきの後
       coffee: コーヒーの後
+      lunch: 昼ごはんの後
+      home: 帰宅したら
       bed: 寝る前
 
   habit_plans:
@@ -718,6 +731,8 @@ ja:
     deadline:
       start_from: どの段階から始めますか？
       then: できそうなところから。できたら、次の段階へ進めます。
+      when: いつやりますか？
+      no_cue: 決めない
       step: "%{number}段階"
       deadline: 目標期限
       done: 完了

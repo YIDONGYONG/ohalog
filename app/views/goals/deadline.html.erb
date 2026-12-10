@@ -1,4 +1,4 @@
-<%# 選んだ習慣の、始める段階と期限を決める（期限は決めなくてもよい） %>
+<%# 選んだ習慣の、始める段階・いつやるか・期限を決める（いつやるかと期限は決めなくてもよい） %>
 <% steps = t("custom_routines.preset_steps.#{@key}") %>
 <% chosen = @routine.step.between?(1, steps.size) ? @routine.step : 1 %>
 <div class="page">
@@ -19,6 +19,18 @@
             </span>
           </label>
         <% end %>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend class="float-left mb-3 w-full text-lg font-bold text-ink"><%= t(".when") %></legend>
+        <div class="clear-both flex flex-wrap gap-2">
+          <% [ [ "", t(".no_cue") ], *TinyGoal::CUES.keys.map { |key| [ key, t("tiny_goals.cues.#{key}") ] } ].each do |value, label| %>
+            <label class="cursor-pointer">
+              <%= radio_button_tag :cue, value, value == params[:cue].to_s, class: "peer sr-only" %>
+              <span class="grid min-h-11 place-items-center rounded-full border-2 border-transparent bg-surface-muted px-4 text-sm text-ink-body peer-checked:border-brand peer-checked:bg-amber-soft peer-checked:font-bold peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40"><%= label %></span>
+            </label>
+          <% end %>
+        </div>
       </fieldset>
 
       <div class="card space-y-3">
