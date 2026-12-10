@@ -26,7 +26,6 @@
       <%= render "shared/success_burst" if fresh %>
     </div>
     <% if habit.checks.find_by(checked_on: Date.current)&.minimum? %>
-      <p class="text-center text-xs text-ink-muted"><%= t("habit_records.done.minimum") %></p>
       <%= button_to t("habit_records.upgrade"), check_custom_routine_path(habit, kind: "full", back_to: "home"), class: "btn btn-secondary w-full", form: { class: "contents" } %>
     <% end %>
     <% if steps.ready_for_next? %>

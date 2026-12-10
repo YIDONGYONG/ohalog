@@ -65,7 +65,8 @@ RSpec.describe "ホームは自分で選んだ習慣が主役", type: :request d
 
     post check_custom_routine_path(habit("lib_sleep"), kind: "minimum", back_to: "home")
     follow_redirect!
-    expect(page.at_css("#today_habit").text).to include("Success!", "最小の行動ができました", "全部もできた")
+    expect(page.at_css("#today_habit").text).to include("Success!", "全部もできた")
+    expect(page.at_css("#today_habit").text).not_to include("最小の行動ができました")
 
     post check_custom_routine_path(habit("lib_sleep"), kind: "full", back_to: "home")
     expect(habit("lib_sleep").checks.sole.kind).to eq "full"
