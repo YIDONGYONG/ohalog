@@ -39,6 +39,8 @@ Rails.application.routes.draw do
       post :miss
     end
   end
+  # 出席（ホーム右上の稲妻）
+  resource :attendance, only: :create
   # 今日の気分
   resource :mood_check, only: :create
   # プロフィール（ログアウトはここから）

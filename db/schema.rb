@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -29,6 +29,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_120000) do
     t.index ["user_id", "activity_key", "completed_at"], name: "idx_on_user_id_activity_key_completed_at_b38c9a0375"
     t.index ["user_id", "completed_at"], name: "index_activity_logs_on_user_id_and_completed_at"
     t.index ["user_id"], name: "index_activity_logs_on_user_id"
+  end
+
+  create_table "attendances", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.date "attended_on", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "attended_on"], name: "index_attendances_on_user_id_and_attended_on", unique: true
+    t.index ["user_id"], name: "index_attendances_on_user_id"
   end
 
   create_table "coach_messages", force: :cascade do |t|
@@ -182,6 +191,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_120000) do
   end
 
   add_foreign_key "activity_logs", "users"
+  add_foreign_key "attendances", "users"
   add_foreign_key "coach_messages", "users"
   add_foreign_key "custom_routine_checks", "custom_routines"
   add_foreign_key "custom_routines", "users"
