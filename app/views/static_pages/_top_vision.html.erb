@@ -1,29 +1,24 @@
-<%# ホームの最初のカード: いちばん大事な目標。locals: home(HomePresenter)。主役のボタンは「今日の一歩」だけなので、ここはリンクにとどめる %>
+<%# ホームの最初のカード: 風景の上に、いちばん大事な目標を重ねる。locals: home(HomePresenter)。カード全体が目標への入口 %>
 <% vision = home.top_vision %>
 <% if vision %>
-  <section id="top_vision" class="card card-amber rise space-y-2">
-    <p class="eyebrow"><%= vision.top_priority? ? "★ 最優先の目標" : "いちばん近い目標" %></p>
-    <h2 class="text-xl leading-relaxed font-bold text-ink [overflow-wrap:anywhere]"><%= vision.title %></h2>
-    <p class="line-clamp-2 text-sm leading-relaxed text-ink-body [overflow-wrap:anywhere]"><%= vision.content %></p>
-    <p class="text-sm text-ink-muted">
-      <% if (days = home.top_vision_days_left) %>
-        達成予定日 <%= vision.target_date.strftime("%Y年%-m月%-d日") %>（<%= days.zero? ? "今日" : "あと#{days}日" %>）
-      <% else %>
-        達成予定日 <%= vision.target_date.strftime("%Y年%-m月%-d日") %>
-      <% end %>
-    </p>
-    <p class="text-sm"><%= link_to "目標を見る・チェックする", visions_path, class: "topnav-link" %></p>
-  </section>
+  <% eyebrow = vision.top_priority? ? "★ 最優先の目標" : "いちばん近い目標" %>
+  <% title = vision.title %>
+  <% date = vision.target_date.strftime("%Y年%-m月%-d日") %>
+  <% days = home.top_vision_days_left %>
+  <% note = days ? "#{date}まで（#{days.zero? ? "今日" : "あと#{days}日"}）" : "達成予定日 #{date}" %>
+  <% path = visions_path %>
 <% elsif home.visions_any? %>
-  <section id="top_vision" class="card card-amber rise space-y-1">
-    <p class="eyebrow">目標</p>
-    <h2 class="text-lg leading-relaxed font-bold text-ink">すべての目標を達成しました。</h2>
-    <p class="text-sm"><%= link_to "次の目標を決める", new_vision_path, class: "topnav-link" %></p>
-  </section>
+  <% eyebrow, title, note, path = "目標", "すべての目標を達成しました。", "次の目標を決める", new_vision_path %>
 <% else %>
-  <section id="top_vision" class="card card-amber rise space-y-1">
-    <p class="eyebrow">目標</p>
-    <p class="leading-relaxed text-ink-body">叶えたいことを、ひとつ決めてみませんか。</p>
-    <p class="text-sm"><%= link_to "目標を決める", new_vision_path, class: "topnav-link" %></p>
-  </section>
+  <% eyebrow, title, note, path = "目標", "叶えたいことを、ひとつ決めてみませんか。", "目標を決める", new_vision_path %>
 <% end %>
+<section id="top_vision" class="rise">
+  <%= link_to path, class: "relative block aspect-[3/2] overflow-hidden rounded-3xl text-white no-underline shadow-card" do %>
+    <%= render "static_pages/lake_scene" %>
+    <span class="absolute inset-x-0 bottom-0 block bg-[#0d1b26]/65 px-5 py-3">
+      <span class="block text-xs font-bold text-white/85"><%= eyebrow %></span>
+      <h2 class="line-clamp-2 text-xl leading-snug font-bold text-white [overflow-wrap:anywhere]"><%= title %></h2>
+      <span class="block text-sm text-white/90"><%= note %></span>
+    </span>
+  <% end %>
+</section>
