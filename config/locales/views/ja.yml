@@ -7,6 +7,21 @@ ja:
         email: メールアドレス
         password: パスワード
         password_confirmation: 確認用パスワード
+      habit_plan:
+        behavior: 具体的な行動
+        measure: できたと言える基準
+        minimum_action: 最小の行動
+        daily_minutes: 1日に使える時間
+        reason: 大切な理由
+        place: 場所
+        starts_on: 始める日
+        review_on: 見直す日
+      routine_level:
+        level_number: 段階
+        action_title: 行動
+        minimum_action: 最小の行動
+        target_value: 目標の数
+        estimated_minutes: 目安の時間
       custom_routine:
         name: 名前
         icon: アイコン
@@ -32,6 +47,10 @@ ja:
         reason: 大切な理由
     errors:
       models:
+        habit_plan:
+          attributes:
+            review_on:
+              before_start: は始める日より後にしてください
         smart_goal:
           attributes:
             target_value:
@@ -584,6 +603,8 @@ ja:
 
   activemodel:
     attributes:
+      habit_plan_form:
+        title: 目標
       tiny_goal:
         habit: 習慣
         step: 小さな一歩

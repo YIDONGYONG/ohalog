@@ -27,6 +27,9 @@ class CustomRoutine < ApplicationRecord
 
   belongs_to :user
   has_many :checks, class_name: "CustomRoutineCheck", dependent: :destroy
+  has_one :habit_plan, dependent: :destroy
+  has_many :levels, -> { order(:level_number) }, class_name: "RoutineLevel", dependent: :delete_all
+  has_many :level_changes, dependent: :delete_all
 
   validates :name, presence: true, length: { maximum: NAME_MAX }
   validates :icon, inclusion: { in: ICONS }

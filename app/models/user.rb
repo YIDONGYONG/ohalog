@@ -8,6 +8,7 @@ class User < ApplicationRecord
   has_many :activity_logs, dependent: :destroy
   has_many :weekly_reviews, dependent: :destroy
   has_many :custom_routines, dependent: :destroy
+  has_many :habit_plans, through: :custom_routines
   has_many :push_subscriptions, dependent: :destroy
   has_many :coach_messages, dependent: :destroy
   has_many :smart_goals, dependent: :destroy
