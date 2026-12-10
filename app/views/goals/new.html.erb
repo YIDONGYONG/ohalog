@@ -1,24 +1,18 @@
-<%# 目標設定の入口: まず5つ。どれも小さな段階から始める %>
+<%# 目標設定の入口: 人気の5つ。どれも小さな段階から始める。ほかは「＋」から %>
 <div class="page">
   <%= render "shared/hero", title: t(".title"), compact: true %>
   <main class="page-body page-body-tight max-w-md space-y-3">
     <p class="px-1 text-sm text-ink-muted"><%= t(".lead") %></p>
     <% added = current_user.custom_routines.where(preset_key: CustomRoutine::STAGED_PRESETS.keys).index_by(&:preset_key) %>
     <h2 class="px-1 text-lg font-bold text-ink"><%= t(".popular") %></h2>
-    <% card = ->(key) { render "goals/card", key: key, routine: added[key], note: t("goals.library.goal", step: t("custom_routines.preset_steps.#{key}").last) } %>
     <% CustomRoutine::FEATURED_LIBRARY_KEYS.each do |key| %>
-      <%= card.(key) %>
+      <%= render "goals/card", key: key, routine: added[key], note: t("goals.library.goal", step: t("custom_routines.preset_steps.#{key}").last) %>
     <% end %>
 
-    <%# 一度に並べると選びにくいので、残りは開いたときだけ %>
-    <details class="group">
-      <summary class="btn btn-secondary w-full cursor-pointer list-none group-open:hidden [&::-webkit-details-marker]:hidden"><%= t(".more") %></summary>
-      <div class="space-y-3">
-        <% (CustomRoutine::LIBRARY_PRESETS.keys - CustomRoutine::FEATURED_LIBRARY_KEYS).each do |key| %>
-          <%= card.(key) %>
-        <% end %>
-      </div>
-    </details>
-    <p class="pt-2 text-center text-sm"><%= link_to t(".own"), new_custom_routine_path, class: "topnav-link" %></p>
+    <%# ほかの習慣や自分で作るときは、下の「＋」から。下部タブがない PC では、ここに置く %>
+    <%= link_to new_custom_routine_path, class: "add-card hidden md:flex" do %>
+      <span class="min-w-0 flex-1 text-left text-base font-bold text-ink"><%= t("custom_routines.add_label") %></span>
+      <span class="add-card-plus" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+    <% end %>
   </main>
 </div>
