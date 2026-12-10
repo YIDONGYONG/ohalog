@@ -178,9 +178,9 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     expect(response.body).not_to include('class="tab-add"')
   end
 
-  it "下部の「目標」タブから開く" do
+  it "下部の「新しい習慣」タブから開く" do
     get routines_path
-    tab = Nokogiri::HTML(response.body).css("nav.tabbar a").find { |a| a.text.strip == "目標" }
+    tab = Nokogiri::HTML(response.body).css("nav.tabbar a").find { |a| a.text.strip == "新しい習慣" }
     expect(tab["href"]).to eq new_goal_path
   end
 
