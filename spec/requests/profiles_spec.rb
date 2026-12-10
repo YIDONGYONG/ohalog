@@ -26,11 +26,10 @@ RSpec.describe "PWA マニフェスト", type: :request do
 end
 
 RSpec.describe "プロフィールのバッジ", type: :request do
-  it "もらえた数と、バッジ名を表示する" do
+  it "習慣ごとのバッジだけを表示し、月間チャレンジと星のバッジは出さない" do
     post guest_login_path
     get profile_path
-    expect(response.body).to include("バッジ")
-    expect(response.body).to include("はじめての朝")
-    expect(response.body).to include("もらえました")
+    expect(response.body).to include("習慣ごとのバッジ")
+    expect(response.body).not_to include("月間チャレンジ", "はじめての朝", "休んでも、もらったバッジは消えません")
   end
 end

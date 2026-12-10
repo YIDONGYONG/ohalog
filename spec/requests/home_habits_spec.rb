@@ -98,7 +98,7 @@ RSpec.describe "ホームは自分で選んだ習慣が主役", type: :request d
     habit("lib_sleep").check!
     get root_path
     labels = page.css("a.goal-card").map { |node| node.text.squish }
-    expect(labels.last).to include("いつもより15分長く寝る", "できました")
+    expect(labels.last).to include("いつもより15分長く寝る", "Success!")
     expect(labels[-2]).to include(user.routines.find_by!(category: :meditation).goal)
     expect(response.body).not_to include("ほかの習慣")
   end

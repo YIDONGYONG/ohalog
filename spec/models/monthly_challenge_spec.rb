@@ -36,11 +36,3 @@ RSpec.describe MonthlyChallenge do
     expect(challenge.months.map { |m| [ m.number, m.days ] }).to eq [ [ 12, 0 ] ]
   end
 end
-
-RSpec.describe "プロフィールの月間チャレンジ", type: :request do
-  it "今月の進み具合を表示する" do
-    post guest_login_path
-    get profile_path
-    expect(response.body).to include("月間チャレンジ", "回（1日1回まで）")
-  end
-end

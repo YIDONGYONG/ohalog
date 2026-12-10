@@ -102,13 +102,13 @@ RSpec.describe "SMART目標の今日の記録", type: :request do
     expect(CustomRoutine.exists?(routine.id)).to be false
   end
 
-  it "ホームに今日やることが出て、目標の画面を開ける。記録すると「できました」" do
+  it "ホームに今日やることが出て、目標の画面を開ける。記録すると「Success!」" do
     get root_path
     expect(response.body).to include("読む本を、目につく所に置く", %(href="#{habit_plan_path(plan)}"))
     record("minimum")
     follow_redirect!
     get root_path
-    expect(response.body).to include("読書を習慣にする ・ できました")
+    expect(response.body).to include("読書を習慣にする ・ Success!")
   end
 
   it "他の人の目標には記録できない" do

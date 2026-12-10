@@ -63,7 +63,7 @@ class HomePresenter
   def today_note(routine)
     return unless routine.recorded_today?
 
-    achieved_today_ids.include?(routine.id) ? "できました" : "今日はお休み"
+    achieved_today_ids.include?(routine.id) ? I18n.t("home.done") : "今日はお休み"
   end
   def all_done_today? = started? && pending_routines.empty?
 

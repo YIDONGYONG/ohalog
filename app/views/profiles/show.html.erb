@@ -19,25 +19,6 @@
       <span class="text-ink-muted" aria-hidden="true">›</span>
     <% end %>
 
-    <%# 月間チャレンジ: 今月の進み具合と、これまでにもらえた月のバッジ %>
-    <% challenge = MonthlyChallenge.new(current_user) %>
-    <section class="card space-y-3" aria-labelledby="monthly-challenge-title">
-      <h2 id="monthly-challenge-title" class="eyebrow"><%= t("monthly_challenge.title") %></h2>
-      <p class="text-sm text-ink-body">
-        <% if challenge.current.earned? %>
-          <%= t("monthly_challenge.done_note", month: challenge.current.number) %>
-        <% else %>
-          <%= t("monthly_challenge.remaining_note", month: challenge.current.number, count: MonthlyChallenge::REQUIRED_DAYS - challenge.current.days) %>
-        <% end %>
-      </p>
-      <ul class="grid grid-cols-3 gap-x-2 gap-y-4">
-        <% challenge.months.each do |month| %>
-          <%= render "profiles/monthly_badge", month: month, this_year: Date.current.year %>
-        <% end %>
-      </ul>
-      <p class="text-xs text-ink-muted"><%= t("monthly_challenge.note", required: MonthlyChallenge::REQUIRED_DAYS) %></p>
-    </section>
-
     <%# カテゴリ別の回数バッジ: はじめての1回と、5回ごとに100回まで %>
     <section class="card space-y-1" aria-labelledby="category-badges-title">
       <h2 id="category-badges-title" class="eyebrow"><%= t("category_badges.title") %></h2>
@@ -47,27 +28,6 @@
         <% end %>
       </ul>
       <p class="text-xs text-ink-muted"><%= t("category_badges.note") %></p>
-    </section>
-
-    <%# バッジ: 既にある記録から自動でもらえる。もらえた数と、まだの条件を見せる %>
-    <% badges = Badge.new(current_user) %>
-    <section class="card space-y-4">
-      <div class="flex items-baseline justify-between">
-        <p class="eyebrow"><%= t(".badges_title") %></p>
-        <p class="text-sm text-ink-muted"><span class="font-bold text-sage-deep"><%= badges.earned_count %></span> / <%= badges.total %></p>
-      </div>
-      <ul class="badge-grid">
-        <% badges.items.each do |badge| %>
-          <li class="badge-item <%= 'badge-locked' unless badge.earned? %>">
-            <span class="badge-medal" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>
-            </span>
-            <span class="badge-name"><%= t("badges.#{badge.key}.name") %></span>
-            <span class="text-[11px] leading-tight text-ink-muted"><%= badge.earned? ? "もらえました" : t("badges.#{badge.key}.hint") %></span>
-          </li>
-        <% end %>
-      </ul>
-      <p class="text-xs text-ink-muted"><%= t(".badges_note") %></p>
     </section>
 
     <%# 朝の通知: 起きる時間に「今日の一歩」を知らせる。通知の鍵が設定されている環境だけ表示 %>

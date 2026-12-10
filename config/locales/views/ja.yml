@@ -602,7 +602,7 @@ ja:
     step: "ステップ %{step} / %{max}"
     timer: "タイマー %{duration}"
     others: ほかの習慣
-    done: できました
+    done: Success!
     proverbs:
       - 継続は力なり
       - 千里の道も一歩から
