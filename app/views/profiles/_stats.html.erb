@@ -1,4 +1,4 @@
-<%# 個人統計（期間を選べる）・連続記録・今月のポイント。locals: stats %>
+<%# 個人統計（期間を選べる）・連続記録。locals: stats %>
 <%= turbo_frame_tag "personal_stats", class: "block space-y-4" do %>
   <section class="card space-y-4" aria-labelledby="stats-title">
     <div class="flex items-start justify-between gap-2">
@@ -53,21 +53,5 @@
         </div>
       <% end %>
     </dl>
-  </section>
-
-  <section class="card space-y-3" aria-labelledby="points-title">
-    <details>
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-2">
-        <h2 id="points-title" class="text-lg font-bold text-ink"><%= t("personal_stats.points_title") %></h2>
-        <span class="grid size-7 flex-none place-items-center rounded-full bg-beige-deep text-sm font-bold text-white" aria-label="<%= t("personal_stats.points_help_label") %>">?</span>
-      </summary>
-      <p class="mt-2 text-xs leading-relaxed text-ink-muted"><%= t("personal_stats.points_help", per: PersonalStats::POINTS_PER_ACHIEVEMENT, max: PersonalStats::MAX_POINTS) %></p>
-    </details>
-    <div class="flex items-center gap-3">
-      <div class="h-6 flex-1 overflow-hidden rounded-full border border-line p-0.5" aria-hidden="true">
-        <div class="h-full min-w-4.5 rounded-full <%= stats.points.zero? ? "w-4.5 bg-ring-track" : "bg-brand" %>" style="width: <%= stats.points * 100 / PersonalStats::MAX_POINTS %>%"></div>
-      </div>
-      <p class="text-base font-bold text-ink-muted"><span class="text-brand"><%= stats.points %></span>/<%= PersonalStats::MAX_POINTS %></p>
-    </div>
   </section>
 <% end %>

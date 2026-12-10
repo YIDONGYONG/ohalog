@@ -51,7 +51,7 @@ RSpec.describe "プロフィールの個人統計とカレンダー", type: :req
 
   it "統計とカレンダーを表示する" do
     get profile_path
-    expect(response.body).to include("個人統計", "合計分数", "現在の連続記録", "最長連続記録", "マインドフルネスポイント", 'id="activity_calendar"')
+    expect(response.body).to include("個人統計", "合計分数", "現在の連続記録", "最長連続記録", 'id="activity_calendar"')
   end
 
   it "期間と月を切り替えられる。未来や不正な月は今月にする" do
