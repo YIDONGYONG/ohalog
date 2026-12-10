@@ -329,10 +329,9 @@ ja:
       monthly_report: 月間レポート
       badges_title: バッジ
       badges_note: 休んでも、もらったバッジは消えません。
+      premium: プレミアムを見る
+      premium_on: プレミアム利用中
       ad_free:
-        title: 広告を消す
-        body: 広告なしで、すっきりした画面で使えます。購入の受付は準備中です。
-        soon: 準備中
         on_title: 広告なしで利用中
         on_body: ご支援ありがとうございます。広告は表示されません。
   accounts:
@@ -918,3 +917,33 @@ ja:
     text:
       streak: "小さな一歩が%{count}日連続！ #おはログ"
       total: "小さな一歩を%{count}日できました #おはログ"
+  premiums:
+    upsell: "%{count}つより多く続けたいときは、プレミアムへ"
+    show:
+      title: プレミアム
+      lead: 続けたいことが増えたら。
+      active: プレミアムを利用中です
+      until: "%{date}まで"
+      features_title: プレミアムでできること
+      features:
+        - "習慣を%{count}個まで追加できる"
+        - AIが、目標を小さな段階に分けてくれる
+        - AIが、1週間をやさしくふりかえる
+        - 広告が表示されない
+      free_note: "無料のままでも、習慣は%{count}つまで使えます。"
+      plans:
+        monthly:
+          name: 月額プラン
+          price: "%{yen}円/月"
+        yearly:
+          name: 年額プラン
+          price: "%{yen}円/年"
+          note: "月額より年%{saving}円お得"
+      buy: このプランで始める
+      restore: 購入を復元する
+      preparing: 購入の受付は準備中です。
+      play_only: ご購入は、Google Play 版のアプリからできます。
+      guest: 購入するには、アカウントを作成してください。ゲストの記録は約1日で消えます。
+      failed: 購入を確認できませんでした。時間をおいて「購入を復元する」をお試しください。
+      terms: 定期購入は、解約するまで自動で更新されます。解約は Google Play の「定期購入」からいつでもできます。アカウントを削除しても、定期購入は自動では解約されません。
+      back: プロフィールに戻る

@@ -4,8 +4,8 @@ class CustomRoutinesController < ApplicationController
 
   def new
     # 下部の「＋」はいつでも押せるので、上限のときは入力させる前に知らせる
-    if current_user.custom_routines.count >= CustomRoutine::MAX_PER_USER
-      return redirect_to new_goal_path, alert: t("custom_routines.flash.limit", count: CustomRoutine::MAX_PER_USER)
+    if current_user.custom_routines_full?
+      return redirect_to new_goal_path, alert: t("custom_routines.flash.limit", count: current_user.custom_routine_limit)
     end
 
     @custom_routine = current_user.custom_routines.build(new_defaults)
@@ -112,7 +112,7 @@ class CustomRoutinesController < ApplicationController
   def removal_streams
     [ turbo_stream.remove(@custom_routine),
       turbo_stream.replace("routine_summary", partial: "routines/summary", locals: { summary: TodaySummary.new(current_user) }),
-      turbo_stream.update("custom_routines_count", "#{current_user.custom_routines.count} / #{CustomRoutine::MAX_PER_USER}") ]
+      turbo_stream.update("custom_routines_count", "#{current_user.custom_routines.count} / #{current_user.custom_routine_limit}") ]
   end
 
   # ホームや目標の画面から押したときは同じ画面に、それ以外はルーティン一覧のその行に戻る

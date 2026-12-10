@@ -92,7 +92,7 @@ RSpec.describe "広告なし（ad_free）", type: :request do
 
   it "プロフィールに、未購入なら案内・購入済みなら利用中の表示を出す" do
     get profile_path
-    expect(response.body).to include("広告を消す")
+    expect(response.body).to include("プレミアムを見る")
 
     User.order(:created_at).last.update!(ad_free: true)
     get profile_path

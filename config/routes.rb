@@ -56,6 +56,8 @@ Rails.application.routes.draw do
   resource :mood_check, only: :create
   # プロフィール（ログアウトはここから）
   resource :profile, only: :show
+  # 有料プランの案内と、購入の受け取り
+  resource :premium, only: %i[show create], controller: "premiums"
   # 朝の通知: 起きる時間の設定(update)・端末の登録/解除・外部の定期実行からの呼び出し(create)
   resource :coach, only: :show
   resource :reminder, only: %i[create update]

@@ -52,17 +52,18 @@
       </section>
     <% end %>
 
-    <%# 広告なし: 購入済みなら状態を表示、未購入なら案内。購入の仕組みは配信段階で接続するため、ボタンはまだ押せない %>
-    <section class="card space-y-3">
-      <% if current_user.ad_free? %>
+    <%# プレミアムへの入口。以前の「広告なし」を持っている人には、利用中と表示する %>
+    <% if current_user.ad_free? && !current_user.premium? %>
+      <section class="card space-y-3">
         <p class="eyebrow"><%= t(".ad_free.on_title") %></p>
         <p class="text-sm leading-relaxed text-ink-muted"><%= t(".ad_free.on_body") %></p>
-      <% else %>
-        <p class="eyebrow"><%= t(".ad_free.title") %></p>
-        <p class="text-sm leading-relaxed text-ink-muted"><%= t(".ad_free.body") %></p>
-        <button type="button" class="btn btn-primary w-full opacity-60" disabled><%= t(".ad_free.soon") %></button>
-      <% end %>
-    </section>
+      </section>
+    <% end %>
+    <%= link_to premium_path, class: "card menu-row !py-4" do %>
+      <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></span>
+      <span class="flex-1"><%= t(current_user.premium? ? ".premium_on" : ".premium") %></span>
+      <span class="text-ink-muted" aria-hidden="true">›</span>
+    <% end %>
 
     <%# Google の連携: メールで登録した人が、Google でも入れるようにする %>
     <% unless current_user.guest? %>

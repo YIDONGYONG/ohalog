@@ -45,3 +45,6 @@ application.register("center-selected", CenterSelectedController)
 
 import ShareCardController from "./share_card_controller"
 application.register("share-card", ShareCardController)
+
+import PremiumController from "./premium_controller"
+application.register("premium", PremiumController)

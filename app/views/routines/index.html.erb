@@ -27,14 +27,14 @@
     <section class="mt-6 space-y-3" aria-labelledby="custom-routines-title">
       <div class="flex items-baseline justify-between px-1">
         <h2 id="custom-routines-title" class="eyebrow"><%= t("custom_routines.title") %></h2>
-        <span id="custom_routines_count" class="text-xs text-ink-muted"><%= @custom_routines.size %> / <%= CustomRoutine::MAX_PER_USER %></span>
+        <span id="custom_routines_count" class="text-xs text-ink-muted"><%= @custom_routines.size %> / <%= current_user.custom_routine_limit %></span>
       </div>
       <div class="space-y-3">
         <% @custom_routines.each do |custom_routine| %>
           <%= render "custom_routines/custom_routine", custom_routine: custom_routine, checked: @custom_checked_ids.include?(custom_routine.id) %>
         <% end %>
         <%# 追加カード(PC用): スマホでは下部タブ中央の「＋」から追加する %>
-        <% if @custom_routines.size < CustomRoutine::MAX_PER_USER %>
+        <% if @custom_routines.size < current_user.custom_routine_limit %>
         <%= link_to new_custom_routine_path, class: "add-card hidden md:flex" do %>
           <span class="add-card-icon"><svg viewBox="0 0 48 48" class="size-6" fill="currentColor" aria-hidden="true"><path d="M32.5 8.5a3.6 3.6 0 0 1 5.1 0l2 2a3.6 3.6 0 0 1 0 5.1L19 36.2l-9.2 2.3 2.3-9.2Z"/><rect x="9" y="41" width="30" height="3" rx="1.5" opacity=".5"/></svg></span>
           <span class="min-w-0 flex-1 text-left"><span class="block text-base font-bold text-ink"><%= t("custom_routines.title") %></span><span class="block text-xs text-ink-muted"><%= t("custom_routines.add") %></span></span>

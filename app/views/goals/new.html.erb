@@ -3,6 +3,13 @@
   <%= render "shared/hero", title: t(".title"), compact: true %>
   <main class="page-body page-body-tight max-w-md space-y-3">
     <p class="px-1 text-sm text-ink-muted"><%= t(".lead") %></p>
+    <%# 無料の上限まで使った人にだけ、プレミアムを案内する %>
+    <% if current_user.custom_routines_full? && !current_user.premium? %>
+      <%= link_to premium_path, class: "card menu-row !py-4" do %>
+        <span class="flex-1 text-sm font-bold text-ink"><%= t("premiums.upsell", count: CustomRoutine::MAX_PER_USER) %></span>
+        <span class="text-ink-muted" aria-hidden="true">›</span>
+      <% end %>
+    <% end %>
     <% added = current_user.custom_routines.where(preset_key: CustomRoutine::STAGED_PRESETS.keys).index_by(&:preset_key) %>
     <h2 class="px-1 text-lg font-bold text-ink"><%= t(".popular") %></h2>
     <% CustomRoutine::FEATURED_LIBRARY_KEYS.each do |key| %>

@@ -1,0 +1,56 @@
+<%# プレミアムの案内。金額・自動更新・解約方法は、購入ボタンと同じ画面に出す（ストアの要件） %>
+<% buyable = GooglePlayBilling.configured? && !current_user.guest? %>
+<div class="page">
+  <%= render "shared/hero", title: t(".title"), lead: t(".lead"), compact: true %>
+  <main class="page-body page-body-tight max-w-md space-y-4">
+    <% if current_user.premium? %>
+      <section class="card space-y-1 text-center">
+        <p class="text-lg font-bold text-ink"><%= t(".active") %></p>
+        <p class="text-sm text-ink-muted"><%= t(".until", date: l(current_user.premium_until.to_date, format: :long)) %></p>
+      </section>
+    <% end %>
+
+    <section class="card space-y-2">
+      <h2 class="eyebrow"><%= t(".features_title") %></h2>
+      <ul class="space-y-2">
+        <% t(".features").each do |feature| %>
+          <li class="flex items-start gap-2 text-sm leading-relaxed text-ink">
+            <svg viewBox="0 0 24 24" class="mt-0.5 size-5 flex-none text-brand" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            <span><%= format(feature, count: CustomRoutine::PREMIUM_MAX_PER_USER) %></span>
+          </li>
+        <% end %>
+      </ul>
+      <p class="text-xs text-ink-muted"><%= t(".free_note", count: CustomRoutine::MAX_PER_USER) %></p>
+    </section>
+
+    <% unless current_user.premium? %>
+      <div class="space-y-3" data-controller="premium" data-premium-failed-value="<%= t(".failed") %>">
+        <% PremiumPlan::ALL.each do |key, plan| %>
+          <section class="card space-y-2 <%= "ring-2 ring-brand" if key == "yearly" %>">
+            <div class="flex items-baseline justify-between gap-2">
+              <h2 class="text-base font-bold text-ink"><%= t(".plans.#{key}.name") %></h2>
+              <p class="text-2xl font-extrabold text-ink"><%= t(".plans.#{key}.price", yen: number_with_delimiter(plan[:yen])) %></p>
+            </div>
+            <% if key == "yearly" %><p class="text-xs font-bold text-sage-deep"><%= t(".plans.yearly.note", saving: number_with_delimiter(PremiumPlan::YEARLY_SAVING_YEN)) %></p><% end %>
+            <button type="button" class="btn btn-primary w-full disabled:opacity-60" data-premium-target="button"
+                    data-action="premium#buy" data-premium-sku-param="<%= plan[:product_id] %>" <%= "disabled" unless buyable %>><%= t(".buy") %></button>
+          </section>
+        <% end %>
+
+        <% if current_user.guest? %>
+          <p class="px-2 text-sm text-ink-muted"><%= t(".guest") %></p>
+        <% elsif !GooglePlayBilling.configured? %>
+          <p class="px-2 text-center text-sm text-ink-muted"><%= t(".preparing") %></p>
+        <% else %>
+          <p class="hidden px-2 text-center text-sm text-ink-muted" data-premium-target="playOnly"><%= t(".play_only") %></p>
+          <button type="button" class="routine-row-link mx-auto block" data-premium-target="button" data-action="premium#restore"><%= t(".restore") %></button>
+        <% end %>
+        <p class="hidden px-2 text-center text-sm text-ink" data-premium-target="message" role="status"></p>
+      </div>
+    <% end %>
+
+    <p class="px-2 text-xs leading-relaxed text-ink-muted"><%= t(".terms") %></p>
+    <%= link_to t("privacy.link"), privacy_path, class: "block px-2 text-center text-xs text-ink-muted underline" %>
+    <%= link_to t(".back"), profile_path, class: "btn btn-secondary block text-center" %>
+  </main>
+</div>

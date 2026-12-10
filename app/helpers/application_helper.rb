@@ -18,7 +18,7 @@ module ApplicationHelper
 
   # 広告枠を出すか。設定が有効で、かつ「広告なし」を持っていないユーザーにだけ出す
   def ad_slots_visible?
-    Rails.configuration.x.ad_slots && !current_user&.ad_free?
+    Rails.configuration.x.ad_slots && !current_user&.ad_free? && !current_user&.premium?
   end
 
   # 「今日・目標・ルーティン・プロフィール」の4画面は、一番上と一番下に広告枠を置く（ログイン中のみ）

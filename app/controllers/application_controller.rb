@@ -2,6 +2,7 @@ class ApplicationController < ActionController::Base
   # 全コントローラ共通: ログイン判定とログイン必須の制御
   helper_method :logged_in?, :current_user
   before_action :require_login
+  before_action :refresh_premium
 
   # ログイン中かどうか
   def logged_in?
@@ -20,6 +21,11 @@ class ApplicationController < ActionController::Base
   end
 
   private
+
+  # 定期購入が自動更新されていれば、期限を延ばす（期限が切れたときだけ問い合わせる）
+  def refresh_premium
+    PremiumSubscription.new(current_user).refresh_if_lapsed if current_user&.play_purchase_token
+  end
 
   # 未ログインならログイン画面へ移動する
   def require_login

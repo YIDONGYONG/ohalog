@@ -1,8 +1,9 @@
 # ユーザーが自分で作る習慣。基本の4つ（Routine）と違い、レベルの段階や週ごとの判定はなく、「できた」をチェックするだけ。
 # 基本の4つの「全部できた日」や、レベルアップの条件には数えない（既存のルールを変えないため）。
 class CustomRoutine < ApplicationRecord
-  # 無料で作れる数。プレミアムで増やす想定（決済は未接続）
+  # 無料で作れる数と、プレミアムで作れる数
   MAX_PER_USER = 3
+  PREMIUM_MAX_PER_USER = 30
   NAME_MAX = 20
   MINUTES_RANGE = 1..60
   # 選べるアイコン（形は views/custom_routines/_icon で描く）
@@ -193,8 +194,8 @@ class CustomRoutine < ApplicationRecord
 
     # 同時に作成しても上限を超えないよう、保存が終わるまでユーザーの行をロックして数える
     User.lock.where(id: user.id).pick(:id)
-    return unless user.custom_routines.count >= MAX_PER_USER
+    return unless user.custom_routines_full?
 
-    errors.add(:base, :limit_reached, count: MAX_PER_USER)
+    errors.add(:base, :limit_reached, count: user.custom_routine_limit)
   end
 end

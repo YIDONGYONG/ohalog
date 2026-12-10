@@ -41,9 +41,9 @@ class HabitPlansController < ApplicationController
 
   # 目標は自分のルーティンとして保存するので、同じ上限がある。答えさせる前に知らせる
   def ensure_room
-    return if current_user.custom_routines.count < CustomRoutine::MAX_PER_USER
+    return unless current_user.custom_routines_full?
 
-    redirect_to routines_path, alert: t("custom_routines.flash.limit", count: CustomRoutine::MAX_PER_USER)
+    redirect_to routines_path, alert: t("custom_routines.flash.limit", count: current_user.custom_routine_limit)
   end
 
   def plan_params

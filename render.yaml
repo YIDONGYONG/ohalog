@@ -30,3 +30,8 @@ services:
         sync: false
       - key: CONTACT_EMAIL
         sync: false
+      # 定期購入の確認（手順は docs/SETUP.md）
+      - key: GOOGLE_PLAY_PACKAGE_NAME
+        sync: false
+      - key: GOOGLE_PLAY_SERVICE_ACCOUNT_JSON
+        sync: false

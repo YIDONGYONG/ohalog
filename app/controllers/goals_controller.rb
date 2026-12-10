@@ -47,10 +47,10 @@ class GoalsController < ApplicationController
   end
 
   # 自分のルーティンには上限があるので、期限を入力させる前に知らせる
-  def full? = current_user.custom_routines.count >= CustomRoutine::MAX_PER_USER
+  def full? = current_user.custom_routines_full?
 
   def redirect_full
     # ルーティン画面へは移さず、新しい習慣の画面にとどまって知らせる
-    redirect_to new_goal_path, alert: t("custom_routines.flash.limit", count: CustomRoutine::MAX_PER_USER)
+    redirect_to new_goal_path, alert: t("custom_routines.flash.limit", count: current_user.custom_routine_limit)
   end
 end

@@ -17,6 +17,13 @@ class User < ApplicationRecord
   validates :level, inclusion: { in: 1..Routine::MAX_LEVEL }
   validates :rest_tickets, numericality: { greater_than_or_equal_to: 0 }
 
+  # 有料プランの期限内か
+  def premium?(now = Time.current) = premium_until.present? && premium_until > now
+
+  # 自分のルーティンを作れる数。期限が切れても、作ったものは消さない（新しく増やせないだけ）
+  def custom_routine_limit = premium? ? CustomRoutine::PREMIUM_MAX_PER_USER : CustomRoutine::MAX_PER_USER
+  def custom_routines_full? = custom_routines.count >= custom_routine_limit
+
   # レベルは4つのルーティン共通。ユーザーと全ルーティンを一緒に動かす
   def change_level!(new_level)
     new_level = new_level.clamp(1, Routine::MAX_LEVEL)
