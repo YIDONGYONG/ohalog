@@ -39,3 +39,6 @@ application.register("success", SuccessController)
 
 import HabitWizardController from "./habit_wizard_controller"
 application.register("habit-wizard", HabitWizardController)
+
+import CenterSelectedController from "./center_selected_controller"
+application.register("center-selected", CenterSelectedController)

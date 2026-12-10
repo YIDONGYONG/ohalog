@@ -1,6 +1,8 @@
 require "rails_helper"
 
 RSpec.describe "月間レポート", type: :request do
+  include ActiveSupport::Testing::TimeHelpers
+
   it "未ログインならログイン画面へ移動する" do
     get monthly_report_path
     expect(response).to redirect_to(login_path)
@@ -22,7 +24,7 @@ RSpec.describe "月間レポート", type: :request do
     end
   end
 
-  it "前後2か月の月のカードを並べ、押せるのは登録した月から今月まで" do
+  it "前後2か月の月のカードを並べ、押せるのは今月まで" do
     post guest_login_path
     User.last.update_columns(created_at: 3.months.ago)
     month = Date.current.beginning_of_month
@@ -32,6 +34,20 @@ RSpec.describe "月間レポート", type: :request do
     expect(cards.map(&:name)).to eq %w[a a a a span] # 2か月先（未来）は押せない
     expect(cards[2]["aria-current"]).to eq "date"
     expect(cards[1]["href"]).to eq monthly_report_path(month: (month << 2).strftime("%Y-%m"))
+  end
+
+  it "プロフィールに今年の12か月が並び、今月までを押すとその月のレポートが開く" do
+    travel_to Time.zone.local(2026, 3, 15) do
+      post guest_login_path
+      get profile_path
+      expect(response.body).not_to include("Hello,")
+      cards = Nokogiri::HTML(response.body).css('nav[aria-label="月の切り替え"] > div > *')
+      expect(cards.size).to eq 12
+      expect(cards.map(&:name)).to eq(%w[a a a] + %w[span] * 9)
+      expect(cards[2]["aria-current"]).to eq "date"
+      get cards[0]["href"]
+      expect(response.body).to include("2026年1月")
+    end
   end
 
   it "プロフィールからリンクされている" do
