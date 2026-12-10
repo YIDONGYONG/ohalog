@@ -1,12 +1,11 @@
-<%# 今日の気分: しずく形の顔を5つ並べる。選んだ顔を大きく、ほかを薄くする。locals: check(今日の MoodCheck か nil) %>
+<%# 今日の気分: しずく形の顔を5つ並べる。今日まだ選んでいないときだけ表示し、選ぶと消える %>
 <section id="mood_check" class="card rise space-y-1.5 px-3! py-2.5! text-center" aria-labelledby="mood-title">
   <h2 id="mood-title" class="text-sm font-bold text-ink"><%= t("mood_check.title") %></h2>
   <div class="flex items-center justify-around gap-1">
     <% MoodCheck.feelings.each_key do |feeling| %>
-      <% selected = check&.feeling == feeling %>
       <%= button_to mood_check_path, params: { feeling: feeling }, form: { class: "contents" },
-                    class: "w-9 cursor-pointer border-0 bg-transparent p-0 transition active:scale-95 #{selected ? "scale-115" : ("opacity-40" if check)}",
-                    aria: { label: t("mood_check.feelings.#{feeling}"), pressed: selected.to_s } do %>
+                    class: "w-9 cursor-pointer border-0 bg-transparent p-0 transition active:scale-95",
+                    aria: { label: t("mood_check.feelings.#{feeling}") } do %>
         <%= render "mood_checks/face", feeling: feeling %>
       <% end %>
     <% end %>
