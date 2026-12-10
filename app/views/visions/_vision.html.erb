@@ -56,6 +56,18 @@
   </div>
 
   <p class="mt-2 [overflow-wrap:anywhere] whitespace-pre-wrap text-ink-body"><%= vision.content %></p>
+  <%# 書いてある SMART の項目だけを見せる %>
+  <% filled = Vision::SMART_FIELDS.select { |field| vision[field].present? } %>
+  <% if filled.any? %>
+    <dl class="mt-3 space-y-1.5 text-sm">
+      <% filled.each do |field| %>
+        <div>
+          <dt class="text-[11px] font-bold opacity-70"><%= t("visions.smart.short.#{field}") %></dt>
+          <dd class="[overflow-wrap:anywhere]"><%= vision[field] %></dd>
+        </div>
+      <% end %>
+    </dl>
+  <% end %>
   <% if vision.achieved? %>
     <p class="mt-2 text-sm text-sage-deep"><%= vision.achieved_at.in_time_zone.strftime("%Y年%-m月%-d日") %>に達成</p>
   <% elsif vision.target_date %>

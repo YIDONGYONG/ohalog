@@ -1,13 +1,17 @@
-# ユーザーに紐づく長期ビジョン。タイトル・内容・達成予定日がすべて必須
+# ユーザーに紐づく長期ビジョン。タイトル・内容・達成予定日がすべて必須。
+# SMART の残り（測れる・無理がない・大切な理由）は任意で書ける
 class Vision < ApplicationRecord
   TITLE_MAX = 50
   CONTENT_MAX = 500
+  SMART_MAX = 100
+  SMART_FIELDS = %i[measure first_step reason].freeze
   MAX_YEARS_AHEAD = 100 # 達成予定日の上限（入力ミスで 9999 年などにならないように）
 
   belongs_to :user
 
   validates :title, presence: true, length: { maximum: TITLE_MAX }
   validates :content, presence: true, length: { maximum: CONTENT_MAX }
+  validates(*SMART_FIELDS, length: { maximum: SMART_MAX })
   # 日付として読めない入力（2026-02-30 や文字列）は、必須エラーではなく「正しい日付」のエラーにする
   validates :target_date, presence: true, unless: :unparsable_target_date?
   validate :target_date_must_be_valid

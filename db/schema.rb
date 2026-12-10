@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_180000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -127,6 +127,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_180000) do
     t.datetime "updated_at", null: false
     t.datetime "achieved_at"
     t.boolean "top_priority", default: false, null: false
+    t.string "measure"
+    t.string "first_step"
+    t.string "reason"
     t.index ["user_id"], name: "index_visions_on_user_id"
   end
 

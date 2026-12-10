@@ -75,6 +75,6 @@ class VisionsController < ApplicationController
   end
 
   def vision_params
-    params.require(:vision).permit(:title, :content, :target_date)
+    params.require(:vision).permit(:title, :content, :target_date, *Vision::SMART_FIELDS)
   end
 end

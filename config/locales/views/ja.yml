@@ -17,6 +17,9 @@ ja:
         title: タイトル
         content: 詳細
         target_date: 達成予定日
+        measure: 達成の目安
+        first_step: 最初の一歩
+        reason: 大切な理由
     errors:
       models:
         custom_routine:
@@ -372,3 +375,22 @@ ja:
       building:
         - 今日も、できる分だけで大丈夫。小さな一歩が、明日の朝をつくります。
         - 昨日より少し楽に始められたら、それで十分。今日の一歩を選んでみましょう。
+
+  visions:
+    smart:
+      intro: 5つの問い（SMART）に答えると、目標が「今日できること」に近づきます。全部書かなくても大丈夫です。
+      optional: （任意）
+      questions:
+        S: Specific｜何を、どうしたいですか？
+        M: Measurable｜何ができたら「達成」ですか？
+        A: Achievable｜無理なく始められる一歩は？
+        R: Relevant｜なぜ、あなたにとって大切ですか？
+        T: Time-bound｜いつまでに？
+      placeholders:
+        measure: 例）週に3回、30分走る
+        first_step: 例）まず、靴をはいて外に出る
+        reason: 例）体力をつけて、朝を気持ちよく始めたい
+      short:
+        measure: 達成の目安
+        first_step: 最初の一歩
+        reason: 大切な理由
