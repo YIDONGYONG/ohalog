@@ -3,9 +3,6 @@
 <div class="page">
   <%= render "static_pages/top_vision" %>
 
-  <%# ホームだけは写真を画面のいちばん上にしたいので、上の広告は写真の下に置く %>
-  <% if ad_slots_visible? %><div class="ad-frame ad-frame-top"><%= render "shared/ad_slot", size: :banner %></div><% end %>
-
   <main class="mx-auto mt-4 max-w-md space-y-4 px-4">
 
     <%# はじめての方へ（ルーティンをまだ始めていない間だけ） %>

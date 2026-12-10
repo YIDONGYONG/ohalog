@@ -23,7 +23,7 @@
     <%= render "shared/navbar" %>
     <%= render "shared/flash_message" %>
 
-    <%# 広告枠: 4つの主要画面の一番上と一番下（広告なしのユーザーや無効の間は、中で何も出さない） %>
+    <%# 広告枠: 4つの主要画面の一番上と一番下。ホームは写真を広く見せるので一番下だけ（広告なしのユーザーや無効の間は、中で何も出さない） %>
     <% if ad_frame_page? && ad_slots_visible? && controller_name != "static_pages" %><div class="ad-frame ad-frame-top"><%= render "shared/ad_slot", size: :banner %></div><% end %>
 
     <%= yield %>

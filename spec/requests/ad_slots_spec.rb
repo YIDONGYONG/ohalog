@@ -20,9 +20,17 @@ RSpec.describe "広告枠", type: :request do
     end
   end
 
-  it "有効のときは、今日・目標・ルーティン・プロフィールの一番上と一番下に出す" do
+  it "有効のときは、ホームは一番下だけに出す" do
     with_ad_slots(true) do
-      [ root_path, visions_path, routines_path, profile_path ].each do |path|
+      get root_path
+      expect(response.body).not_to include("ad-frame-top")
+      expect(response.body.scan("ad-frame-bottom").size).to eq(1)
+    end
+  end
+
+  it "有効のときは、目標・ルーティン・プロフィールの一番上と一番下に出す" do
+    with_ad_slots(true) do
+      [ visions_path, routines_path, profile_path ].each do |path|
         get path
         body = response.body
         expect(body.scan("ad-frame-top").size).to eq(1), path
