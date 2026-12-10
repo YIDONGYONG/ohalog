@@ -21,3 +21,12 @@ services:
         generateValue: true
       - key: DATABASE_URL   # Neon の接続文字列（sslmode=require 付き）。秘密情報なので Render の画面から設定する
         sync: false
+      # 通知（鍵は bin/rails push:keys で作る。手順は docs/SETUP.md）
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: REMINDER_TOKEN
+        sync: false
+      - key: CONTACT_EMAIL
+        sync: false

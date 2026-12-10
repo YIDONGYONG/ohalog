@@ -37,6 +37,13 @@ RSpec.describe MorningReminder do
     expect(sender).not_to have_received(:deliver)
   end
 
+  it "自分で追加した習慣を今日できていても、送らない" do
+    habit = user.custom_routines.create!(name: "水を飲む", icon: "glass")
+    habit.check!(day.to_date)
+    expect(run_at(7, 5)).to eq 0
+    expect(sender).not_to have_received(:deliver)
+  end
+
   it "起きる時間が未設定の人・宛先のない人には送らない" do
     user.update!(wake_minutes: nil)
     expect(run_at(7, 5)).to eq 0

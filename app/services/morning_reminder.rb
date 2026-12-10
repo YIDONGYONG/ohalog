@@ -25,13 +25,19 @@ class MorningReminder
   def remind(user)
     kind = due_kind(user)
     return false unless kind
-    return false if user.routines.exists?(last_recorded_on: today)
+    return false if recorded_today?(user)
 
     delivered = user.push_subscriptions.map do |subscription|
       @sender.deliver(subscription, title: I18n.t("reminders.title"), body: I18n.t("reminders.#{kind}"), path: NOTIFICATION_PATH)
     end.any?
     user.update_columns(kind == :first ? { reminded_on: today } : { followed_up_on: today }) if delivered
     delivered
+  end
+
+  # 基本のルーティンでも、自分で追加した習慣でも、今日1つでも記録していれば知らせない
+  def recorded_today?(user)
+    user.routines.exists?(last_recorded_on: today) ||
+      CustomRoutineCheck.joins(:custom_routine).exists?(custom_routines: { user_id: user.id }, checked_on: today)
   end
 
   # いま送るべき通知の種類（なければ nil）
