@@ -1,6 +1,6 @@
 <%# 登録せずに試せる入口（未ログインの画面で使う） %>
 <div class="space-y-1 text-center">
-  <%= button_to t("ui.guest.try"), guest_login_path, method: :post, class: "btn btn-secondary w-full", form: { class: "contents" },
+  <%= button_to t("ui.guest.try"), guest_login_path, method: :post, class: "btn btn-outline w-full", form: { class: "contents" },
                 data: { turbo_submits_with: t("ui.guest.preparing") } %>
   <p class="text-xs text-ink-muted"><%= t("ui.guest.note") %></p>
 </div>

@@ -4,7 +4,11 @@
 
   <main class="page-body max-w-md space-y-4">
     <%= render "shared/google_login" %>
-    <%= form_with model: @user, class: "card space-y-4" do |f| %>
+    <%# ゲストから登録する場合も、必ず新規登録の宛先へ送る（保存済みの @user だと更新の宛先になる） %>
+    <% if current_user&.guest? %>
+      <p class="rounded-2xl bg-sage-tint px-4 py-3 text-sm leading-relaxed text-ink" role="note"><%= t(".keep_records") %></p>
+    <% end %>
+    <%= form_with model: @user, url: users_path, method: :post, class: "card space-y-4" do |f| %>
       <% if @user.errors.any? %>
         <ul class="field-error list-inside list-disc space-y-1">
           <% @user.errors.full_messages.each do |message| %>
@@ -13,14 +17,16 @@
         </ul>
       <% end %>
 
-      <%# 項目の定義を配列にまとめ、同じマークアップの繰り返しを避ける %>
-      <% [[:last_name, :text_field], [:first_name, :text_field], [:email, :email_field],
-          [:password, :password_field], [:password_confirmation, :password_field]].each do |attr, type| %>
-        <div>
-          <%= f.label attr, class: "field-label" %>
-          <%= f.public_send(type, attr, class: "field-input") %>
-        </div>
-      <% end %>
+      <%# 入力は3つだけ。確認用の欄の代わりに、打った内容を目で確かめられるようにする %>
+      <div>
+        <%= f.label :first_name, class: "field-label" %>
+        <%= f.text_field :first_name, value: (@user.first_name unless @user.guest?), autocomplete: "nickname", required: true, class: "field-input" %>
+      </div>
+      <div>
+        <%= f.label :email, class: "field-label" %>
+        <%= f.email_field :email, value: (@user.email unless @user.guest?), autocomplete: "email", required: true, class: "field-input" %>
+      </div>
+      <%= render "shared/password_field", form: f, autocomplete: "new-password", hint: t(".password_hint") %>
 
       <%= f.submit class: "btn btn-primary w-full" %>
       <div class="text-center text-sm">

@@ -31,16 +31,16 @@ RSpec.describe User, type: :model do
   end
 
   it "requires first and last name" do
-    user = build_user(first_name: "", last_name: "")
+    user = build_user(first_name: "")
     expect(user).not_to be_valid
-    expect(user.errors.attribute_names).to include(:first_name, :last_name)
+    expect(user.errors.attribute_names).to include(:first_name)
   end
 
   it "shows required-field errors in Japanese, never as a missing translation" do
     user = User.new
     user.valid?
     expect(user.errors.full_messages.join).not_to include("Translation missing")
-    expect(user.errors.full_messages).to include("名 を入力してください", "メールアドレス を入力してください")
+    expect(user.errors.full_messages).to include("ニックネーム を入力してください", "メールアドレス を入力してください")
   end
 
   it "keeps rest_tickets from going negative" do

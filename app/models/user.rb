@@ -65,6 +65,8 @@ class User < ApplicationRecord
 
   validates :password, length: { minimum: 8 }, if: -> { new_record? || changes[:password_digest] }
   validates :first_name, presence: true, length: { maximum: 255 }
-  validates :last_name, presence: true, length: { maximum: 255 }
+  # 登録で聞くのは呼び名（first_name）だけ。姓は、以前の登録と Google からの値のために残す
+  before_validation { self.last_name = last_name.to_s }
+  validates :last_name, length: { maximum: 255 }
   validates :email, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP }
 end

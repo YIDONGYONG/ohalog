@@ -69,12 +69,23 @@ RSpec.describe "Googleでログイン", type: :request do
     expect(user.reload.google_uid).to be_nil
   end
 
-  it "ゲストが使うと、ゲストではなく Google のアカウントでログインする" do
+  it "ゲストがはじめて使うと、記録を引き継いだまま Google のアカウントになる" do
+    post guest_login_path
+    guest_id = session[:user_id]
+    expect { sign_in_with_google }.not_to change(User, :count)
+    expect(session[:user_id]).to eq guest_id
+    expect(User.find(guest_id)).to have_attributes(google_uid: "g-123", guest: false)
+  end
+
+  it "すでに Google のアカウントがある人がゲストから使うと、そのアカウントに入る" do
+    sign_in_with_google
+    existing_id = session[:user_id]
+    delete logout_path
     post guest_login_path
     guest_id = session[:user_id]
     sign_in_with_google
-    expect(session[:user_id]).not_to eq guest_id
-    expect(User.find(guest_id).google_uid).to be_nil
+    expect(session[:user_id]).to eq existing_id
+    expect(User.find(guest_id)).to be_guest
   end
 
   it "state が違う戻りは受け付けない" do

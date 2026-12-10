@@ -2,7 +2,7 @@ ja:
   activerecord:
     attributes:
       user:
-        first_name: 名
+        first_name: ニックネーム
         last_name: 姓
         email: メールアドレス
         password: パスワード
@@ -438,6 +438,8 @@ ja:
       throttled: ゲストログインの回数が多すぎます。しばらくしてからもう一度お試しください
   users:
     new:
+      password_hint: 8文字以上
+      keep_records: ゲストで作った習慣と記録は、登録後もそのまま使えます（最初から入っていた見本は消えます）。
       title: ユーザー登録
       to_login_page: ログインページへ
     create:
@@ -623,7 +625,9 @@ ja:
       - 塵も積もれば山となる
     rest_day: 今日はお休みの日です
     rest_day_note: ゆっくり過ごしてください。
-    remaining: "あと%{count}回できたら、次の段階に挑戦できます"
+    remaining:
+      one: "あと%{count}回できたら、次の段階に挑戦できます"
+      other: "あと%{count}回できたら、次の段階に挑戦できます"
     minimum_hint: 忙しい日は、少しだけでも大丈夫です
 
   confirm_dialog:
@@ -924,14 +928,20 @@ ja:
     from_celebration: この喜びをシェアする
     button: 画像にしてシェアする
     streak: "%{count}日連続でできました！"
-    total: "これまで%{count}日できました！"
-    unit: 日
+    total:
+      one: "これまで%{count}日できました！"
+      other: "これまで%{count}日できました！"
+    unit:
+      one: 日
+      other: 日
     tagline: ごく小さな一歩を、続けています
     brand: "おはログ"
     saved: 画像を保存しました。SNS に添付して投稿できます。
     text:
       streak: "小さな一歩が%{count}日連続！ #おはログ"
-      total: "小さな一歩を%{count}日できました #おはログ"
+      total:
+        one: "小さな一歩を%{count}日できました #おはログ"
+        other: "小さな一歩を%{count}日できました #おはログ"
   premiums:
     upsell: "%{count}つより多く続けたいときは、プレミアムへ"
     streak:
@@ -1073,6 +1083,7 @@ ja:
     app_name: おはログ
     page_title: おはログ | 朝のはじまり
     full_name: "%{last} %{first}"
+    show_password: パスワードを表示する
     separator: " ・ "
     list_separator: "・"
     date_range: "%{from} 〜 %{to}"

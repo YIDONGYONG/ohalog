@@ -48,3 +48,6 @@ application.register("share-card", ShareCardController)
 
 import PremiumController from "./premium_controller"
 application.register("premium", PremiumController)
+
+import PasswordController from "./password_controller"
+application.register("password", PasswordController)

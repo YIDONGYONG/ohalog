@@ -2,7 +2,7 @@ en:
   activerecord:
     attributes:
       user:
-        first_name: First name
+        first_name: Nickname
         last_name: Last name
         email: Email
         password: Password
@@ -436,6 +436,8 @@ en:
       throttled: Too many guest logins. Please try again later
   users:
     new:
+      password_hint: At least 8 characters
+      keep_records: Habits and records you made as a guest stay with your account. (The sample data is removed.)
       title: Sign up
       to_login_page: Go to login
     create:
@@ -610,7 +612,9 @@ en:
       - Many drops make an ocean
     rest_day: Today is a day off
     rest_day_note: Take it easy.
-    remaining: "Do it %{count} more times to try the next step"
+    remaining:
+      one: "Do it %{count} more time to try the next step"
+      other: "Do it %{count} more times to try the next step"
     minimum_hint: On busy days, even a little is fine
   confirm_dialog:
     cancel: Cancel
@@ -903,14 +907,20 @@ en:
     from_celebration: Share this win
     button: Share as an image
     streak: "%{count} days in a row!"
-    total: "%{count} days done so far!"
-    unit: days
+    total:
+      one: "%{count} day done so far!"
+      other: "%{count} days done so far!"
+    unit:
+      one: day
+      other: days
     tagline: Keeping up one tiny step
     brand: "Ohalog"
     saved: Image saved. Attach it to your post.
     text:
       streak: "%{count} days in a row of tiny steps! #Ohalog"
-      total: "I've done my tiny step on %{count} days #Ohalog"
+      total:
+        one: "I've done my tiny step on %{count} day #Ohalog"
+        other: "I've done my tiny step on %{count} days #Ohalog"
   premiums:
     upsell: "Want to keep more than %{count}? Try Premium"
     streak:
@@ -1052,6 +1062,7 @@ en:
     app_name: Ohalog
     page_title: Ohalog | Start your morning
     full_name: "%{first} %{last}"
+    show_password: Show password
     separator: " · "
     list_separator: ", "
     date_range: "%{from} – %{to}"

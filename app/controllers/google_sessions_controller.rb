@@ -36,7 +36,7 @@ class GoogleSessionsController < ApplicationController
   end
 
   def sign_in(account)
-    user = account.find_or_create_user
+    user = account.find_or_create_user(guest: (User.find(current_user.id) if current_user&.guest?))
     return redirect_to(login_path, alert: t("google_sessions.email_taken")) unless user
 
     reset_session # ログイン前のセッションを引き継がない（セッション固定攻撃への対策）

@@ -9,8 +9,9 @@ class GoogleAccount
   # この Google アカウントのユーザー。いなければ作る。
   # 同じメールの登録がすでにあるときは nil（このアプリはメールの本人確認をしていないので、自動では結びつけない。
   # 先に誰かが他人のメールで登録していた場合に、本人がそのアカウントに入ってしまうのを防ぐ）
-  def find_or_create_user
-    User.find_by(google_uid: @uid) || (create_user unless User.where("LOWER(email) = ?", @email.downcase).exists?)
+  # guest を渡すと、新しく作る代わりに、そのゲストの記録を引き継ぐ
+  def find_or_create_user(guest: nil)
+    User.find_by(google_uid: @uid) || (create_user(guest) unless User.where("LOWER(email) = ?", @email.downcase).exists?)
   rescue ActiveRecord::RecordNotUnique
     User.find_by(google_uid: @uid) # 同時に2回戻ってきても、1人にそろえる
   end
@@ -28,9 +29,12 @@ class GoogleAccount
   private
 
   # パスワードでは入れないよう、誰も知らない長い文字列を入れておく
-  def create_user
+  def create_user(guest)
     last_name, first_name = names
-    User.create!(google_uid: @uid, email: @email, last_name: last_name, first_name: first_name, password: SecureRandom.base58(32))
+    attributes = { google_uid: @uid, email: @email, last_name: last_name, first_name: first_name, password: SecureRandom.base58(32) }
+    return User.create!(attributes) unless guest
+
+    guest if GuestUpgrade.new(guest).apply(attributes)
   end
 
   # 姓と名がそろわない Google アカウントもあるので、足りないときは「○○ さん」にする
