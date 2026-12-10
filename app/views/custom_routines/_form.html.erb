@@ -62,5 +62,11 @@
     <%= form.number_field :minutes, min: CustomRoutine::MINUTES_RANGE.min, max: CustomRoutine::MINUTES_RANGE.max, placeholder: t("custom_routines.form.minutes_placeholder"), class: "field-input" %>
   </div>
 
+  <div>
+    <%= form.label :deadline_on, t("activerecord.attributes.custom_routine.deadline_on"), class: "field-label" %>
+    <%# 空にすれば、期限なし %>
+    <%= form.date_field :deadline_on, class: "field-input" %>
+  </div>
+
   <%= form.submit t("custom_routines.form.save"), class: "btn btn-primary w-full" %>
 <% end %>

@@ -83,6 +83,6 @@ class CustomRoutinesController < ApplicationController
   end
 
   def custom_routine_params
-    params.require(:custom_routine).permit(:name, :icon, :minutes, :time_of_day, :preset_key, weekdays: [])
+    params.require(:custom_routine).permit(:name, :icon, :minutes, :time_of_day, :preset_key, :deadline_on, weekdays: [])
   end
 end

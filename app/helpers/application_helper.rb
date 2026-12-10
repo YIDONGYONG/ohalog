@@ -1,5 +1,12 @@
 module ApplicationHelper
   # ヘッダー表示用のユーザー名
+  # 目標の期限と残りの日数。過ぎていても責めず、日付だけを見せる
+  def deadline_text(date, today: Date.current)
+    days = (date - today).to_i
+    key = days.positive? ? "left" : (days.zero? ? "today" : "past")
+    t("goals.deadline_text.#{key}", date: l(date, format: "%-m月%-d日"), count: days)
+  end
+
   def current_user_name
     return unless current_user
 

@@ -9,9 +9,7 @@ RSpec.describe "SMARTの目標設定", type: :request do
     post habit_plans_path, params: { habit_plan: { title: "読書を習慣にする" }.merge(attributes) }
   end
 
-  it "ホームの「目標設定する」から開き、SMARTの質問を表示する" do
-    get root_path
-    expect(response.body).to include('href="/habit_plans/new"')
+  it "SMARTの質問を表示する" do
     get new_habit_plan_path
     expect(response.body).to include("どんな目標ですか？", "具体的に、何をしますか？", "どうなったら「できた」ですか？", "いちばん忙しい日でもできることは？", "どうして、この習慣が大切ですか？", "いつから始めますか？")
   end

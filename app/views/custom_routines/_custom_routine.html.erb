@@ -1,5 +1,7 @@
 <%# 自分のルーティン1件の行。基本の4つと同じ配置: [アイコン] [名前] [輪] の下に、[ボタン(2列ぶん)] [右端のリンク]。locals: custom_routine, checked(今日できたか) %>
 <% steps = custom_routine.steps %>
+<%# 今日まだで、タイマーで行う段階なら、輪とボタンをタイマーに置き換える %>
+<% timer_seconds = custom_routine.timer_seconds if !checked && custom_routine.active_on? %>
 <% sub = [ (t("tiny_goals.cues.#{custom_routine.cue}") if custom_routine.cue),
            (t("custom_routines.minutes_label", count: custom_routine.minutes) if custom_routine.minutes && !steps.available?),
            (t("custom_routines.times_of_day.#{custom_routine.time_of_day}") unless custom_routine.time_of_day == "anytime" || custom_routine.cue),
@@ -17,11 +19,21 @@
     <% if steps.available? %><span class="routine-row-sub"><%= steps.current_text %></span><% end %>
     <% details = [ (steps.own_levels? ? t("habit_levels.step", number: steps.current) : (t("custom_routines.step_label", step: steps.current, max: steps.max) if steps.available?)), *sub ].compact %>
     <% if details.any? %><span class="block text-[11px] text-ink-muted"><%= details.join(" ・ ") %></span><% end %>
+    <% if custom_routine.deadline_on %><span class="block text-[11px] font-bold text-sage-deep"><%= deadline_text(custom_routine.deadline_on) %></span><% end %>
   </div>
+  <% if timer_seconds %>
+    <%= render "routines/ring_timer", activity_key: custom_routine.timer_key, label: custom_routine.name, anchor: dom_id(custom_routine),
+                                      url: check_custom_routine_path(custom_routine), seconds: timer_seconds, pauseable: true %>
+    <div class="col-span-3 mt-1 justify-self-end">
+      <%= link_to t("custom_routines.edit"), edit_custom_routine_path(custom_routine), class: "routine-row-link grid place-items-center" %>
+    </div>
+  <% else %>
   <%= render "routines/progress_ring", percent: checked ? 100 : 0 %>
 
   <div class="col-span-2 col-start-1 row-start-2 mt-3">
     <% if checked %>
+      <%# ブラウザに残っているタイマーの状態を片付ける %>
+      <span data-controller="timer-clear" data-timer-clear-activity-key-value="<%= custom_routine.timer_key %>" hidden></span>
       <% fresh = flash[:fresh_custom_routine_id] == custom_routine.id %>
       <div class="success w-full justify-center !gap-1.5 !px-2 !py-1.5 <%= "success-fresh" if fresh %>" role="status">
         <svg viewBox="0 0 24 24" class="success-check size-5 flex-none" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>
@@ -46,6 +58,7 @@
   <div class="col-start-3 row-start-2 mt-3 flex flex-col items-end justify-self-end">
     <%= link_to t("custom_routines.edit"), edit_custom_routine_path(custom_routine), class: "routine-row-link grid place-items-center" %>
   </div>
+  <% end %>
   <% if checked %>
     <%= button_to t("custom_routines.undo"), uncheck_custom_routine_path(custom_routine), method: :delete, class: "routine-row-link", form: { class: "col-span-3 mt-1 justify-self-center" } %>
   <% end %>
@@ -53,7 +66,7 @@
   <%# 十分できたら、次の一歩をそっと勧める（押すかどうかは本人しだい。勝手には上がらない） %>
   <% if steps.ready_for_next? %>
     <div class="col-span-3 mt-2 space-y-1 text-center">
-      <p class="text-[11px] leading-snug text-sage-deep"><%= t("custom_routines.ready_note", count: steps.checks_count) %></p>
+      <p class="text-[11px] leading-snug text-sage-deep"><%= custom_routine.goal_preset? ? t("goals.ready", step: steps.texts[steps.current]) : t("custom_routines.ready_note", count: steps.checks_count) %></p>
       <%= button_to t("custom_routines.next_step"), step_custom_routine_path(custom_routine, direction: "next", from: steps.current), method: :patch, class: "btn btn-secondary w-full !py-2 text-xs", form: { class: "w-full" } %>
     </div>
   <% end %>

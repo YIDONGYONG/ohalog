@@ -1,0 +1,29 @@
+<%# 選んだ習慣の段階を見せて、期限を決める（決めなくてもよい） %>
+<% steps = t("custom_routines.preset_steps.#{@key}") %>
+<div class="page">
+  <%= render "shared/hero", title: t("goals.habits.#{@key}"), compact: true %>
+  <main class="page-body page-body-tight max-w-md space-y-4">
+    <section class="card space-y-3">
+      <p class="text-xs font-bold text-sage-deep"><%= t(".first") %></p>
+      <p class="text-xl font-bold text-ink"><%= steps.first %></p>
+      <p class="text-xs text-ink-muted"><%= t(".then") %></p>
+      <ol class="flex flex-wrap gap-2">
+        <% steps.each_with_index do |text, index| %>
+          <li class="rounded-full px-3 py-1.5 text-xs <%= index.zero? ? "bg-brand font-bold text-white" : "bg-surface-muted text-ink-body" %>"><%= text %></li>
+        <% end %>
+      </ol>
+    </section>
+
+    <%= form_with url: goal_path, class: "card space-y-3" do |form| %>
+      <%= hidden_field_tag :habit, @key %>
+      <% if @routine.errors.any? %>
+        <div class="field-error" role="alert"><% @routine.errors.full_messages.each do |message| %><p><%= message %></p><% end %></div>
+      <% end %>
+      <%= form.label :deadline_on, t(".deadline"), class: "block text-lg font-bold text-ink" %>
+      <%= form.date_field :deadline_on, value: params[:deadline_on].presence || Date.current + CustomRoutine::DEFAULT_DEADLINE_DAYS, min: Date.current, class: "field-input text-center" %>
+      <%= form.submit t(".done"), class: "btn btn-primary w-full" %>
+      <%= form.submit t(".skip"), name: "skip_deadline", class: "w-full cursor-pointer border-0 bg-transparent py-2 text-sm font-bold text-ink-muted" %>
+    <% end %>
+    <p class="text-center text-sm"><%= link_to t(".back"), new_goal_path, class: "topnav-link" %></p>
+  </main>
+</div>

@@ -29,7 +29,12 @@ class HabitSteps
   def checks_count = @routine.checks.where(checked_on: (@routine.step_started_on || @routine.created_at.to_date)..).count
 
   # 十分できたので、次の一歩を勧める（上げるかどうかは本人が決める。勝手には上がらない）
-  def ready_for_next? = available? && current < max && checks_count >= UP_AFTER_CHECKS
+  # 目標設定の習慣は、いまの段階で1回できたら勧める。段階を上げた日の記録は前の段階のものなので、続けては上がらない
+  def ready_for_next?
+    return false unless available? && current < max
+
+    @routine.goal_preset? ? @routine.checks.where(level_number: current).exists? : checks_count >= UP_AFTER_CHECKS
+  end
 
   # 段階を1つ上げる("next") / 戻す("back")。知らない向きや範囲外なら何もしない。戻しても責めない（記録は消えない）
   # from はボタンを表示したときの段階。いまと違えば、そのボタンはもう反映済みなので何もしない（二重に送られても1段階）

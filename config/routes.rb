@@ -44,6 +44,8 @@ Rails.application.routes.draw do
     # 8段階（まとめて作る / 1段階ずつ直す）
     resources :levels, only: %i[create edit update], controller: "habit_levels", param: :level_number
   end
+  # 目標設定（人気の習慣から選ぶ）
+  resource :goal, only: %i[new create]
   # 質問3つの目標設定
   resource :tiny_goal, only: %i[new create]
   # 出席（ホーム右上の稲妻）

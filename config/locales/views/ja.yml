@@ -29,6 +29,7 @@ ja:
         minutes: 目安の時間
         weekdays: やる曜日
         time_of_day: 時間帯
+        deadline_on: 目標期限
       smart_goal:
         title: 目標名
         start_value: 開始値
@@ -68,6 +69,8 @@ ja:
               in_future: は今日までの日付にしてください
         custom_routine:
           attributes:
+            deadline_on:
+              past: は今日より後の日にしてください
             base:
               limit_reached: 自分のルーティンは%{count}つまで作れます
         user:
@@ -161,6 +164,10 @@ ja:
     next_step: 次の一歩へ進む
     back_step: ひとつ前に戻る
     preset_steps:
+      muscle_goal: [筋トレ 5分, 筋トレ 10分, 筋トレ 15分, 筋トレ 20分, 筋トレ 25分, 筋トレ 30分]
+      stretch_goal: [ストレッチ 5分, ストレッチ 10分, ストレッチ 15分, ストレッチ 20分, ストレッチ 25分, ストレッチ 30分]
+      reading_goal: [本を1ページ読む, 読書 3分, 読書 5分, 読書 8分, 読書 10分, 読書 13分, 読書 16分, 読書 20分]
+      water_goal: [水を1杯飲む, 水を2杯飲む, 水を3杯飲む, 水を4杯飲む, 水を5杯飲む]
       water:
         - 水を1日3杯飲む（750ml）
         - 水を1日4杯飲む（1L）
@@ -561,7 +568,7 @@ ja:
       great: とてもいい
 
   top_vision:
-    slogan_small: SMART目標を
+    slogan_small: 小さな目標を
     slogan_big: 設定しましょう
     button: 目標設定する
 
@@ -683,6 +690,37 @@ ja:
         label: いつから始めますか？
       review_on:
         label: いつ見直しますか？
+
+  goals:
+    new:
+      title: 目標設定
+      lead: 人気の習慣から選んでください。小さく始めて、できたら少しずつ増やします。
+      popular: 人気No.1
+      added: 追加済み
+      own: 自分で決めて作る
+    deadline:
+      first: 最初の一歩
+      then: できたら、少しずつ次の段階へ
+      deadline: 目標期限
+      done: 完了
+      skip: 設定しない
+      back: ほかの習慣を選ぶ
+    habits:
+      muscle_goal: 筋トレ
+      stretch_goal: ストレッチ
+      reading_goal: 読書
+      water_goal: 水を飲む
+    ranges:
+      muscle_goal: 5分から30分まで（%{count}段階）
+      stretch_goal: 5分から30分まで（%{count}段階）
+      reading_goal: 1ページから20分まで（%{count}段階）
+      water_goal: 1杯から5杯まで（%{count}段階）
+    created: 「%{name}」を始めました
+    ready: できました！次は「%{step}」に挑戦できます
+    deadline_text:
+      left: "期限 %{date}まで（あと%{count}日）"
+      today: "期限は今日です"
+      past: "目標期限 %{date}"
 
   habit_records:
     full: 全部できた

@@ -1,0 +1,117 @@
+require "rails_helper"
+
+RSpec.describe "目標設定（人気の習慣）", type: :request do
+  let!(:user) { User.create!(email: "goal@example.com", password: "password1", first_name: "a", last_name: "b") }
+
+  before { post login_path, params: { email: user.email, password: "password1" } }
+
+  def start(habit, extra = {}) = post(goal_path, params: { habit: habit }.merge(extra))
+  def routine = user.custom_routines.sole
+
+  it "ホームの「目標設定する」から、人気の習慣の一覧が開く" do
+    get root_path
+    expect(response.body).to include(%(href="#{new_goal_path}"))
+    get new_goal_path
+    expect(response.body).to include("筋トレ", "人気No.1", "ストレッチ", "読書", "水を飲む")
+  end
+
+  it "段階の数とタイマーの分数がそろっている" do
+    CustomRoutine::GOAL_PRESETS.each do |key, preset|
+      expect(I18n.t("custom_routines.preset_steps.#{key}").size).to eq(preset[:minutes].size), key
+    end
+  end
+
+  it "筋トレは5分から30分まで、読書は1ページから、水は1杯から5杯まで" do
+    expect(I18n.t("custom_routines.preset_steps.muscle_goal")).to eq [ 5, 10, 15, 20, 25, 30 ].map { |m| "筋トレ #{m}分" }
+    expect(I18n.t("custom_routines.preset_steps.reading_goal").first).to eq "本を1ページ読む"
+    expect(I18n.t("custom_routines.preset_steps.water_goal").size).to eq 5
+  end
+
+  it "選ぶと、段階と期限の入力が出る" do
+    get new_goal_path(habit: "muscle_goal")
+    expect(response.body).to include("筋トレ 5分", "筋トレ 30分", "目標期限", "完了", "設定しない")
+  end
+
+  it "期限を決めて始める" do
+    start("muscle_goal", deadline_on: Date.current + 10)
+    expect(routine).to have_attributes(name: "筋トレ", step: 1, deadline_on: Date.current + 10)
+    expect(response).to redirect_to(routines_path(anchor: "custom_routine_#{routine.id}"))
+    follow_redirect!
+    expect(response.body).to include("筋トレ 5分", "あと10日")
+  end
+
+  it "期限は決めなくてもよい" do
+    start("water_goal", deadline_on: Date.current + 10, skip_deadline: "設定しない")
+    expect(routine.deadline_on).to be_nil
+  end
+
+  it "過ぎた日は期限にできない" do
+    start("water_goal", deadline_on: Date.current - 1)
+    expect(response).to have_http_status(:unprocessable_entity)
+    expect(user.custom_routines).to be_empty
+  end
+
+  it "期限が過ぎたあとも、記録や編集はできる" do
+    start("water_goal", deadline_on: Date.current + 1)
+    travel 3.days do
+      post login_path, params: { email: user.email, password: "password1" }
+      post check_custom_routine_path(routine)
+      expect(routine.checks.count).to eq 1
+      expect(routine.update(name: "水")).to be true
+      get routines_path
+      expect(response.body).to include("目標期限")
+    end
+  end
+
+  it "同じ目標は二重に作らない。知らない習慣は一覧に戻る" do
+    2.times { start("muscle_goal") }
+    expect(user.custom_routines.count).to eq 1
+    start("bogus")
+    expect(response).to redirect_to(new_goal_path)
+  end
+
+  it "分の段階はタイマーになり、そうでない段階はボタンになる" do
+    start("muscle_goal")
+    expect(routine.timer_seconds).to eq 300
+    get routines_path
+    expect(response.body).to include(%(data-ring-timer-activity-key-value="custom-#{routine.id}"), %(data-ring-timer-seconds-value="300"))
+
+    routine.destroy
+    start("water_goal")
+    expect(routine.timer_seconds).to be_nil
+    get routines_path
+    expect(response.body).not_to include(%(data-ring-timer-activity-key-value="custom-#{routine.id}"))
+  end
+
+  it "タイマーが終わって送られると、今日できたになる" do
+    start("stretch_goal")
+    post check_custom_routine_path(routine), params: { activity_log: { activity_key: routine.timer_key, started_at: 5.minutes.ago.iso8601, actual_seconds: 300 } }
+    expect(routine.checks.sole.level_number).to eq 1
+    follow_redirect!
+    expect(response.body).to include("Success!", %(data-timer-clear-activity-key-value="custom-#{routine.id}"))
+  end
+
+  it "1回できたら次の段階を勧める。押すと10分になり、同じ日に続けては勧めない" do
+    start("muscle_goal")
+    expect(routine.steps.ready_for_next?).to be false
+    routine.check!
+    get routines_path
+    expect(response.body).to include("次は「筋トレ 10分」に挑戦できます")
+
+    patch step_custom_routine_path(routine, direction: "next", from: 1)
+    expect(routine.reload.timer_seconds).to eq 600
+    expect(routine.steps.ready_for_next?).to be false
+  end
+
+  it "ホームに今日やることが出る" do
+    start("reading_goal")
+    get root_path
+    expect(response.body).to include("本を1ページ読む")
+  end
+
+  it "上限まで作ったら、選ぶ前に知らせる" do
+    %w[muscle_goal stretch_goal water_goal].each { |key| start(key) }
+    get new_goal_path
+    expect(response).to redirect_to(routines_path)
+  end
+end

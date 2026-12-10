@@ -25,6 +25,17 @@ class CustomRoutine < ApplicationRecord
     "journal"   => { icon: "pen",   time_of_day: "evening" }
   }.freeze
 
+  # 目標設定で選ぶ人気の習慣（並び順 = 画面の順）。minutes は段階ごとのタイマーの分数（nil はタイマーなし）。
+  # 段階の文言は locale の custom_routines.preset_steps.<key> で、数は minutes とそろえる。読書は基本の8段階と同じ内容
+  GOAL_PRESETS = {
+    "muscle_goal"  => { icon: "walk",  minutes: [ 5, 10, 15, 20, 25, 30 ] },
+    "stretch_goal" => { icon: "leaf",  minutes: [ 5, 10, 15, 20, 25, 30 ] },
+    "reading_goal" => { icon: "pen",   minutes: [ nil, 3, 5, 8, 10, 13, 16, 20 ] },
+    "water_goal"   => { icon: "water", minutes: [ nil, nil, nil, nil, nil ] }
+  }.freeze
+  # 期限の欄にはじめから入れておく日数
+  DEFAULT_DEADLINE_DAYS = 30
+
   belongs_to :user
   has_many :checks, class_name: "CustomRoutineCheck", dependent: :destroy
   has_one :habit_plan, dependent: :destroy
@@ -35,7 +46,8 @@ class CustomRoutine < ApplicationRecord
   validates :icon, inclusion: { in: ICONS }
   validates :minutes, numericality: { only_integer: true, in: MINUTES_RANGE }, allow_nil: true
   validates :time_of_day, inclusion: { in: TIMES_OF_DAY }
-  validates :preset_key, inclusion: { in: PRESETS.keys }, allow_nil: true
+  validates :preset_key, inclusion: { in: PRESETS.keys + GOAL_PRESETS.keys }, allow_nil: true
+  validate :deadline_not_past, if: :deadline_on_changed?
   validates :cue, inclusion: { in: ->(_) { TinyGoal::CUES.keys } }, allow_nil: true
   validate :step_within_range
   validates :weekdays, presence: true
@@ -63,6 +75,18 @@ class CustomRoutine < ApplicationRecord
   # 今日やること。段階がある習慣は、いまの段階の内容
   def todays_text = steps.available? ? steps.current_text : name
 
+  # 目標設定で選んだ習慣か
+  def goal_preset? = GOAL_PRESETS.key?(preset_key)
+
+  # いまの段階をタイマーで行うときの秒数。タイマーがない段階は nil
+  def timer_seconds
+    minutes = GOAL_PRESETS.dig(preset_key, :minutes, step - 1)
+    Routine::DEBUG_TIMER_SECONDS || minutes * 60 if minutes
+  end
+
+  # ブラウザに残すタイマーの状態の名前（基本の4つのカテゴリ名と重ならないようにする）
+  def timer_key = "custom-#{id}"
+
   # 段階（ステップ）の進み方は HabitSteps が担当する
   def steps = HabitSteps.new(self)
 
@@ -77,7 +101,7 @@ class CustomRoutine < ApplicationRecord
   def check!(date = Date.current, kind: "full")
     record = checks.find_or_create_by!(checked_on: date) do |check|
       check.kind = kind
-      check.level_number = step if levels.any?
+      check.level_number = step if steps.available?
     end
     record.update!(kind: "full") if kind == "full" && record.minimum?
     record
@@ -100,6 +124,10 @@ class CustomRoutine < ApplicationRecord
   # 作ったその日から、最初の段階を数え始める
   def start_first_step
     self.step_started_on ||= Date.current
+  end
+
+  def deadline_not_past
+    errors.add(:deadline_on, :past) if deadline_on && deadline_on < Date.current
   end
 
   def step_within_range

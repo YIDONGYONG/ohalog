@@ -31,7 +31,8 @@
   <% else %>
     <% if activity[:kind] == :timer %>
       <%# 輪・残り時間・ボタンは partial 内で、この行のグリッドに直接並ぶ %>
-      <%= render "routines/ring_timer", routine: routine, seconds: routine.timer_seconds, pauseable: activity[:seconds] >= 300 %>
+      <%= render "routines/ring_timer", activity_key: routine.category, label: routine.category_label, anchor: dom_id(routine), url: activity_logs_path,
+                                        seconds: routine.timer_seconds, pauseable: activity[:seconds] >= 300 %>
     <% else %>
       <%= render "routines/progress_ring", percent: 0 %>
       <%= button_to t("routines.check"), activity_logs_path, method: :post, params: { activity_log: { activity_key: routine.category } },

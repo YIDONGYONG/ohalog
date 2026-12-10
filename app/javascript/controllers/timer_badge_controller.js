@@ -6,6 +6,7 @@ import { timerStore } from "../timer/timer_store.js"
 // 状態は timerStore から読むだけ。終わる瞬間には settle() を呼び、完了通知(全タブで一度だけ)を出す。
 // 他の画面で終わったときは、ここから裏で記録を送る(ルーティン画面へ戻らなくても、できた分が残る)。
 const ACTIVITY_LOGS_PATH = "/activity_logs"
+const CUSTOM_KEY_PREFIX = "custom-" // 自分のルーティンのタイマー。送り先はそのルーティンの「できた」
 const SAVED_MESSAGE_MS = 2500 // 「記録しました」を見せてから隠す時間
 
 export default class extends Controller {
@@ -56,9 +57,11 @@ export default class extends Controller {
     body.append("activity_log[actual_seconds]", M.actualSeconds(claimed))
     try {
       const token = document.querySelector('meta[name="csrf-token"]')?.content
-      const response = await fetch(ACTIVITY_LOGS_PATH, {
+      const custom = claimed.activityKey.startsWith(CUSTOM_KEY_PREFIX)
+      const path = custom ? `/custom_routines/${claimed.activityKey.slice(CUSTOM_KEY_PREFIX.length)}/check` : ACTIVITY_LOGS_PATH
+      const response = await fetch(path, {
         method: "POST", body, credentials: "same-origin",
-        headers: { Accept: "text/vnd.turbo-stream.html", "X-CSRF-Token": token || "" }
+        headers: { Accept: custom ? "text/html" : "text/vnd.turbo-stream.html", "X-CSRF-Token": token || "" }
       })
       if (!response.ok) return
       timerStore.clear(claimed.activityKey)
