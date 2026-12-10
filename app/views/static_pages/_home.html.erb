@@ -46,14 +46,14 @@
           <%= render "static_pages/goal_button", routine: meditation, label: home.step_goal(meditation), note: home.today_note(meditation) %>
         <% end %>
 
-        <%# 自分で決めた小さな一歩（きっかけと一緒に見せる） %>
-        <% home.tiny_routines.each do |tiny| %>
-          <%= link_to routines_path(anchor: dom_id(tiny)), class: "goal-card" do %>
-            <span class="goal-card-icon"><%= render "custom_routines/icon", icon: tiny.icon %></span>
+        <%# 自分で決めた目標（きっかけか目標名と一緒に、今日やることを見せる） %>
+        <% home.goal_routines.each do |goal| %>
+          <%= link_to (goal.habit_plan ? habit_plan_path(goal.habit_plan) : routines_path(anchor: dom_id(goal))), class: "goal-card" do %>
+            <span class="goal-card-icon"><%= render "custom_routines/icon", icon: goal.icon %></span>
             <span class="min-w-0 flex-1">
               <%# 他のボタンと同じ高さにするため、2行に収める（状態は上の小さい行に添える） %>
-              <span class="block truncate text-xs leading-4 opacity-80"><%= [ t("tiny_goals.cues.#{tiny.cue}"), ("できました" if tiny.checked_on?) ].compact.join(" ・ ") %></span>
-              <span class="block truncate text-[15px] leading-6 font-bold"><%= tiny.todays_text %></span>
+              <span class="block truncate text-xs leading-4 opacity-80"><%= [ (goal.cue ? t("tiny_goals.cues.#{goal.cue}") : goal.name), ("できました" if goal.checked_on?) ].compact.join(" ・ ") %></span>
+              <span class="block truncate text-[15px] leading-6 font-bold"><%= goal.todays_text %></span>
             </span>
             <span class="goal-card-go" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <% end %>

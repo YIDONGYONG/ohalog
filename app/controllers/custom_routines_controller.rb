@@ -44,26 +44,30 @@ class CustomRoutinesController < ApplicationController
   # 段階を上げる(next) / 戻す(back)
   def step
     @custom_routine.steps.move!(params[:direction], from: params[:from])
-    # 目標の画面から押したときは、目標の画面に戻る
-    plan = @custom_routine.habit_plan if params[:back_to] == "plan"
-    redirect_to (plan ? habit_plan_path(plan) : routines_path(anchor: helpers.dom_id(@custom_routine))), status: :see_other, notice: t("custom_routines.flash.step_changed")
+    redirect_to return_path, status: :see_other, notice: t("custom_routines.flash.step_changed")
   end
 
-  # 今日の「できた」
+  # 今日の「できた」。kind=minimum は、最小の行動だけできた日（それ以外は全部できた）
   def check
-    @custom_routine.check!
+    @custom_routine.check!(kind: params[:kind] == "minimum" ? "minimum" : "full")
     # 次の画面で、この習慣にだけ達成の演出を出す
     flash[:fresh_custom_routine_id] = @custom_routine.id
-    redirect_to routines_path(anchor: helpers.dom_id(@custom_routine)), status: :see_other, notice: t("custom_routines.flash.checked")
+    redirect_to return_path, status: :see_other, notice: t("custom_routines.flash.checked")
   end
 
   # 間違えて押したときに、今日の分だけ取り消す
   def uncheck
     @custom_routine.uncheck!
-    redirect_to routines_path(anchor: helpers.dom_id(@custom_routine)), status: :see_other
+    redirect_to return_path, status: :see_other
   end
 
   private
+
+  # 目標の画面から押したときは目標の画面に、それ以外はルーティン一覧のその行に戻る
+  def return_path
+    plan = @custom_routine.habit_plan if params[:back_to] == "plan"
+    plan ? habit_plan_path(plan) : routines_path(anchor: helpers.dom_id(@custom_routine))
+  end
 
   # 作成画面の初期値。おすすめを選んだとき(?preset=water)は、その内容を入れておく。知らないキーは無視する
   def new_defaults

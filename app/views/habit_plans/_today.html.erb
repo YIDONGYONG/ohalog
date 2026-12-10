@@ -1,0 +1,26 @@
+<%# 今日の記録: 全部できた / 最小だけできた のどちらでも「できた」。locals: plan %>
+<% routine = plan.custom_routine %>
+<% record = routine.checks.find_by(checked_on: Date.current) %>
+<% if record %>
+  <% fresh = flash[:fresh_custom_routine_id] == routine.id %>
+  <div class="success w-full justify-center !gap-1.5 <%= "success-fresh" if fresh %>" role="status">
+    <svg viewBox="0 0 24 24" class="success-check size-5 flex-none" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    <p class="text-sm font-bold"><%= t("custom_routines.done") %></p>
+    <%= render "shared/success_burst" if fresh %>
+  </div>
+  <p class="text-center text-xs text-ink-muted"><%= t("habit_records.done.#{record.kind}") %></p>
+  <% if record.minimum? %>
+    <%# あとから全部できたら、書き換えられる %>
+    <%= button_to t("habit_records.upgrade"), check_custom_routine_path(routine, kind: "full", back_to: "plan"), class: "btn btn-secondary w-full", form: { class: "contents" } %>
+  <% end %>
+  <%= button_to t("custom_routines.undo"), uncheck_custom_routine_path(routine, back_to: "plan"), method: :delete, class: "routine-row-link self-center", form: { class: "contents" } %>
+<% elsif routine.active_on? %>
+  <%= button_to t("habit_records.full"), check_custom_routine_path(routine, kind: "full", back_to: "plan"), class: "btn btn-primary w-full", form: { class: "contents" } %>
+  <%= button_to t("habit_records.minimum"), check_custom_routine_path(routine, kind: "minimum", back_to: "plan"), class: "btn btn-secondary w-full", form: { class: "contents" } %>
+<% else %>
+  <p class="w-full rounded-2xl bg-surface-muted px-2 py-3 text-center text-sm text-ink-muted" role="status"><%= t("custom_routines.rest_day") %></p>
+<% end %>
+<% week = routine.week_counts %>
+<% if week.values.sum.positive? %>
+  <p class="text-center text-xs text-ink-muted"><%= t("habit_records.week", total: week.values.sum, full: week["full"], minimum: week["minimum"]) %></p>
+<% end %>

@@ -72,11 +72,23 @@ class CustomRoutine < ApplicationRecord
   # 毎日やる習慣か（表示で曜日を省くため）
   def every_day? = weekdays.sort == WEEKDAYS
 
-  # 今日のチェック。すでにあれば何もしない（二重に押しても1回）
-  def check!(date = Date.current)
-    checks.find_or_create_by!(checked_on: date)
+  # 今日のチェック。すでにあれば増やさない（二重に押しても1日1件）。
+  # 最小の記録のあとに全部できたら full に書き換える。逆には下げない
+  def check!(date = Date.current, kind: "full")
+    record = checks.find_or_create_by!(checked_on: date) do |check|
+      check.kind = kind
+      check.level_number = step if levels.any?
+    end
+    record.update!(kind: "full") if kind == "full" && record.minimum?
+    record
   rescue ActiveRecord::RecordNotUnique
     checks.find_by(checked_on: date)
+  end
+
+  # 今週（月曜から）の記録の数を、full / minimum に分けて返す
+  def week_counts(today = Date.current)
+    counts = checks.where(checked_on: today.beginning_of_week..today).group(:kind).count
+    CustomRoutineCheck::KINDS.index_with { |kind| counts.fetch(kind, 0) }
   end
 
   def uncheck!(date = Date.current)

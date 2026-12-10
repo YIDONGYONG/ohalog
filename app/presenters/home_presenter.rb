@@ -50,8 +50,11 @@ class HomePresenter
     meditation unless meditation == step_routine
   end
 
-  # 質問3つの目標設定で作った習慣のうち、今日やるもの
-  def tiny_routines = @tiny_routines ||= @user.custom_routines.where.not(cue: nil).in_order.select { |routine| routine.active_on?(today) }
+  # 目標設定で作った習慣（SMART の目標と、質問3つの小さな一歩）のうち、今日やるもの
+  def goal_routines
+    @goal_routines ||= @user.custom_routines.in_order.includes(:habit_plan, :levels)
+                            .select { |routine| (routine.cue || routine.habit_plan) && routine.active_on?(today) }
+  end
 
   # 今日もう記録したルーティンに添える状態。まだなら nil
   def today_note(routine)

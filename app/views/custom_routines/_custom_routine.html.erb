@@ -26,13 +26,20 @@
       <div class="success w-full justify-center !gap-1.5 !px-2 !py-1.5 <%= "success-fresh" if fresh %>" role="status">
         <svg viewBox="0 0 24 24" class="success-check size-5 flex-none" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>
         <p class="text-xs font-bold"><%= t("custom_routines.done") %></p>
+        <% if custom_routine.habit_plan && custom_routine.checks.find_by(checked_on: Date.current)&.minimum? %><p class="text-[11px]"><%= t("habit_records.minimum_badge") %></p><% end %>
         <%= render "shared/success_burst" if fresh %>
       </div>
     <% elsif !custom_routine.active_on? %>
       <%# やらない曜日: 責めずに「今日はお休み」と見せる（チェックは出さない） %>
       <p class="w-full rounded-2xl bg-surface-muted px-2 py-2 text-center text-xs text-ink-muted" role="status"><%= t("custom_routines.rest_day") %></p>
     <% else %>
-      <%= button_to t("custom_routines.check"), check_custom_routine_path(custom_routine), method: :post, class: "btn btn-primary w-full !py-2 text-xs", form: { class: "w-full" } %>
+      <div class="flex gap-2">
+        <%= button_to t("custom_routines.check"), check_custom_routine_path(custom_routine), method: :post, class: "btn btn-primary w-full !py-2 text-xs", form: { class: "min-w-0 flex-1" } %>
+        <%# SMART の目標は、忙しい日の「最小だけ」も押せる %>
+        <% if custom_routine.habit_plan && steps.own_levels? %>
+          <%= button_to t("habit_records.minimum_short"), check_custom_routine_path(custom_routine, kind: "minimum"), method: :post, class: "btn btn-secondary w-full !py-2 text-xs", form: { class: "min-w-0 flex-1" } %>
+        <% end %>
+      </div>
     <% end %>
   </div>
   <%# 右端は編集（並べ替え・段階を戻す操作は、編集画面にまとめる） %>

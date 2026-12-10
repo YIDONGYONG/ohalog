@@ -20,7 +20,7 @@ RSpec.describe "SMARTの目標設定", type: :request do
     expect { create_plan }.to change(HabitPlan, :count).by(1)
     expect(response).to redirect_to(habit_plan_path(HabitPlan.last))
     follow_redirect!
-    expect(response.body).to include("読書を習慣にする", "今日の記録をする")
+    expect(response.body).to include("読書を習慣にする", "全部できた")
   end
 
   it "答えた内容を表示し、ルーティン画面にも出る" do

@@ -16,10 +16,16 @@
     <% if current.estimated_minutes %><p class="text-xs text-ink-muted"><%= t("habit_levels.about", count: current.estimated_minutes) %></p><% end %>
     <p class="rounded-2xl bg-surface-muted px-4 py-3 text-sm text-ink-body [overflow-wrap:anywhere]"><span class="block text-xs font-bold text-ink-muted"><%= t("habit_levels.busy_day") %></span><%= current.minimum_action %></p>
 
+    <%= render "habit_plans/today", plan: plan %>
+  </section>
+
+  <%# 段階を移る操作は、今日の記録と押し間違えないように別のカードにする %>
+  <section class="card flex flex-col gap-3">
+
     <%# 上げる前に、次にやることを見せる。上げるかどうかは本人が決める %>
     <% if following %>
-      <p class="pt-1 text-sm text-ink-muted [overflow-wrap:anywhere]"><span class="mr-2 text-xs font-bold"><%= t("habit_levels.next") %></span><%= following.action_title %></p>
-      <%= button_to t("habit_levels.up"), step_custom_routine_path(routine, direction: "next", from: steps.current, back_to: "plan"), method: :patch, class: "btn btn-primary w-full", form: { class: "contents" } %>
+      <p class="text-sm text-ink-muted [overflow-wrap:anywhere]"><span class="mr-2 text-xs font-bold"><%= t("habit_levels.next") %></span><%= following.action_title %></p>
+      <%= button_to t("habit_levels.up"), step_custom_routine_path(routine, direction: "next", from: steps.current, back_to: "plan"), method: :patch, class: "btn btn-secondary w-full", form: { class: "contents" } %>
       <p class="text-center text-xs text-ink-muted"><%= t("habit_levels.stay") %></p>
     <% else %>
       <p class="text-center text-sm font-bold text-sage-deep"><%= t("habit_levels.top") %></p>

@@ -629,7 +629,7 @@ ja:
     view: 目標を見る
     edit: 内容を直す
     cancel: やめる
-    to_routine: 今日の記録をする
+    to_routine: ルーティンの一覧を見る
     flash:
       created: 目標をつくりました。小さな一歩から始めましょう
       updated: 目標を直しました
@@ -683,6 +683,17 @@ ja:
         label: いつから始めますか？
       review_on:
         label: いつ見直しますか？
+
+  habit_records:
+    full: 全部できた
+    minimum: 最小だけできた
+    minimum_short: 最小だけ
+    minimum_badge: （最小）
+    upgrade: 全部もできた
+    done:
+      full: 今日は、全部できました
+      minimum: 今日は、最小の行動ができました。これも立派な一歩です
+    week: 今週 %{total}回（全部 %{full} ・ 最小 %{minimum}）
 
   habit_levels:
     step: ステップ %{number}
