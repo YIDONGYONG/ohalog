@@ -7,6 +7,10 @@
 
   <main class="mx-auto max-w-md px-4 md:max-w-5xl md:px-8">
     <%= link_to "新しい目標を作る", new_vision_path, class: "btn btn-primary mb-4 block shadow-card" %>
+    <%# 数値で追いかける目標（ペースライン）への入口 %>
+    <%= link_to smart_goals_path, class: "card menu-row mb-4" do %>
+      <span class="flex-1"><%= t("smart_goals.entry") %></span><span class="text-ink-muted" aria-hidden="true">›</span>
+    <% end %>
 
     <%= render "visions/progress", user: current_user %>
 

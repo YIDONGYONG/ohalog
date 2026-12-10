@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_110000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -67,6 +67,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_100000) do
     t.index ["user_id"], name: "index_custom_routines_on_user_id"
   end
 
+  create_table "progress_logs", force: :cascade do |t|
+    t.bigint "smart_goal_id", null: false
+    t.decimal "value", precision: 12, scale: 2, null: false
+    t.date "recorded_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["smart_goal_id", "recorded_at"], name: "index_progress_logs_on_smart_goal_id_and_recorded_at", unique: true
+  end
+
   create_table "push_subscriptions", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.text "endpoint", null: false
@@ -98,6 +107,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_100000) do
     t.datetime "updated_at", null: false
     t.index ["user_id", "category"], name: "index_routines_on_user_id_and_category", unique: true
     t.index ["user_id"], name: "index_routines_on_user_id"
+  end
+
+  create_table "smart_goals", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "title", null: false
+    t.decimal "start_value", precision: 12, scale: 2, default: "0.0", null: false
+    t.decimal "target_value", precision: 12, scale: 2, null: false
+    t.string "unit", null: false
+    t.date "start_date", null: false
+    t.date "deadline", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_smart_goals_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -153,9 +175,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_100000) do
   add_foreign_key "coach_messages", "users"
   add_foreign_key "custom_routine_checks", "custom_routines"
   add_foreign_key "custom_routines", "users"
+  add_foreign_key "progress_logs", "smart_goals"
   add_foreign_key "push_subscriptions", "users"
   add_foreign_key "routine_logs", "routines"
   add_foreign_key "routines", "users"
+  add_foreign_key "smart_goals", "users"
   add_foreign_key "visions", "users"
   add_foreign_key "weekly_reviews", "users"
 end

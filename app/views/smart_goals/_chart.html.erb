@@ -1,0 +1,26 @@
+<%# ペースのグラフ（SVG）。点線=基準のペース、実線=実際の記録。locals: pace %>
+<% chart = PaceChart.new(pace) %>
+<% line_color = %i[behind overdue].include?(pace.status) ? "text-danger" : "text-sage-deep" %>
+<figure>
+  <svg viewBox="0 0 <%= PaceChart::WIDTH %> <%= PaceChart::HEIGHT %>" class="w-full" role="img"
+       aria-label="<%= t("smart_goals.chart.label", current: pace_amount(pace.current_value, pace.goal.unit), expected: pace_amount(pace.expected_value, pace.goal.unit)) %>">
+    <% chart.y_ticks.each do |value, y| %>
+      <line x1="<%= PaceChart::PAD_LEFT %>" x2="<%= PaceChart::WIDTH - PaceChart::PAD_RIGHT %>" y1="<%= y %>" y2="<%= y %>" class="stroke-line" stroke-width="1"/>
+      <text x="<%= PaceChart::PAD_LEFT - 6 %>" y="<%= y + 3 %>" text-anchor="end" font-size="10" class="fill-ink-muted"><%= pace_number(value) %></text>
+    <% end %>
+    <% if chart.today_x %>
+      <line x1="<%= chart.today_x %>" x2="<%= chart.today_x %>" y1="<%= PaceChart::PAD_TOP %>" y2="<%= PaceChart::HEIGHT - PaceChart::PAD_BOTTOM %>" class="stroke-sun" stroke-width="2"/>
+    <% end %>
+    <line <%= tag.attributes(chart.pace_line) %> class="stroke-ink-muted" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <g class="<%= line_color %>">
+      <polyline points="<%= chart.polyline %>" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <% chart.actual_points.each do |x, y| %><circle cx="<%= x %>" cy="<%= y %>" r="3" fill="currentColor"/><% end %>
+    </g>
+    <text x="<%= PaceChart::PAD_LEFT %>" y="<%= PaceChart::HEIGHT - 8 %>" font-size="10" class="fill-ink-muted"><%= l(pace.goal.start_date, format: "%-m/%-d") %></text>
+    <text x="<%= PaceChart::WIDTH - PaceChart::PAD_RIGHT %>" y="<%= PaceChart::HEIGHT - 8 %>" text-anchor="end" font-size="10" class="fill-ink-muted"><%= l(pace.goal.deadline, format: "%-m/%-d") %></text>
+  </svg>
+  <figcaption class="mt-1 flex justify-center gap-4 text-[11px] text-ink-muted">
+    <span>┄ <%= t("smart_goals.chart.pace") %></span>
+    <span class="<%= line_color %> font-bold">━ <%= t("smart_goals.chart.actual") %></span>
+  </figcaption>
+</figure>

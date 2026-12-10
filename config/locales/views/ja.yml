@@ -13,6 +13,16 @@ ja:
         minutes: 目安の時間
         weekdays: やる曜日
         time_of_day: 時間帯
+      smart_goal:
+        title: 目標名
+        start_value: 開始値
+        target_value: 目標値
+        unit: 単位
+        start_date: 開始日
+        deadline: 期限
+      progress_log:
+        value: 数値
+        recorded_at: 記録日
       vision:
         title: タイトル
         content: 詳細
@@ -22,6 +32,20 @@ ja:
         reason: 大切な理由
     errors:
       models:
+        smart_goal:
+          attributes:
+            target_value:
+              same_as_start: は開始値と違う数にしてください
+            deadline:
+              before_start: は開始日より後にしてください
+              too_far: は開始日から%{count}年以内にしてください
+            base:
+              limit_reached: 数値の目標は%{count}個まで作れます
+        progress_log:
+          attributes:
+            recorded_at:
+              before_start: は開始日以降にしてください
+              in_future: は今日までの日付にしてください
         custom_routine:
           attributes:
             base:
@@ -394,3 +418,54 @@ ja:
         measure: 達成の目安
         first_step: 最初の一歩
         reason: 大切な理由
+
+  smart_goals:
+    title: ペース目標
+    lead: 期限までの道のりを、線で見る。
+    entry: 数値で追いかける目標（ペースライン）
+    new: ペース目標を作る
+    edit: 目標を編集
+    save: 保存する
+    cancel: やめる
+    back: ペース目標の一覧へ
+    to_visions: 目標へ戻る
+    delete: この目標を削除する
+    delete_confirm: 記録もいっしょに削除されます。よろしいですか？
+    empty: 「12月末までに本を10冊」のように、数と期限を決めると、今のペースが線で見えるようになります。
+    placeholders:
+      title: 例）本を読む
+      unit: 例）冊
+    status:
+      ahead: 順調です
+      behind: 少しゆっくりめ
+      achieved: 達成しました
+      upcoming: これから始まります
+      overdue: 期限を過ぎました
+    summary:
+      percent: 達成率
+      difference: 目安との差
+      daily: 1日の目安
+    difference:
+      ahead: 目安より %{amount} 先に進んでいます
+      behind: 目安まで、あと %{amount}
+    message:
+      achieved: おめでとうございます。目標に届きました。
+      upcoming: "%{date}からスタートします。"
+      overdue: 目標まで、あと %{amount}。期限は、いつでも延ばせます。
+      days_left: 残り%{count}日
+    chart:
+      label: ペースのグラフ。現在 %{current}、今日の目安 %{expected}
+      pace: 基準のペース
+      actual: あなたの記録
+    input:
+      title: 今日の記録
+      value: 数値（%{unit}）
+      date: 日付
+      add: 足す
+      set: この累計にする
+      note: 「足す」は今の合計に加えます。「この累計にする」は、その日の合計を書き直します。
+      delete: 削除
+    flash:
+      created: ペース目標を作りました
+      updated: 目標を更新しました
+      destroyed: 目標を削除しました

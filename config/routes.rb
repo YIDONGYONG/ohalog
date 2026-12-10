@@ -11,6 +11,10 @@ Rails.application.routes.draw do
       patch :prioritize
     end
   end
+  # 数値の目標とペースライン
+  resources :smart_goals do
+    resources :progress_logs, only: %i[create destroy]
+  end
   # 「やってみた」の記録(タイマー完了・途中でやめた・ワンタップ完了)。Turbo Stream で画面を更新する
   resources :activity_logs, only: :create
   resources :weekly_reviews, only: [] do

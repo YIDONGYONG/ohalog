@@ -1,0 +1,9 @@
+<div class="page">
+  <%= render "shared/hero", title: @goal.title,
+             lead: "#{l(@goal.start_date, format: "%Y年%-m月%-d日")} 〜 #{l(@goal.deadline, format: "%Y年%-m月%-d日")}" %>
+  <main class="page-body max-w-md space-y-4">
+    <%= render "smart_goals/dashboard", goal: @goal, log: @log %>
+    <%= link_to t("smart_goals.edit"), edit_smart_goal_path(@goal), class: "btn btn-secondary block" %>
+    <%= link_to t("smart_goals.back"), smart_goals_path, class: "block text-center text-sm font-bold text-ink-muted" %>
+  </main>
+</div>
