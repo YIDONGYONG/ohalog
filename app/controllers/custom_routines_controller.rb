@@ -3,6 +3,11 @@ class CustomRoutinesController < ApplicationController
   before_action :set_custom_routine, only: %i[edit update destroy check uncheck move step]
 
   def new
+    # 下部の「＋」はいつでも押せるので、上限のときは入力させる前に知らせる
+    if current_user.custom_routines.count >= CustomRoutine::MAX_PER_USER
+      return redirect_to routines_path, alert: t("custom_routines.flash.limit", count: CustomRoutine::MAX_PER_USER)
+    end
+
     @custom_routine = current_user.custom_routines.build(new_defaults)
   end
 

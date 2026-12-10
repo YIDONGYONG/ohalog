@@ -36,6 +36,15 @@ RSpec.describe "自分のルーティン", type: :request do
     # 上限に達したら追加の入口を出さない（案内文は表示しない）
     expect(response.body).not_to include("＋ 自分のルーティンを追加")
     expect(response.body).not_to include("つまでです")
+    # 下部の「＋」から開こうとしたときだけ、理由を知らせて一覧へ戻す
+    get new_custom_routine_path
+    expect(response).to redirect_to(routines_path)
+    expect(flash[:alert]).to include("つまでです")
+  end
+
+  it "下部タブの中央に、追加ボタンがある" do
+    get root_path
+    expect(response.body).to include('class="tab-add"').and include('aria-label="ルーティンを追加"')
   end
 
   it "並べ替えは編集画面から行う" do

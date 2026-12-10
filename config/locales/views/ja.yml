@@ -127,6 +127,7 @@ ja:
     check: できた
     rest: 今日は休む
   custom_routines:
+    add_label: ルーティンを追加
     move_up: 1つ上へ
     move_down: 1つ下へ
     times_of_day:
@@ -220,6 +221,7 @@ ja:
       destroyed: 削除しました
       checked: 今日の一歩、できました
       step_changed: 段階を変えました
+      limit: 自分のルーティンは%{count}つまでです。編集画面で削除すると、追加できます
   badges:
     first_morning: { name: はじめての朝, hint: はじめて1つ達成する }
     mornings_10: { name: 10回目の朝, hint: 迎えた朝が10回になる }

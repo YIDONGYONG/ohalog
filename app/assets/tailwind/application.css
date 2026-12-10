@@ -146,6 +146,8 @@
   .tabbar { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); @apply fixed inset-x-0 bottom-0 z-40 mx-auto flex max-w-md items-stretch justify-between rounded-t-3xl bg-card px-2 pt-2 shadow-[0_-8px_28px_rgb(31_61_49/0.10)] md:hidden; }
   .tab { @apply flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-0.5 border-0 bg-transparent px-0.5 py-1.5 text-[11px] whitespace-nowrap text-ink-faint no-underline; }
   .tab svg { @apply size-6; }
+  /* 中央の追加ボタン: バーから半分浮かせた丸いボタン */
+  .tab-add { @apply -mt-8 mx-1 grid size-15 flex-none place-items-center self-start rounded-full bg-brand text-white no-underline shadow-[0_8px_20px_rgb(31_61_49/0.30)] ring-4 ring-canvas transition active:scale-95; }
   .tab-active { @apply font-bold text-brand; }
   .tab-active svg { fill: currentColor; fill-opacity: 0.2; stroke-width: 2.4; }
   /* 濃い緑のゴールカード（ホーム）。白文字・白い丸ボタン */
@@ -333,7 +335,7 @@
   }
 
   /* ---------- ミニタイマーバッジ（進行中のタイマーをどの画面でも見せる。スマホは下部タブの上、PCは上部） ---------- */
-  .timer-badge { bottom: calc(5.5rem + env(safe-area-inset-bottom)); @apply fixed inset-x-0 z-30 mx-auto flex w-fit max-w-[90vw] items-center gap-2 rounded-full bg-card px-4 py-2 text-sm text-ink no-underline shadow-card md:top-20 md:bottom-auto; }
+  .timer-badge { bottom: calc(6.75rem + env(safe-area-inset-bottom)); @apply fixed inset-x-0 z-30 mx-auto flex w-fit max-w-[90vw] items-center gap-2 rounded-full bg-card px-4 py-2 text-sm text-ink no-underline shadow-card md:top-20 md:bottom-auto; }
   .timer-badge.hidden { display: none; }
   .timer-badge-dot { @apply size-2.5 rounded-full bg-brand; animation: badge-pulse 2s var(--ease-calm) infinite; }
   @keyframes badge-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
