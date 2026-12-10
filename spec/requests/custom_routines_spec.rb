@@ -42,9 +42,13 @@ RSpec.describe "自分のルーティン", type: :request do
     expect(flash[:alert]).to include("つまでです")
   end
 
-  it "下部タブの中央に、追加ボタンがある" do
-    get root_path
-    expect(response.body).to include('class="tab-add"').and include('aria-label="ルーティンを追加"')
+  it "追加ボタンはルーティン一覧だけに置き、スクロールで現れる" do
+    get routines_path
+    expect(response.body).to include('class="tab-add"', 'aria-label="ルーティンを追加"', 'data-controller="scroll-reveal"')
+    [ root_path, visions_path, profile_path ].each do |path|
+      get path
+      expect(response.body).not_to include('class="tab-add"')
+    end
   end
 
   it "並べ替えは編集画面から行う" do

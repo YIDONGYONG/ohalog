@@ -27,3 +27,6 @@ application.register("push", PushController)
 
 import ShareController from "./share_controller"
 application.register("share", ShareController)
+
+import ScrollRevealController from "./scroll_reveal_controller"
+application.register("scroll-reveal", ScrollRevealController)
