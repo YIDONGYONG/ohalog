@@ -1,17 +1,11 @@
-<%# プロフィール: ユーザー情報 → ログアウト。ログアウトを下部タブに置かず、ここに入れて押し間違いを防ぐ %>
+<%# プロフィール: ホームと同じ挨拶 → 月間レポート・バッジ → ログアウト。ログアウトを下部タブに置かず、ここに入れて押し間違いを防ぐ %>
 <div class="page">
-  <%= render "shared/hero", title: t(".title") %>
+  <%= render "static_pages/greeting" %>
 
-  <main class="page-body max-w-md space-y-4">
-    <section class="card rise flex items-center gap-4">
-      <span class="grid size-16 flex-none place-items-center rounded-full bg-brand text-2xl font-bold text-white" aria-hidden="true"><%= current_user_name.first %></span>
-      <div class="min-w-0">
-        <h2 class="truncate text-xl font-bold text-ink"><%= current_user_name %></h2>
-        <% if current_user.guest? %>
-          <p class="mt-1 text-sm leading-relaxed text-ink-muted"><%= t(".guest_note") %></p>
-        <% end %>
-      </div>
-    </section>
+  <main class="mx-auto max-w-md space-y-4 px-4">
+    <% if current_user.guest? %>
+      <p class="px-2 text-sm leading-relaxed text-ink-muted"><%= t(".guest_note") %></p>
+    <% end %>
 
     <%# 月間レポートへの入口 %>
     <%= link_to monthly_report_path, class: "card menu-row !py-4" do %>
