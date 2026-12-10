@@ -157,8 +157,6 @@
   .goal-card { @apply flex items-center gap-3.5 rounded-3xl bg-linear-to-br from-brand to-brand-2 p-4 text-white no-underline shadow-cta; }
   .goal-card-icon { @apply grid size-11 flex-none place-items-center rounded-full bg-white/20; }
   .goal-card-icon svg { @apply size-6; }
-  /* ルーティン画面と同じ絵を使う。緑の背景でも見えるよう、色は白にそろえる */
-  .goal-card-icon .routine-art path { fill: currentColor; }
   .goal-card-go { @apply ml-auto grid size-10 flex-none place-items-center rounded-full bg-white text-brand; }
   .goal-card-bar { @apply mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/25; }
   .goal-card-bar > i { @apply block h-full rounded-full bg-white; }

@@ -16,7 +16,10 @@
       <div class="space-y-3" data-controller="premium" data-premium-failed-value="<%= t(".failed") %>">
         <%# いま買えない理由は、ボタンより先に見せる（薄いボタンが故障に見えないように） %>
         <% if current_user.guest? %>
-          <p class="rounded-2xl bg-sage-tint px-4 py-3 text-sm leading-relaxed text-ink" role="note"><%= t(".guest") %></p>
+          <div class="space-y-3 rounded-2xl bg-sage-tint px-4 py-3" role="note">
+            <p class="text-sm leading-relaxed text-ink"><%= t(".guest") %></p>
+            <%= link_to t("nav.register"), new_user_path, class: "btn btn-primary block text-center" %>
+          </div>
         <% elsif !GooglePlayBilling.configured? %>
           <p class="rounded-2xl bg-sage-tint px-4 py-3 text-center text-sm text-ink" role="note"><%= t(".preparing") %></p>
         <% end %>

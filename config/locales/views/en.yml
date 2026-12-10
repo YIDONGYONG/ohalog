@@ -121,6 +121,7 @@ en:
       - You did it
     partial: "You did %{duration}. That's already a step to be proud of"
   welcome:
+    quick_title: Start one right now
     eyebrow: New here?
     title: Start tiny and make it a habit
     steps:
@@ -899,6 +900,7 @@ en:
         step: Tiny step
         cue: When
   share_card:
+    from_celebration: Share this win
     button: Share as an image
     streak: "%{count} days in a row!"
     total: "%{count} days done so far!"

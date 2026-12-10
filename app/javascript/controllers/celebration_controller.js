@@ -19,7 +19,9 @@ export default class extends Controller {
     clearTimeout(this.encore)
   }
 
-  close() {
+  close(event) {
+    // 中のリンクを押したときは、先に移動させてから片付ける（先に消すと、移動しなくなる）
+    if (event?.target.closest("a")) return setTimeout(() => this.close(), 0)
     document.querySelectorAll(".confetti-layer").forEach((layer) => layer.remove())
     this.element.remove()
   }

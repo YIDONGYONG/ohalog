@@ -122,6 +122,7 @@ ja:
       - やりましたね
     partial: "%{duration}できました。ここまでで、じゅうぶん立派な一歩です"
   welcome:
+    quick_title: いますぐ、ひとつ始めてみる
     eyebrow: はじめての方へ
     title: 小さく始めて、習慣にするアプリです
     steps:
@@ -920,6 +921,7 @@ ja:
         step: 小さな一歩
         cue: やるタイミング
   share_card:
+    from_celebration: この喜びをシェアする
     button: 画像にしてシェアする
     streak: "%{count}日連続でできました！"
     total: "これまで%{count}日できました！"

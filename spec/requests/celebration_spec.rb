@@ -19,6 +19,12 @@ RSpec.describe "全部できた日のお祝い", type: :request do
     expect(response.body).to include("All Clear!", 'data-controller="celebration"')
   end
 
+  it "お祝いから、共有のカードへ行ける" do
+    check(first)
+    check(second, back_to: "home")
+    expect(response.body).to include("この喜びをシェアする", 'href="/?show=share#share-card"', 'id="share-card"')
+  end
+
   it "開き直したときや、同じものをもう一度押したときは出ない" do
     check(first)
     check(second)

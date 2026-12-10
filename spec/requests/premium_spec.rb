@@ -35,6 +35,13 @@ RSpec.describe "プレミアム", type: :request do
     expect(response.body).not_to include(">広告</th>")
   end
 
+  it "ゲストには、アカウントを作る入り口を出す" do
+    delete logout_path
+    post guest_login_path
+    get premium_path
+    expect(response.body[/role="note".*?<\/div>/m]).to include(new_user_path)
+  end
+
   it "無料は3つまで。プレミアムなら4つ目を作れる" do
     3.times { |i| habit(i) }
     expect(habit(3)).not_to be_persisted

@@ -21,6 +21,7 @@
 
     <% if current_user.guest? %>
       <p class="text-xs leading-relaxed text-ink-muted"><%= t("ai_steps.guest") %></p>
+      <%= link_to t("nav.register"), new_user_path, class: "btn btn-secondary block text-center" %>
     <% elsif generator.available? %>
       <p class="text-xs leading-relaxed text-ink-muted"><%= t("ai_steps.note", count: RoutineLevel::COUNT) %></p>
       <% if generator.remaining.positive? %>
