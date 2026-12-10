@@ -4,25 +4,15 @@ class HomePresenter
   GARDEN_DAYS = 14        # 庭に表示する日数（7列 × 2週間。表示するだけで、昇格の条件とは関係ない）
   RETURN_AFTER_DAYS = 2   # この日数以上あいたら「また始める」カードを出す
   EVENING_FROM_HOUR = 18  # 「明日の私へ」を出し始める時刻
-  MOODS = { "light" => "軽め", "normal" => "普通", "strong" => "元気" }.freeze
-  MOOD_HINTS = {
-    "light" => "軽い日は、いつもより小さな一歩でも十分です。",
-    "normal" => "いつも通り、これだけやってみましょう。",
-    "strong" => "力が出る日は、少しだけ先の一歩もどうぞ。"
-  }.freeze
 
   Cell = Struct.new(:date, :state, :stage, keyword_init: true) # state: :grown / :rest / :today / :empty
 
-  attr_reader :mood
-
-  def initialize(user, mood: nil, now: Time.current)
+  def initialize(user, now: Time.current)
     @user = user
     @now = now
-    @mood = MOODS.key?(mood.to_s) ? mood.to_s : "normal"
   end
 
   def today = @now.to_date
-  def mood_hint = MOOD_HINTS[mood]
 
   # ---- 時間帯 ----
   def evening? = @now.hour >= EVENING_FROM_HOUR
@@ -56,16 +46,8 @@ class HomePresenter
   def step_routine = pending_routines.first
   def all_done_today? = started? && pending_routines.empty?
 
-  # 気分に応じて目標のレベルを上下させる（軽め=ひとつ下 / 元気=ひとつ上）
   def step_goal(routine = step_routine)
-    return unless routine
-
-    level = case mood
-    when "light" then [ routine.current_level - 1, 1 ].max
-    when "strong" then [ routine.current_level + 1, Routine::MAX_LEVEL ].min
-    else routine.current_level
-    end
-    routine.goal(level)
+    routine&.goal(routine.current_level)
   end
 
   # 完了済みなら、今日達成したルーティン名（なければ nil）

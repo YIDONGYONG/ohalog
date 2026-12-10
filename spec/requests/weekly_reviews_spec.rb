@@ -37,13 +37,10 @@ RSpec.describe "WeeklyReviews", type: :request do
     expect(user.reload.level).to eq 3
   end
 
-  it "acknowledges a promotion notice so it disappears" do
-    review = review_for(user, outcome: :promoted, clear_days: 3, level_after: 5)
+  it "does not show a promotion notice on the home screen" do
+    review_for(user, outcome: :promoted, clear_days: 3, level_after: 5)
     get root_path
-    expect(response.body).to include("レベルアップ！")
-    post acknowledge_weekly_review_path(review)
-    get root_path
-    expect(response.body).not_to include("レベルアップ！")
+    expect(response.body).not_to include("レベルアップ！", "今日の調子はどうですか？")
   end
 
   it "shows the suggestion on the home screen with a calm tone" do

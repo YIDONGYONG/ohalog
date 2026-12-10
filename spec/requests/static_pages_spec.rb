@@ -27,13 +27,6 @@ RSpec.describe "StaticPages", type: :request do
       expect(response.body).to include("今日の一歩、できました")
       expect(response.body).not_to include("今日の一歩を始める")
     end
-
-    it "lowers the goal on a light day" do
-      post routines_path
-      user.routines.find_by(category: :exercise).update!(current_level: 3)
-      get root_path, params: { mood: "light" }
-      expect(response.body).to include("軽い足踏み 1分")
-    end
   end
 end
 

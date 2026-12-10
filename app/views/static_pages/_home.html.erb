@@ -46,23 +46,12 @@
             <span class="min-w-0 flex-1 text-sm"><span class="block text-xs opacity-80">今日の一歩を始める</span><span class="block truncate text-base font-bold"><%= home.step_goal(routine) %></span></span>
             <span class="goal-card-go" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <% end %>
-
-          <div class="space-y-2 pt-1">
-            <p class="text-sm text-ink-muted">今日の調子はどうですか？</p>
-            <div class="seg">
-              <% HomePresenter::MOODS.each do |key, label| %>
-                <%= link_to label, root_path(mood: key), class: ["seg-item", ("seg-item-active" if home.mood == key)],
-                            aria: { current: (home.mood == key ? "true" : nil) } %>
-              <% end %>
-            </div>
-            <p class="text-sm leading-relaxed text-ink-muted"><%= home.mood_hint %></p>
-          </div>
         <% end %>
       </div>
     </section>
 
-    <%# 先週の振り返り（レベルアップ・休み券・一段階軽くする提案）。ある時だけ表示 %>
-    <%= render "weekly_reviews/notice", review: home.review, user: current_user if home.review %>
+    <%# 先週の振り返り（休み券・一段階軽くする提案）。ある時だけ表示。レベルアップのお知らせは出さない %>
+    <%= render "weekly_reviews/notice", review: home.review, user: current_user if home.review && !home.review.promoted? %>
 
     <%# 朝の庭の植物: 迎えた朝の数で育つ。休んでも戻らない %>
     <% growth = GardenGrowth.new(home.total_mornings) %>

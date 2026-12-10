@@ -222,9 +222,6 @@
   .eyebrow { @apply text-sm font-medium text-sage-deep; }
 
   /* ---------- 気分の選択（軽め / 普通 / 元気） ---------- */
-  .seg { @apply grid grid-cols-3 gap-2; }
-  .seg-item { @apply flex h-12 items-center justify-center rounded-2xl border-2 border-transparent bg-surface-muted text-sm text-ink-muted no-underline transition duration-700 ease-(--ease-calm); }
-  .seg-item-active { @apply border-brand bg-amber-soft font-bold text-ink; }
 
   /* ---------- 積み上げた朝の庭（7列。休んだ日は雲、芽は枯れない） ---------- */
   .garden { @apply grid grid-cols-7 gap-2; }

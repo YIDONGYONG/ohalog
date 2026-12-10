@@ -1,10 +1,6 @@
 <%# 先週の振り返り。locals: review, user。ボタンは「一段階軽くする」だけ。それ以外は静かな文字リンク %>
 <section class="card card-amber rise space-y-3">
   <% case review.outcome %>
-  <% when "promoted" %>
-    <h2 class="text-lg font-bold text-ink">レベルアップ！ レベル<%= review.level_before %> → <%= review.level_after %></h2>
-    <p class="leading-relaxed text-ink-muted"><%= WeeklyReview::PROMOTE_STREAK_WEEKS %>週続けて、すべてできた日が<%= WeeklyReview::PROMOTE_CLEAR_DAYS %>日以上ありました。毎朝の一歩が、ちゃんと積もっています。</p>
-    <%= button_to "OK", acknowledge_weekly_review_path(review), method: :post, class: "btn btn-secondary", form: { class: "contents" } %>
   <% when "exempted" %>
     <h2 class="text-lg font-bold text-ink">先週はお休みでしたね。大丈夫です。</h2>
     <p class="leading-relaxed text-ink-muted">休み券を1枚使ったので、レベルはそのままです（残り<%= user.rest_tickets %>枚・毎月2枚に戻ります）。</p>
