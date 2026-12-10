@@ -50,6 +50,8 @@ class CustomRoutinesController < ApplicationController
   # 今日の「できた」
   def check
     @custom_routine.check!
+    # 次の画面で、この習慣にだけ達成の演出を出す
+    flash[:fresh_custom_routine_id] = @custom_routine.id
     redirect_to routines_path(anchor: helpers.dom_id(@custom_routine)), status: :see_other, notice: t("custom_routines.flash.checked")
   end
 

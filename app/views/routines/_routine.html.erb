@@ -19,6 +19,7 @@
       <% if local_assigns[:fresh] %>
         <%# 達成の瞬間に、小さな光がふわっと広がる %>
         <% 6.times do |i| %><span class="spark spark-<%= i + 1 %>" aria-hidden="true"></span><% end %>
+        <%= render "shared/success_burst" %>
       <% end %>
     </div>
     <% if today_log&.message.present? %><p class="col-span-3 mt-1.5 text-center text-xs text-ink-muted"><%= today_log.message %></p><% end %>

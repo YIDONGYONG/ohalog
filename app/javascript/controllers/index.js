@@ -33,3 +33,6 @@ application.register("scroll-reveal", ScrollRevealController)
 
 import TinyGoalController from "./tiny_goal_controller"
 application.register("tiny-goal", TinyGoalController)
+
+import SuccessController from "./success_controller"
+application.register("success", SuccessController)

@@ -1,0 +1,4 @@
+<%# 達成した瞬間の演出: 効果音と、きらきら光る星。親の要素は position: relative にする %>
+<span class="burst" data-controller="success" aria-hidden="true">
+  <% 10.times do |i| %><span class="twinkle twinkle-<%= i + 1 %>"></span><% end %>
+</span>

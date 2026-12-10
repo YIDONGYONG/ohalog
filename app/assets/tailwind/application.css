@@ -286,6 +286,28 @@
     100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); }
   }
 
+  /* 達成した瞬間、帯のまわりで星がきらきら光る */
+  .burst { @apply pointer-events-none absolute inset-0; }
+  .twinkle { @apply absolute size-4 opacity-0; background: #f5b82e; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: twinkle 0.9s var(--delay, 0s) ease-out 2 both; }
+  .twinkle-1 { left: 4%; top: -60%; --delay: 0s; }
+  .twinkle-2 { left: 17%; top: 55%; --delay: 0.25s; }
+  .twinkle-3 { left: 28%; top: -35%; --delay: 0.45s; }
+  .twinkle-4 { left: 40%; top: 75%; --delay: 0.1s; }
+  .twinkle-5 { left: 50%; top: -75%; --delay: 0.3s; }
+  .twinkle-6 { left: 61%; top: 60%; --delay: 0.5s; }
+  .twinkle-7 { left: 70%; top: -45%; --delay: 0.05s; }
+  .twinkle-8 { left: 80%; top: 70%; --delay: 0.35s; }
+  .twinkle-9 { left: 90%; top: -55%; --delay: 0.2s; }
+  .twinkle-10 { left: 95%; top: 35%; --delay: 0.55s; }
+  .twinkle:nth-child(even) { @apply size-3; }
+  .twinkle:nth-child(3n) { background: var(--color-sage); }
+  @keyframes twinkle {
+    0% { opacity: 0; transform: scale(0) rotate(0); }
+    45% { opacity: 1; transform: scale(1.25) rotate(60deg); }
+    100% { opacity: 0; transform: scale(0.2) rotate(120deg) translateY(-10px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .twinkle { display: none; } }
+
   /* ---------- 4つ全部達成: 画面中央のお祝い（朝日が昇り、光の輪が広がる） ---------- */
   .celebrate { @apply fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center bg-canvas/80 px-6 text-center backdrop-blur-sm; animation: celebrate-fade 4.2s ease both; }
   .celebrate-stage { @apply relative grid size-40 place-items-center; }

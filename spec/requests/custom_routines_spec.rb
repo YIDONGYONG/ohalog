@@ -72,8 +72,11 @@ RSpec.describe "自分のルーティン", type: :request do
     routine = user.custom_routines.last
     post check_custom_routine_path(routine)
     expect(routine).to be_checked_on
+    follow_redirect!
+    expect(response.body).to include("Success!", 'data-controller="success"')
     get routines_path
-    expect(response.body).to include("今日できました")
+    expect(response.body).to include("Success!")
+    expect(response.body).not_to include('data-controller="success"') # 演出は押した直後の一度だけ
     delete uncheck_custom_routine_path(routine)
     expect(routine).not_to be_checked_on
   end

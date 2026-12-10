@@ -123,7 +123,7 @@ ja:
         body: しっかりした木になりました。
   routines:
     level_short: "レベル %{level} / %{max}"
-    done_today: 今日できました
+    done_today: Success!
     check: Start
   custom_routines:
     add_label: ルーティンを追加
@@ -201,7 +201,7 @@ ja:
     back: ルーティンへ戻る
     edit: 編集
     check: Start
-    done: 今日できました
+    done: Success!
     undo: 取り消す
     minutes_label: 目安 %{count}分
     form:

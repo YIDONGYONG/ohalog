@@ -131,7 +131,7 @@ export default class extends Controller {
     const { state, justFinished } = timerStore.settle()
     this.model = state && state.activityKey === this.activityKeyValue ? state : this.model
     if (justFinished) {
-      this.notifyDevice([200, 100, 200], 1.2) // 振動と音(通知は timerStore が一度だけ出す)
+      try { navigator.vibrate?.([200, 100, 200]) } catch (_error) { /* 何もしない */ } // 音は、記録できたときの演出(success)が鳴らす
       return this.sync()
     }
     if (!this.model || this.model.status !== "running") return this.sync()
