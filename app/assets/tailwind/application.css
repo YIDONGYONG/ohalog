@@ -147,8 +147,8 @@
   .tabbar { bottom: max(0.75rem, env(safe-area-inset-bottom)); @apply fixed inset-x-3 z-40 mx-auto flex max-w-104 items-stretch justify-between rounded-full border border-white/80 bg-card/65 p-1.5 shadow-[0_8px_28px_rgb(31_61_49/0.18)] backdrop-blur-xl backdrop-saturate-150 md:hidden; }
   .tab { @apply flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-0.5 rounded-full border-0 bg-transparent px-0.5 py-2 text-[11px] whitespace-nowrap text-ink-body no-underline; }
   .tab svg { @apply size-6; }
-  /* 中央の追加ボタン: タブの間隔を変えないように、バーの上に浮かせた丸いボタン。隠れている間はキーボードでも選べない（invisible） */
-  .tab-add { @apply invisible absolute -top-19 left-1/2 grid size-15 -translate-x-1/2 translate-y-4 scale-50 place-items-center rounded-full bg-brand text-white no-underline opacity-0 shadow-[0_8px_20px_rgb(31_61_49/0.30)] ring-4 ring-canvas transition-all duration-300 motion-reduce:transition-none; }
+  /* 中央の追加ボタン: バーの上の縁に半分かかる小さな丸いボタン（タブの間隔は変えない）。隠れている間はキーボードでも選べない（invisible） */
+  .tab-add { @apply invisible absolute -top-5.5 left-1/2 grid size-10.5 -translate-x-1/2 translate-y-4 scale-50 place-items-center rounded-full bg-brand text-white no-underline opacity-0 shadow-[0_8px_20px_rgb(31_61_49/0.30)] ring-4 ring-canvas transition-all duration-300 motion-reduce:transition-none; }
   .tab-add.is-visible { @apply visible translate-y-0 scale-100 opacity-100; }
   /* 今いる画面は、半透明の丸い背景で示す */
   .tab-active { @apply bg-ink/8 font-bold text-brand; }
@@ -178,7 +178,7 @@
   .ad-frame-top { @apply pt-2; }
   .ad-frame-bottom { margin-top: calc(-6.5rem - env(safe-area-inset-bottom)); padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); @apply relative pt-4 md:-mt-10 md:pb-10; }
   /* 追加の「＋」がある画面では、いちばん下まで送ったときに広告へ重ならないように余白を足す */
-  body:has(.tab-add) .ad-frame-bottom { @apply max-md:pb-44; }
+  body:has(.tab-add) .ad-frame-bottom { @apply max-md:pb-30; }
   .ad-slot-rectangle { @apply h-62.5 max-w-75; }
   .ad-slot-native { @apply h-25 max-w-80; }
   .ad-slot-banner { @apply h-12.5 max-w-80; }

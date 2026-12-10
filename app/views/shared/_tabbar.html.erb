@@ -11,7 +11,7 @@
   <%# 中央の丸い「＋」: ルーティン一覧だけに置き、下へスクロールしたら現れる %>
   <% if controller_name == "routines" && action_name == "index" %>
     <%= link_to new_custom_routine_path, class: "tab-add", aria: { label: t("custom_routines.add_label") }, data: { controller: "scroll-reveal" } do %>
-      <svg viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
     <% end %>
   <% end %>
   <%= link_to routines_path, class: ["tab", ("tab-active" if controller_name == "routines")] do %>
