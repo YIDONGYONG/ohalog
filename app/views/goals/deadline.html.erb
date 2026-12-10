@@ -10,15 +10,18 @@
       <fieldset class="card space-y-2">
         <legend class="float-left mb-1 w-full text-lg font-bold text-ink"><%= t(".start_from") %></legend>
         <p class="clear-both text-xs text-ink-muted"><%= t(".then") %></p>
-        <% steps.each.with_index(1) do |text, number| %>
-          <label class="block cursor-pointer">
-            <%= radio_button_tag :step, number, number == chosen, class: "peer sr-only" %>
-            <span class="flex min-h-12 items-center gap-3 rounded-2xl border-2 border-transparent bg-surface-muted px-3 py-2 text-sm text-ink-body peer-checked:border-brand peer-checked:bg-amber-soft peer-checked:font-bold peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">
-              <span class="w-10 flex-none text-xs font-bold text-ink-muted"><%= t(".step", number: number) %></span>
-              <span class="min-w-0 flex-1"><%= text %></span>
-            </span>
-          </label>
-        <% end %>
+        <%# 「いつやりますか」と同じ丸いボタン。先頭の数字が段階 %>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <% steps.each.with_index(1) do |text, number| %>
+            <label class="cursor-pointer">
+              <%= radio_button_tag :step, number, number == chosen, class: "peer sr-only" %>
+              <span class="flex min-h-11 items-center gap-2 rounded-full border-2 border-transparent bg-surface-muted px-4 py-1.5 text-sm text-ink-body peer-checked:border-brand peer-checked:bg-amber-soft peer-checked:font-bold peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">
+                <span class="text-xs font-bold text-ink-muted"><%= number %></span>
+                <span><%= text %></span>
+              </span>
+            </label>
+          <% end %>
+        </div>
       </fieldset>
 
       <fieldset class="card">
