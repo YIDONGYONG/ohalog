@@ -11,6 +11,13 @@
   <main class="page-body page-body-tight max-w-md space-y-4">
     <h2 class="sr-only"><%= l(report.month_start, format: t(".month_format")) %></h2>
 
+    <%# 先週のふりかえりは、今月を開いているときだけ %>
+    <% if report.month_start == Date.current.beginning_of_month %>
+      <%= turbo_frame_tag "weekly_insight", src: weekly_insight_path, loading: :lazy do %>
+        <section class="card" aria-busy="true"><p class="eyebrow"><%= t("weekly_insight.title") %></p><p class="text-sm text-ink-muted"><%= t("weekly_insight.loading") %></p></section>
+      <% end %>
+    <% end %>
+
     <% if report.empty? %>
       <section class="card card-amber"><p class="leading-relaxed text-ink"><%= t(".empty") %></p></section>
     <% else %>

@@ -1,0 +1,13 @@
+<%= turbo_frame_tag "weekly_insight" do %>
+  <section class="card space-y-2">
+    <p class="eyebrow"><%= t("weekly_insight.title") %><% if @insight&.ai? %><span class="ml-2 rounded-full bg-surface-muted px-2 py-0.5 text-[10px] font-bold text-ink-muted"><%= t("weekly_insight.ai_badge") %></span><% end %></p>
+    <% if !current_user.premium? %>
+      <p class="text-sm leading-relaxed text-ink-muted"><%= t("weekly_insight.teaser") %></p>
+      <%= link_to t("weekly_insight.upgrade"), premium_path, class: "btn btn-secondary block text-center", data: { turbo_frame: "_top" } %>
+    <% elsif @insight %>
+      <p class="text-base leading-relaxed text-ink [overflow-wrap:anywhere]"><%= @insight.body %></p>
+    <% else %>
+      <p class="text-sm leading-relaxed text-ink-muted"><%= t("weekly_insight.empty") %></p>
+    <% end %>
+  </section>
+<% end %>

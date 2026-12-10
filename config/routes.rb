@@ -72,6 +72,8 @@ Rails.application.routes.draw do
   get "privacy", to: "privacy#show"
   # 月間の振り返り（?month=YYYY-MM）
   resource :monthly_report, only: :show
+  # 先週のふりかえり（プレミアム）
+  resource :weekly_insight, only: :show
   # ホーム画面に追加・ストア配信（TWA）用のマニフェスト
   get "manifest", to: "rails/pwa#manifest", as: :pwa_manifest, defaults: { format: :json }
   get "login", to: "user_sessions#new"

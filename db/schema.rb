@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_230000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_233000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -242,6 +242,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_230000) do
     t.index ["user_id"], name: "index_visions_on_user_id"
   end
 
+  create_table "weekly_insights", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.date "week_start", null: false
+    t.text "body", null: false
+    t.string "source", null: false
+    t.datetime "created_at", null: false
+    t.index ["user_id", "week_start"], name: "index_weekly_insights_on_user_id_and_week_start", unique: true
+    t.index ["user_id"], name: "index_weekly_insights_on_user_id"
+  end
+
   create_table "weekly_reviews", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.date "week_start", null: false
@@ -274,5 +284,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_230000) do
   add_foreign_key "routines", "users"
   add_foreign_key "smart_goals", "users"
   add_foreign_key "visions", "users"
+  add_foreign_key "weekly_insights", "users"
   add_foreign_key "weekly_reviews", "users"
 end

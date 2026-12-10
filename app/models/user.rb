@@ -15,6 +15,7 @@ class User < ApplicationRecord
   has_many :mood_checks, dependent: :destroy
   has_many :attendances, dependent: :destroy
   has_many :ai_requests, dependent: :delete_all
+  has_many :weekly_insights, dependent: :delete_all
   validates :level, inclusion: { in: 1..Routine::MAX_LEVEL }
   validates :rest_tickets, numericality: { greater_than_or_equal_to: 0 }
 
