@@ -39,6 +39,17 @@
       <p class="text-xs text-ink-muted"><%= t("monthly_challenge.note", required: MonthlyChallenge::REQUIRED_DAYS) %></p>
     </section>
 
+    <%# カテゴリ別の回数バッジ: はじめての1回と、5回ごとに100回まで %>
+    <section class="card space-y-1" aria-labelledby="category-badges-title">
+      <h2 id="category-badges-title" class="eyebrow"><%= t("category_badges.title") %></h2>
+      <ul class="divide-y divide-line">
+        <% CategoryBadge.for(current_user).each do |progress| %>
+          <%= render "profiles/category_badge", progress: progress %>
+        <% end %>
+      </ul>
+      <p class="text-xs text-ink-muted"><%= t("category_badges.note") %></p>
+    </section>
+
     <%# バッジ: 既にある記録から自動でもらえる。もらえた数と、まだの条件を見せる %>
     <% badges = Badge.new(current_user) %>
     <section class="card space-y-4">

@@ -480,3 +480,12 @@ ja:
     remaining_note: あと%{count}回で、%{month}月のバッジがもらえます。
     done_note: "%{month}月のバッジをもらいました。おめでとうございます。"
     note: 月に%{required}回（1日1回まで）達成するともらえます。連続でなくても大丈夫です。
+
+  category_badges:
+    title: 習慣ごとのバッジ
+    count: "%{count}回"
+    next: あと%{count}回で「%{milestone}回」のバッジ
+    complete: すべてのバッジをもらいました
+    earned_label: "%{number}回のバッジ（獲得済み）"
+    locked_label: "%{number}回のバッジ（まだ）"
+    note: はじめての1回と、5回ごとに100回までもらえます。タップすると全部見られます。
