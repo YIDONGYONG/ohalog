@@ -21,7 +21,7 @@
       <% (month..month.end_of_month).each do |date| %>
         <% active = stats.active_on?(date) %>
         <li class="flex justify-center">
-          <span class="relative flex size-10 items-center justify-center rounded-full tabular-nums <%= if date == today then "border-2 border-dashed border-white bg-ink font-bold text-white ring-2 ring-ink" elsif active then "bg-sage-tint font-bold text-sage-deep" elsif date > today then "text-beige-deep" else "text-ink" end %>"
+          <span class="relative flex size-10 items-center justify-center rounded-full tabular-nums <%= if date == today then "border-2 border-dashed border-card bg-ink font-bold text-card ring-2 ring-ink" elsif active then "bg-sage-tint font-bold text-sage-deep" elsif date > today then "text-beige-deep" else "text-ink" end %>"
                 <%= "aria-current=date".html_safe if date == today %>>
             <%= date.day %><% if active %><span class="sr-only"><%= t("personal_stats.done_day") %></span><% end %>
           </span>

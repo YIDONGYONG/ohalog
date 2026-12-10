@@ -26,14 +26,14 @@
     <dl class="grid grid-cols-2 divide-x divide-line">
       <div class="pr-3">
         <dd class="flex items-center gap-2 text-2xl font-bold text-ink">
-          <svg viewBox="0 0 24 24" class="size-7 flex-none text-brand" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v5H8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 24 24" class="size-7 flex-none text-accent" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v5H8" fill="none" stroke="var(--color-card)" stroke-width="2.2" stroke-linecap="round"/></svg>
           <%= t("personal_stats.minutes", count: stats.total_minutes) %>
         </dd>
         <dt class="pl-9 text-xs text-ink-muted"><%= t("personal_stats.total_minutes") %></dt>
       </div>
       <div class="pl-4">
         <dd class="flex items-center gap-2 text-2xl font-bold text-ink">
-          <svg viewBox="0 0 24 24" class="size-7 flex-none text-brand" aria-hidden="true"><path d="M7 2h10v2H7z" fill="currentColor"/><rect x="3" y="5" width="18" height="17" rx="3" fill="currentColor"/><path d="M8 13.500l3 3 5-5.500" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24" class="size-7 flex-none text-accent" aria-hidden="true"><path d="M7 2h10v2H7z" fill="currentColor"/><rect x="3" y="5" width="18" height="17" rx="3" fill="currentColor"/><path d="M8 13.500l3 3 5-5.500" fill="none" stroke="var(--color-card)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <%= stats.active_days %>
         </dd>
         <dt class="pl-9 text-xs text-ink-muted"><%= t("personal_stats.active_days") %></dt>
@@ -43,7 +43,7 @@
 
   <section class="card">
     <dl class="grid grid-cols-2 divide-x divide-line">
-      <% [ [ stats.current_streak, "current_streak", "text-brand", "pr-3" ], [ stats.longest_streak, "longest_streak", "text-sun", "pl-4" ] ].each do |value, key, color, pad| %>
+      <% [ [ stats.current_streak, "current_streak", "text-accent", "pr-3" ], [ stats.longest_streak, "longest_streak", "text-sun", "pl-4" ] ].each do |value, key, color, pad| %>
         <div class="<%= pad %>">
           <dd class="flex items-center gap-2 text-2xl font-bold text-ink">
             <svg viewBox="0 0 24 24" class="size-7 flex-none <%= color %>" fill="currentColor" aria-hidden="true"><path d="M14 2 4 14h6l-1 8 10-12h-6z"/></svg>

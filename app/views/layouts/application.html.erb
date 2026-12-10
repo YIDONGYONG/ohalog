@@ -8,7 +8,9 @@
     <%# ホーム画面に追加・ストア配信（TWA）用。アプリらしく見せるための設定 %>
     <link rel="manifest" href="<%= pwa_manifest_path %>">
     <link rel="apple-touch-icon" href="/icon.png">
-    <meta name="theme-color" content="#fbf6ec">
+    <meta name="theme-color" content="#fbf6ec" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f1713" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
