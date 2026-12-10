@@ -1,6 +1,8 @@
 <div class="page">
   <%= render "shared/hero", title: @plan.custom_routine.name, compact: true %>
   <main class="page-body page-body-tight max-w-md space-y-4">
+    <%= render "habit_plans/levels", plan: @plan %>
+
     <section class="card">
       <dl class="divide-y divide-surface-muted">
         <% HabitPlansHelper::SUMMARY_ROWS.drop(1).each do |field, letter, _| %>

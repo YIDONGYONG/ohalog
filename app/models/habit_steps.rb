@@ -1,4 +1,5 @@
 # 習慣の「段階（ステップ）」のルール。おすすめから作った習慣は、ごく小さな一歩から少しずつ進む。
+# SMART の目標から作った習慣は、本人の8段階(RoutineLevel)を使う。
 # どの段階にいるか（step / step_started_on）は CustomRoutine が保存し、進み方のルールはここにまとめる。
 class HabitSteps
   # 段階を上げる提案を出すまでの「できた」回数（この段階で、これだけできたら次の一歩を勧める）
@@ -9,11 +10,16 @@ class HabitSteps
     @routine = routine
   end
 
-  # 自分で名前をつけた習慣には、段階がない
-  def available? = @routine.preset_key.present?
+  # 自分で名前をつけただけの習慣には、段階がない
+  def available? = own_levels? || @routine.preset_key.present?
+  def own_levels? = @routine.levels.to_a.any?
 
-  # 段階ごとの「やること」（locale: custom_routines.preset_steps.<key>）
-  def texts = available? ? I18n.t("custom_routines.preset_steps.#{@routine.preset_key}") : []
+  # 段階ごとの「やること」。本人の8段階があればそれ、なければおすすめの文言（locale: custom_routines.preset_steps.<key>）
+  def texts
+    return @routine.levels.to_a.map(&:action_title) if own_levels?
+
+    @routine.preset_key.present? ? I18n.t("custom_routines.preset_steps.#{@routine.preset_key}") : []
+  end
   def max = texts.size
   def current = @routine.step
   def current_text = texts[current - 1]
@@ -35,7 +41,9 @@ class HabitSteps
       next if from.present? && from.to_i != current
       next unless (current + offset).between?(1, max)
 
-      @routine.update!(step: current + offset, step_started_on: today)
+      previous = current
+      @routine.update!(step: previous + offset, step_started_on: today)
+      @routine.level_changes.create!(from_level: previous, to_level: previous + offset, changed_on: today)
     end
   end
 end

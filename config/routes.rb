@@ -40,7 +40,10 @@ Rails.application.routes.draw do
     end
   end
   # SMART の質問で目標を作る
-  resources :habit_plans, only: %i[new create show edit update]
+  resources :habit_plans, only: %i[new create show edit update] do
+    # 8段階（まとめて作る / 1段階ずつ直す）
+    resources :levels, only: %i[create edit update], controller: "habit_levels", param: :level_number
+  end
   # 質問3つの目標設定
   resource :tiny_goal, only: %i[new create]
   # 出席（ホーム右上の稲妻）

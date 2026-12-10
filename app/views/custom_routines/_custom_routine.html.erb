@@ -8,14 +8,14 @@
   <span class="routine-row-icon [&>svg]:size-6"><%= render "custom_routines/icon", icon: custom_routine.icon %></span>
   <div class="min-w-0">
     <strong class="routine-row-title"><%= custom_routine.name %></strong>
-    <%# SMART の質問で作った目標は、具体的な行動と、目標の内容へのリンクを添える %>
+    <%# SMART の質問で作った目標は、目標の内容へのリンクを添える（段階がなければ、具体的な行動も） %>
     <% if (plan = custom_routine.habit_plan) %>
-      <% if plan.behavior.present? %><span class="routine-row-sub"><%= plan.behavior %></span><% end %>
+      <% if plan.behavior.present? && !steps.available? %><span class="routine-row-sub"><%= plan.behavior %></span><% end %>
       <%= link_to t("habit_plans.view"), habit_plan_path(plan), class: "block py-1 text-xs font-bold text-sage-deep underline" %>
     <% end %>
     <%# おすすめから作った習慣は、いまの段階の内容を見せる（ごく小さな一歩から） %>
     <% if steps.available? %><span class="routine-row-sub"><%= steps.current_text %></span><% end %>
-    <% details = [ (t("custom_routines.step_label", step: steps.current, max: steps.max) if steps.available?), *sub ].compact %>
+    <% details = [ (steps.own_levels? ? t("habit_levels.step", number: steps.current) : (t("custom_routines.step_label", step: steps.current, max: steps.max) if steps.available?)), *sub ].compact %>
     <% if details.any? %><span class="block text-[11px] text-ink-muted"><%= details.join(" ・ ") %></span><% end %>
   </div>
   <%= render "routines/progress_ring", percent: checked ? 100 : 0 %>

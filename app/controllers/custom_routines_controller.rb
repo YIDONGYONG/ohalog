@@ -44,7 +44,9 @@ class CustomRoutinesController < ApplicationController
   # 段階を上げる(next) / 戻す(back)
   def step
     @custom_routine.steps.move!(params[:direction], from: params[:from])
-    redirect_to routines_path(anchor: helpers.dom_id(@custom_routine)), status: :see_other, notice: t("custom_routines.flash.step_changed")
+    # 目標の画面から押したときは、目標の画面に戻る
+    plan = @custom_routine.habit_plan if params[:back_to] == "plan"
+    redirect_to (plan ? habit_plan_path(plan) : routines_path(anchor: helpers.dom_id(@custom_routine))), status: :see_other, notice: t("custom_routines.flash.step_changed")
   end
 
   # 今日の「できた」

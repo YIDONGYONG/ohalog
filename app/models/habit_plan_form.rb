@@ -37,10 +37,13 @@ class HabitPlanForm
     return false unless valid?
 
     routine = plan.custom_routine || user.custom_routines.build(icon: ICON)
+    new_plan = !plan.persisted?
     HabitPlan.transaction do
       routine.update!(name: title.to_s.strip, weekdays: weekdays, time_of_day: time_of_day, minutes: routine_minutes)
       plan.custom_routine = routine
       plan.update!(PLAN_FIELDS.index_with { |field| public_send(field).presence })
+      # 最初の保存で8段階も作る（直したときは、本人が直した段階を勝手に上書きしない）
+      RoutineLevel.generate_for!(plan) if new_plan
     end
     true
   rescue ActiveRecord::RecordInvalid => e

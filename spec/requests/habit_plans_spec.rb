@@ -28,7 +28,7 @@ RSpec.describe "SMARTの目標設定", type: :request do
     get habit_plan_path(HabitPlan.last)
     expect(response.body).to include("寝る前に本を読む", "10ページ", "1文だけ読む", "15分", "楽しいから", "寝室", "月・水", "夜")
     get routines_path
-    expect(response.body).to include("読書を習慣にする", "寝る前に本を読む", "目標を見る")
+    expect(response.body).to include("読書を習慣にする", "読む本を、目につく所に置く", "ステップ 1", "目標を見る")
   end
 
   it "あとから直せる" do

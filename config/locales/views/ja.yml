@@ -18,8 +18,9 @@ ja:
         review_on: 見直す日
       routine_level:
         level_number: 段階
-        action_title: 行動
+        action_title: やること
         minimum_action: 最小の行動
+        completion_condition: できたと言える基準
         target_value: 目標の数
         estimated_minutes: 目安の時間
       custom_routine:
@@ -682,6 +683,101 @@ ja:
         label: いつから始めますか？
       review_on:
         label: いつ見直しますか？
+
+  habit_levels:
+    step: ステップ %{number}
+    now: いまの段階 ・ ステップ %{number}
+    next: 次は
+    up: 次の段階へ進む
+    stay: このままでも大丈夫です。進むのは、やれそうだと思ったときに。
+    top: 目標の段階まで来ました
+    busy_day: 忙しい日は、これだけでOK
+    about: 目安 %{count}分
+    all: 8段階の道のりを見る
+    minimum: "忙しい日: %{action}"
+    fix_label: ステップ%{number}を直す
+    none: この目標には、まだ段階がありません。小さな一歩から目標まで、8段階に分けます。
+    create: 8段階をつくる
+    recreate: 8段階を作り直す
+    recreate_confirm: 自分で直した内容は消えます。作り直しますか？（記録は残ります）
+    edit_title: ステップ%{number}を直す
+    save: 保存する
+    condition: "「%{action}」ができたら"
+    minute_unit: 分
+    flash:
+      created: 8段階をつくりました
+      updated: 段階を直しました
+    fields:
+      action_title: やること
+      minimum_action: 忙しい日の最小の行動
+      completion_condition: できたと言える基準
+      estimated_minutes: 目安の時間（分）
+    descriptions:
+      - まずは、始めるきっかけをつくります
+      - ほんの少し、体を動かします
+      - 行動を一度やってみます
+      - 短い時間、続けてみます
+      - いつもの流れにします
+      - 少し長くやってみます
+      - 目標の形に近づけます
+      - あなたが決めた目標です
+    types:
+      exercise:
+        - { action: "運動しやすい服を、目につく所に出す", minimum: "服を思い浮かべる" }
+        - { action: "立って、背伸びを1回する", minimum: "座ったまま伸びをする" }
+        - { action: "スクワットを3回する", minimum: "スクワットを1回する" }
+        - { action: "ストレッチを3分する", minimum: "首を1回まわす" }
+        - { action: "外に出て、5分歩く", minimum: "玄関の外に出る" }
+        - { action: "10分、軽く体を動かす", minimum: "スクワットを1回する" }
+        - { action: "目標の運動を、半分の量でやる", minimum: "1分だけ体を動かす" }
+      reading:
+        - { action: "読む本を、目につく所に置く", minimum: "本のタイトルを見る" }
+        - { action: "本を開く", minimum: "本に手を置く" }
+        - { action: "1ページ読む", minimum: "1文だけ読む" }
+        - { action: "3分読む", minimum: "1文だけ読む" }
+        - { action: "5分読んで、しおりをはさむ", minimum: "1ページだけ読む" }
+        - { action: "10分読む", minimum: "1ページだけ読む" }
+        - { action: "読んで、心に残った一文をメモする", minimum: "1ページだけ読む" }
+      prayer:
+        - { action: "祈る場所と時間を決める", minimum: "手を合わせる" }
+        - { action: "手を合わせて、深呼吸を1回する", minimum: "手を合わせる" }
+        - { action: "感謝を一言、祈る", minimum: "「ありがとう」と一言" }
+        - { action: "1分、静かに祈る", minimum: "一言だけ祈る" }
+        - { action: "感謝と願いを、ひとつずつ祈る", minimum: "一言だけ祈る" }
+        - { action: "5分、落ち着いて祈る", minimum: "一言だけ祈る" }
+        - { action: "祈ったあと、一言書きとめる", minimum: "一言だけ祈る" }
+      meditation:
+        - { action: "座る場所を決める", minimum: "その場所を見る" }
+        - { action: "深呼吸を1回する", minimum: "息を1回はく" }
+        - { action: "目を閉じて、呼吸を3回数える", minimum: "深呼吸を1回する" }
+        - { action: "1分、静かに座る", minimum: "深呼吸を1回する" }
+        - { action: "3分、呼吸に気持ちを向ける", minimum: "深呼吸を3回する" }
+        - { action: "5分、瞑想する", minimum: "1分だけ座る" }
+        - { action: "10分、瞑想する", minimum: "1分だけ座る" }
+      study:
+        - { action: "教材を机の上に出す", minimum: "教材の表紙を見る" }
+        - { action: "教材を開く", minimum: "教材に手を置く" }
+        - { action: "単語や用語を1つ覚える", minimum: "単語を1つ見る" }
+        - { action: "3分だけ勉強する", minimum: "単語を1つ見る" }
+        - { action: "5分勉強して、できたことを1行書く", minimum: "単語を1つ覚える" }
+        - { action: "10分勉強する", minimum: "1問だけ解く" }
+        - { action: "勉強して、次にやることを決めて終える", minimum: "1問だけ解く" }
+      writing:
+        - { action: "ノートとペンを出しておく", minimum: "ノートに手を置く" }
+        - { action: "ノートを開く", minimum: "ノートに手を置く" }
+        - { action: "日付だけ書く", minimum: "日付だけ書く" }
+        - { action: "1行書く", minimum: "単語を1つ書く" }
+        - { action: "3行書く", minimum: "1行だけ書く" }
+        - { action: "5分、思いつくまま書く", minimum: "1行だけ書く" }
+        - { action: "書いたあと、読み返す", minimum: "1行だけ書く" }
+      other:
+        - { action: "「%{goal}」の準備を、ひとつだけする", minimum: "準備するものを思い浮かべる" }
+        - { action: "「%{goal}」を始める時間と場所を決める", minimum: "時間を思い出す" }
+        - { action: "「%{goal}」を1分だけやってみる", minimum: "道具にさわる" }
+        - { action: "「%{goal}」を3分やる", minimum: "10秒だけやる" }
+        - { action: "「%{goal}」を5分やる", minimum: "1分だけやる" }
+        - { action: "「%{goal}」を10分やる", minimum: "1分だけやる" }
+        - { action: "「%{goal}」を、目標の形に近づけてやる", minimum: "1分だけやる" }
 
   activemodel:
     attributes:
