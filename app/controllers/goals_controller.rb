@@ -23,9 +23,6 @@ class GoalsController < ApplicationController
 
     @routine = build_routine(@key)
     @routine.step = chosen_step(@routine)
-    # いつやるか（きっかけ）は決めなくてもよい
-    @routine.cue = params[:cue].presence_in(TinyGoal::CUES.keys)
-    @routine.time_of_day = TinyGoal::CUES.fetch(@routine.cue, "anytime")
     @routine.deadline_on = params[:deadline_on].presence unless params[:skip_deadline]
     if @routine.save
       redirect_to root_path, notice: t("goals.created", name: @routine.name)

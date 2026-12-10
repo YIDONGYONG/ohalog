@@ -10,21 +10,17 @@ RSpec.describe "ホームは自分で選んだ習慣が主役", type: :request d
   def focus_title = page.at_css("#today-habit-title")&.text&.strip
   def habit(key) = user.custom_routines.find_by!(preset_key: key)
 
-  it "習慣・段階・いつやるかを選ぶと、ホームに今日の習慣が出る" do
+  it "習慣と段階を選ぶと、ホームに今日の習慣が出る（いつやるかは聞かない）" do
     get new_goal_path(habit: "lib_sleep")
-    expect(response.body).to include("どの段階から始めますか", "いつやりますか", "決めない", "帰宅したら")
+    expect(response.body).to include("どの段階から始めますか")
+    expect(response.body).not_to include("いつやりますか", "帰宅したら")
 
-    start("lib_sleep", step: "2", cue: "bed")
-    expect(habit("lib_sleep")).to have_attributes(step: 2, cue: "bed", time_of_day: "evening")
+    start("lib_sleep", step: "2")
+    expect(habit("lib_sleep")).to have_attributes(step: 2, cue: nil)
     follow_redirect!
     expect(focus_title).to eq "いつもより30分長く寝る"
-    expect(page.at_css("#today_habit").text).to include("今日の習慣", "寝る前", "ステップ 2 / 6", "Start")
+    expect(page.at_css("#today_habit").text).to include("今日の習慣", "ステップ 2 / 6", "Start")
     expect(response.body).not_to include("はじめての方へ")
-  end
-
-  it "いつやるかは決めなくてもよい。知らない値は無視する" do
-    start("lib_sleep", cue: "bogus")
-    expect(habit("lib_sleep")).to have_attributes(cue: nil, time_of_day: "anytime")
   end
 
   it "大きく出すのは1つだけで、残りは下に並べる" do

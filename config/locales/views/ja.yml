@@ -740,8 +740,6 @@ ja:
     deadline:
       start_from: どの段階から始めますか？
       then: できそうなところから。できたら、次の段階へ進めます。
-      when: いつやりますか？
-      no_cue: 決めない
       deadline: 目標期限
       done: 完了
       skip: 設定しない
