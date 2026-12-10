@@ -6,7 +6,7 @@ class CustomRoutine < ApplicationRecord
   NAME_MAX = 20
   MINUTES_RANGE = 1..60
   # 選べるアイコン（形は views/custom_routines/_icon で描く）
-  ICONS = %w[leaf water heart pen walk star meal glass bed].freeze
+  ICONS = %w[leaf water heart pen walk star meal glass bed diary].freeze
   # やる曜日。Date#wday と同じ（0=日曜 … 6=土曜）。既定は毎日
   WEEKDAYS = (0..6).to_a.freeze
   # 時間帯の目安（表示だけで、時刻の判定には使わない）
@@ -51,7 +51,7 @@ class CustomRoutine < ApplicationRecord
     "lib_delivery" => { icon: "heart", minutes: [ nil, nil, nil, nil, nil, nil ] },
     "lib_money" => { icon: "pen", minutes: [ nil, nil, nil, nil, nil, nil ] },
     "lib_saving" => { icon: "star", minutes: [ nil, nil, nil, nil, nil, nil ] },
-    "lib_diary" => { icon: "pen", minutes: [ nil, nil, 5, nil, nil, 5 ] },
+    "lib_diary" => { icon: "diary", minutes: [ nil, nil, 5, nil, nil, 5 ] },
     "lib_gratitude" => { icon: "heart", minutes: [ nil, nil, nil, nil, nil, nil ] },
     "lib_mood" => { icon: "heart", minutes: [ nil, nil, nil, nil, nil, nil ] },
     "lib_study" => { icon: "pen", minutes: [ 5, 10, 15, 20, 30, 30 ] }
