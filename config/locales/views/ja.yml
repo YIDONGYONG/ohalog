@@ -932,18 +932,29 @@ ja:
       total: "小さな一歩を%{count}日できました #おはログ"
   premiums:
     upsell: "%{count}つより多く続けたいときは、プレミアムへ"
+    streak:
+      body: 7日続きました！もっと続けたいことはありますか？
+      button: プレミアムを見る
+    compare:
+      title: 無料とプレミアムの違い
+      free: 無料
+      premium: プレミアム
+      habits: 習慣の数
+      habits_free: "%{count}つ"
+      habits_premium: "%{count}個"
+      ai_steps: AIで段階に分ける
+      ai_steps_free: "%{count}回まで"
+      ai_steps_premium: "毎月%{count}回"
+      insight: AIの週間ふりかえり
+      ads: 広告
+      "yes": あり
+      "no": なし
     show:
       title: プレミアム
       lead: 続けたいことが増えたら。
       active: プレミアムを利用中です
       until: "%{date}まで"
-      features_title: プレミアムでできること
-      features:
-        - "習慣を%{count}個まで追加できる"
-        - AIが、目標を小さな段階に分けてくれる
-        - AIが、1週間をやさしくふりかえる
-        - 広告が表示されない
-      free_note: "無料のままでも、習慣は%{count}つまで使えます。"
+      recommended: おすすめ
       plans:
         monthly:
           name: 月額プラン
@@ -952,6 +963,7 @@ ja:
           name: 年額プラン
           price: "%{yen}円/年"
           note: "月額より年%{saving}円お得"
+          per_month: "1か月あたり%{yen}円"
       buy: このプランで始める
       restore: 購入を復元する
       preparing: 購入の受付は準備中です。

@@ -8,5 +8,8 @@ class PremiumPlan
   # 年額を選ぶと、月額を12回払うより安くなる分
   YEARLY_SAVING_YEN = ALL["monthly"][:yen] * 12 - ALL["yearly"][:yen]
 
+  # 年額を、1か月あたりにならした金額
+  YEARLY_PER_MONTH_YEN = ALL["yearly"][:yen] / 12
+
   def self.key_for(product_id) = ALL.find { |_, plan| plan[:product_id] == product_id }&.first
 end

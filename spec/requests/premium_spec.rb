@@ -23,6 +23,18 @@ RSpec.describe "プレミアム", type: :request do
     expect(user.reload).not_to be_premium
   end
 
+  it "無料との違いを表で見せ、年額をおすすめする" do
+    get premium_path
+    expect(response.body).to include("無料とプレミアムの違い", "3つ", "30個", "3回まで", "毎月30回", "おすすめ", "1か月あたり400円")
+    expect(response.body.index("年額プラン")).to be < response.body.index("月額プラン")
+  end
+
+  it "広告を出していない間は、比較の表に広告の行を出さない" do
+    allow(Rails.configuration.x).to receive(:ad_slots).and_return(false)
+    get premium_path
+    expect(response.body).not_to include(">広告</th>")
+  end
+
   it "無料は3つまで。プレミアムなら4つ目を作れる" do
     3.times { |i| habit(i) }
     expect(habit(3)).not_to be_persisted

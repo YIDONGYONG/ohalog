@@ -911,18 +911,29 @@ en:
       total: "I've done my tiny step on %{count} days #Ohalog"
   premiums:
     upsell: "Want to keep more than %{count}? Try Premium"
+    streak:
+      body: 7 days in a row! Is there anything else you'd like to keep up?
+      button: See Premium
+    compare:
+      title: Free vs. Premium
+      free: Free
+      premium: Premium
+      habits: Habits
+      habits_free: "%{count}"
+      habits_premium: "%{count}"
+      ai_steps: AI step splitting
+      ai_steps_free: "%{count} times"
+      ai_steps_premium: "%{count} a month"
+      insight: AI weekly review
+      ads: Ads
+      "yes": "Yes"
+      "no": "No"
     show:
       title: Premium
       lead: For when you want to do more.
       active: You're on Premium
       until: "Until %{date}"
-      features_title: What Premium gives you
-      features:
-        - "Add up to %{count} habits"
-        - AI splits your goal into small steps
-        - AI gently reviews your week
-        - No ads
-      free_note: "You can keep using %{count} habits for free."
+      recommended: Recommended
       plans:
         monthly:
           name: Monthly
@@ -931,6 +942,7 @@ en:
           name: Yearly
           price: "¥%{yen} / year"
           note: "Save ¥%{saving} a year vs. monthly"
+          per_month: "¥%{yen} per month"
       buy: Choose this plan
       restore: Restore purchase
       preparing: Purchases aren't open yet.

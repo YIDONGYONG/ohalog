@@ -1,0 +1,29 @@
+<%# 無料とプレミアムの比較。数字は実際の上限と同じ定数から出す %>
+<% rows = [
+     [ :habits, t("premiums.compare.habits_free", count: CustomRoutine::MAX_PER_USER), t("premiums.compare.habits_premium", count: CustomRoutine::PREMIUM_MAX_PER_USER) ],
+     [ :ai_steps, t("premiums.compare.ai_steps_free", count: AiStepGenerator::FREE_TRIES), t("premiums.compare.ai_steps_premium", count: AiStepGenerator::PREMIUM_PER_MONTH) ],
+     [ :insight, t("premiums.compare.no"), t("premiums.compare.yes") ]
+   ] %>
+<%# 広告を出していない間は、「無料は広告あり」と書かない %>
+<% rows << [ :ads, t("premiums.compare.yes"), t("premiums.compare.no") ] if Rails.configuration.x.ad_slots %>
+<section class="card space-y-3">
+  <table class="w-full table-fixed text-sm">
+    <caption class="eyebrow mb-3 text-left"><%= t("premiums.compare.title") %></caption>
+    <thead>
+      <tr class="text-xs text-ink-muted">
+        <td class="w-2/5"></td>
+        <th scope="col" class="pb-2 text-center font-bold"><%= t("premiums.compare.free") %></th>
+        <th scope="col" class="rounded-t-xl bg-sage-tint pt-1 pb-2 text-center font-bold text-ink"><%= t("premiums.compare.premium") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% rows.each do |key, free, premium| %>
+        <tr class="border-t border-line">
+          <th scope="row" class="py-3 pr-2 text-left font-normal leading-snug text-ink"><%= t("premiums.compare.#{key}") %></th>
+          <td class="py-3 text-center text-ink-muted"><%= free %></td>
+          <td class="bg-sage-tint py-3 text-center font-bold text-ink"><%= premium %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</section>
