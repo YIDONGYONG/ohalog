@@ -1,5 +1,5 @@
 class RoutinesController < ApplicationController
-  before_action :set_routine, only: %i[complete miss undo]
+  before_action :set_routine, only: %i[complete miss]
   before_action :evaluate_last_week, only: :index
 
   # ルーティン一覧（未作成のカテゴリも取得して開始ボタンの表示に使う）
@@ -8,6 +8,7 @@ class RoutinesController < ApplicationController
     @missing_categories = Routine.categories.keys - @routines.map(&:category)
     @today_logs = ActivityLog.where(user: current_user).completed_on(Date.current).index_by(&:activity_key)
     @custom_routines = current_user.custom_routines.in_order.includes(:habit_plan, :levels)
+    @custom_checked_ids = CustomRoutineCheck.where(custom_routine: @custom_routines, checked_on: Date.current).pluck(:custom_routine_id)
   end
 
   # 4つのコアルーティンを Level 1 から一括で開始する
@@ -28,12 +29,6 @@ class RoutinesController < ApplicationController
   def miss
     result = @routine.record_missed!
     redirect_to routines_path, notice: miss_message(result)
-  end
-
-  # 今日の記録を取り消す（押し間違えたとき）
-  def undo
-    @routine.undo_today!
-    redirect_to params[:back_to] == "home" ? root_path : routines_path(anchor: helpers.dom_id(@routine))
   end
 
   private

@@ -1,14 +1,42 @@
-<%# ホーム: 挨拶 → 今日の習慣（共通のカード） → 今日の気分 → また始める → 明日の私へ %>
+<%# ホーム: 挨拶 → 今日の習慣（自分で選んだもの） → 基本のルーティン → 今日の気分 → また始める → 明日の私へ %>
 <% home = @home %>
 <div class="page">
   <%= render "static_pages/top_vision" %>
 
   <main class="mx-auto mt-4 max-w-md space-y-4 px-4">
 
-    <% if home.habits.any? || home.started? %>
+    <% if home.habits.any? %>
       <%= render "static_pages/habits", home: home %>
-    <% else %>
+    <% elsif !home.started? %>
       <%= render "static_pages/welcome" %>
+    <% end %>
+
+    <%# 基本の4つのルーティン。始めている人にだけ、自分で選んだ習慣の下に出す %>
+    <% if home.started? %>
+    <section class="card rise overflow-hidden p-0 md:p-0">
+      <div class="space-y-4 p-6">
+        <% if home.all_done_today? %>
+          <p class="eyebrow">今日の一歩</p>
+          <p class="text-xl leading-relaxed font-bold text-ink">今日の一歩、できました。</p>
+          <p class="text-sm leading-relaxed text-ink-muted">
+            <%= home.done_labels.any? ? "#{home.done_labels.to_sentence(words_connector: '、', two_words_connector: '、', last_word_connector: '、')}の芽が、ひとつ育ちました。" : "今日はゆっくり休みましょう。それも大切な一日です。" %>
+          </p>
+        <% else %>
+          <% routine = home.step_routine %>
+          <div class="tone-<%= routine.category %> space-y-1">
+            <p class="eyebrow">今日の一歩 ・ <%= routine.category_label %></p>
+            <p class="text-xl leading-relaxed font-bold text-ink"><%= home.step_goal(routine) %></p>
+            <p class="text-sm leading-relaxed text-ink-muted">少しだけでも大丈夫。できた分が、立派な一歩です。</p>
+          </div>
+          <%= render "static_pages/goal_button", routine: routine, label: home.step_goal(routine), note: nil %>
+        <% end %>
+
+        <%# 瞑想は、休んだ日もできた日も、ここに残す %>
+        <% if (meditation = home.extra_meditation) %>
+          <%= render "static_pages/goal_button", routine: meditation, label: home.step_goal(meditation), note: home.today_note(meditation) %>
+        <% end %>
+      </div>
+    </section>
     <% end %>
 
     <%# 今日の気分（今日まだ選んでいないときだけ） %>

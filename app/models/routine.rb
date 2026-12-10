@@ -78,22 +78,6 @@ class Routine < ApplicationRecord
     record_today!(achieved: false, fully: false)
   end
 
-  # 「最小だけ」で記録した今日を、全部できたに直す
-  def upgrade_today!
-    logs.where(recorded_on: Date.current, achieved: true).update_all(completed_fully: true, updated_at: Time.current)
-  end
-
-  # 今日の記録を取り消して、まだの状態に戻す
-  def undo_today!
-    with_lock do
-      next unless recorded_today?
-
-      logs.where(recorded_on: Date.current).destroy_all
-      ActivityLog.where(user: user, activity_key: category).completed_on(Date.current).destroy_all
-      update!(last_recorded_on: logs.maximum(:recorded_on))
-    end
-  end
-
   private
 
   # 行をロックして確認から保存までを直列にする（同時リクエストで二重記録・500にならないように）

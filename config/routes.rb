@@ -37,7 +37,6 @@ Rails.application.routes.draw do
     member do
       post :complete
       post :miss
-      delete :undo
     end
   end
   # SMART の質問で目標を作る

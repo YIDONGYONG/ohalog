@@ -1,0 +1,7 @@
+<%# ルーティンへ進む緑のボタン。locals: routine, label, note（右に小さく添える状態。なければ nil） %>
+<%= link_to routines_path(anchor: dom_id(routine)), class: "goal-card" do %>
+  <span class="goal-card-icon"><%= render "routines/art", category: routine.category %></span>
+  <span class="min-w-0 flex-1 truncate text-base font-bold"><%= label %></span>
+  <% if note %><span class="flex-none text-xs opacity-80"><%= note %></span><% end %>
+  <span class="goal-card-go" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+<% end %>
