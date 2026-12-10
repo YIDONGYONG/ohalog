@@ -310,8 +310,14 @@
   }
   @media (prefers-reduced-motion: reduce) { .twinkle { display: none; } }
 
-  /* ---------- 4つ全部達成: 画面中央のお祝い（朝日が昇り、光の輪が広がる） ---------- */
-  .celebrate { @apply fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center bg-canvas/80 px-6 text-center backdrop-blur-sm; animation: celebrate-fade 4.2s ease both; }
+  /* 達成の紙ふぶき(confetti.js)をのせる層。お祝い画面より手前で、タップは通す */
+  .confetti-layer { @apply pointer-events-none fixed inset-0 z-[60] overflow-hidden; }
+
+  /* ---------- 今日のルーティンを全部達成: 画面いっぱいのお祝い ---------- */
+  .celebrate { @apply fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center overflow-hidden bg-canvas/85 px-6 text-center backdrop-blur-sm; animation: celebrate-fade 6s ease both; }
+  /* うしろで回る光の筋 */
+  .celebrate-rays { @apply pointer-events-none absolute top-1/2 left-1/2 size-[180vmax] -translate-1/2 opacity-50; background: repeating-conic-gradient(rgb(255 210 63 / 0.55) 0deg 9deg, transparent 9deg 22deg); mask-image: radial-gradient(circle, #000 0%, transparent 52%); animation: rays-spin 9s linear infinite; }
+  @keyframes rays-spin { from { rotate: 0deg; } to { rotate: 360deg; } }
   .celebrate-stage { @apply relative grid size-40 place-items-center; }
   .celebrate-sun { @apply relative size-36; animation: sun-rise 1.4s var(--ease-calm) both; }
   .celebrate-ring { @apply absolute inset-0 rounded-full border-2 border-brand opacity-0; animation: ring-out 2.2s ease-out infinite; }
@@ -320,8 +326,10 @@
   .celebrate-spark { @apply absolute left-1/2 top-1/2 size-2 -translate-1/2 rounded-full bg-brand opacity-0; animation: celebrate-spark 1.8s var(--delay, 0s) ease-out infinite; }
   .celebrate-spark-1 { @apply bg-sage; }
   .celebrate-spark-2 { @apply bg-brand-3; }
-  .celebrate-title { @apply mt-10 text-4xl font-bold tracking-tight text-ink; animation: rise 1s 0.5s var(--ease-calm) both; }
-  .celebrate-sub { @apply mt-2 text-base text-ink-muted; animation: rise 1s 0.8s var(--ease-calm) both; }
+  .celebrate-title { @apply relative mt-10 bg-clip-text text-6xl font-extrabold tracking-tight text-transparent; background-image: linear-gradient(90deg, #ff7a59, #ff5fa2, #a77bff, #4fb3ff, #4fd1a1, #ffb800, #ff7a59); background-size: 200% 100%; animation: title-pop 0.9s 0.3s cubic-bezier(0.2, 1.8, 0.4, 1) both, title-shine 1.6s linear infinite; }
+  @keyframes title-pop { from { opacity: 0; transform: scale(0.2) rotate(-8deg); } to { opacity: 1; transform: none; } }
+  @keyframes title-shine { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+  .celebrate-sub { @apply relative mt-2 text-base text-ink-muted; animation: rise 1s 0.8s var(--ease-calm) both; }
   @keyframes celebrate-fade { 0% { opacity: 0; } 8% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
   @keyframes sun-rise { from { opacity: 0; transform: translateY(48px) scale(0.6); } to { opacity: 1; transform: none; } }
   @keyframes ring-out { 0% { opacity: 0.7; transform: scale(0.7); } 100% { opacity: 0; transform: scale(2.6); } }
@@ -357,7 +365,8 @@
   @media (prefers-reduced-motion: reduce) {
     .success-fresh, .success-fresh .success-check path, .card-celebrate, .spark, .celebrate-ring, .celebrate-spark, .celebrate-sun,
     .vision-done-fresh, .vision-check-fresh .vision-check-icon, .vision-check-fresh .vision-check-mark { animation: none; }
-    .spark, .celebrate-ring, .celebrate-spark { display: none; }
+    .celebrate-title { animation: none; }
+    .spark, .celebrate-ring, .celebrate-spark, .celebrate-rays { display: none; }
   }
 
   /* ---------- ミニタイマーバッジ（進行中のタイマーをどの画面でも見せる。スマホは下部タブの上、PCは上部） ---------- */

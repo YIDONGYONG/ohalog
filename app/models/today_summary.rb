@@ -11,6 +11,8 @@ class TodaySummary
   def total = routines.size + custom_routines.size
   def done = routines.count { |routine| achieved_ids.include?(routine.id) } + custom_routines.count { |custom| checked_ids.include?(custom.id) }
   def percent = total.zero? ? 0 : done * 100 / total
+  # 今日やるものが1つ以上あって、全部できた（お祝いの演出に使う）
+  def all_done? = total.positive? && done == total
 
   # まだ手をつけていない最初の1件（なければ nil）
   def next_item

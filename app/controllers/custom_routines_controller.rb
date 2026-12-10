@@ -52,7 +52,10 @@ class CustomRoutinesController < ApplicationController
 
   # 今日の「できた」。kind=minimum は、最小の行動だけできた日（それ以外は全部できた）
   def check
+    was_checked = @custom_routine.checked_on?
     @custom_routine.check!(kind: params[:kind] == "minimum" ? "minimum" : "full")
+    # この1回で今日の分が全部そろったら、次の画面で大きく祝う
+    flash[:fresh_all_done] = true if !was_checked && TodaySummary.new(current_user).all_done?
     # 次の画面で、この習慣にだけ達成の演出を出す
     flash[:fresh_custom_routine_id] = @custom_routine.id
     redirect_to return_path, status: :see_other, notice: t("custom_routines.flash.checked")

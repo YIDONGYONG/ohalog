@@ -1,5 +1,6 @@
-<%# 4つすべて達成したときの、画面中央のお祝い演出。花火ではなく「朝日が昇る」やさしい動き。タップか数秒で消える %>
-<div class="celebrate" data-controller="celebration" data-action="click->celebration#close" role="status">
+<%# 今日のルーティンを全部達成したときの、画面いっぱいのお祝い（花火と紙ふぶきは celebration_controller.js）。タップか数秒で消える %>
+<div class="celebrate" data-controller="celebration" data-action="click->celebration#close" role="status" data-turbo-temporary>
+  <span class="celebrate-rays" aria-hidden="true"></span>
   <div class="celebrate-stage" aria-hidden="true">
     <% 3.times do |i| %><span class="celebrate-ring celebrate-ring-<%= i + 1 %>"></span><% end %>
     <svg viewBox="0 0 120 120" class="celebrate-sun">

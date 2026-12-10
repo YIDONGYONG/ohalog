@@ -20,6 +20,14 @@ RSpec.describe CategoryBadge do
     expect(progress("exercise")).to have_attributes(count: 0, latest: nil, next_milestone: 1, percent: 0)
   end
 
+  it "追加した習慣は、4カテゴリの下に名前で並び、できた回数を数える" do
+    habit = user.custom_routines.create!(name: "水を飲む", icon: "water")
+    6.times { |i| habit.check!(Date.current - i) }
+    list = described_class.for(user)
+    expect(list.map(&:label)).to eq [ "運動", "瞑想", "読書", "1日の計画", "水を飲む" ]
+    expect(list.last).to have_attributes(count: 6, latest: 5, next_milestone: 10)
+  end
+
   it "はじめての1回でバッジ、次は5回" do
     achieve("meditation", 1)
     expect(progress("meditation")).to have_attributes(latest: 1, next_milestone: 5, earned_count: 1)

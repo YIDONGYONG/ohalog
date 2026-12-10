@@ -21,7 +21,7 @@ class ActivityLogsController < ApplicationController
       end
     end
 
-    @all_cleared = @fresh && current_user.cleared_all_today?
+    @all_cleared = @fresh && TodaySummary.new(current_user).all_done?
     render_streams(status: status)
   end
 

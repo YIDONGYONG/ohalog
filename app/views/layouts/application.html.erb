@@ -35,5 +35,6 @@
     <%= render "shared/tabbar" if logged_in? %>
     <%= render "shared/footer" %>
     <%= render "shared/confirm_dialog" %>
+    <%= render "routines/celebration" if flash[:fresh_all_done] %>
   </body>
 </html>
