@@ -14,6 +14,7 @@
     <h2 id="today-habit-title" class="text-2xl leading-snug font-extrabold text-ink [overflow-wrap:anywhere]"><%= habit.todays_text %></h2>
     <% details = [ (t("home.step", step: steps.current, max: steps.max) if steps.available?), (deadline_text(habit.deadline_on) if habit.deadline_on) ].compact %>
     <% if details.any? %><p class="text-xs text-ink-muted"><%= details.join(" ・ ") %></p><% end %>
+    <% if steps.more_steps? && !steps.ready_for_next? %><p class="text-xs font-bold text-sage-deep"><%= t("home.remaining", count: steps.remaining_for_next) %></p><% end %>
     <% if habit.habit_plan %><%= link_to t("habit_plans.view"), habit_plan_path(habit.habit_plan), class: "block py-1 text-xs font-bold text-sage-deep underline" %><% end %>
   </div>
 
@@ -24,6 +25,10 @@
       <p class="text-base font-bold"><%= t("custom_routines.done") %></p>
       <%= render "shared/success_burst" if fresh %>
     </div>
+    <% if habit.checks.find_by(checked_on: Date.current)&.minimum? %>
+      <p class="text-center text-xs text-ink-muted"><%= t("habit_records.done.minimum") %></p>
+      <%= button_to t("habit_records.upgrade"), check_custom_routine_path(habit, kind: "full", back_to: "home"), class: "btn btn-secondary w-full", form: { class: "contents" } %>
+    <% end %>
     <% if steps.ready_for_next? %>
       <p class="text-center text-xs text-sage-deep"><%= habit.goal_preset? ? t("goals.ready", step: steps.texts[steps.current]) : t("custom_routines.ready_note", count: steps.checks_count) %></p>
       <%= button_to t("custom_routines.next_step"), step_custom_routine_path(habit, direction: "next", from: steps.current, back_to: "home"), method: :patch, class: "btn btn-secondary w-full", form: { class: "contents" } %>
@@ -37,5 +42,13 @@
     </div>
   <% else %>
     <%= button_to t("custom_routines.check"), check_custom_routine_path(habit, back_to: "home"), class: "btn btn-primary btn-lg w-full", form: { class: "contents" } %>
+  <% end %>
+
+  <% unless checked %>
+    <%# 忙しい日の逃げ道。これも「できた」になる。SMART の目標は、自分で書いた最小の行動を添える %>
+    <div class="space-y-1 text-center">
+      <%= button_to t("habit_records.minimum"), check_custom_routine_path(habit, kind: "minimum", back_to: "home"), class: "btn btn-secondary w-full", form: { class: "contents" } %>
+      <p class="text-xs text-ink-muted [overflow-wrap:anywhere]"><%= steps.own_levels? ? t("habit_levels.minimum", action: habit.levels[steps.current - 1].minimum_action) : t("home.minimum_hint") %></p>
+    </div>
   <% end %>
 </section>

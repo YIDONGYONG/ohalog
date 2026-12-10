@@ -24,7 +24,8 @@
   <% if timer_seconds %>
     <%= render "routines/ring_timer", activity_key: custom_routine.timer_key, label: custom_routine.name, anchor: dom_id(custom_routine),
                                       url: check_custom_routine_path(custom_routine), seconds: timer_seconds, pauseable: true %>
-    <div class="col-span-3 mt-1 justify-self-end">
+    <div class="col-span-3 mt-2 flex items-center justify-between gap-2">
+      <%= button_to t("habit_records.minimum"), check_custom_routine_path(custom_routine, kind: "minimum"), method: :post, class: "btn btn-secondary !py-2 text-xs", form: { class: "min-w-0" } %>
       <%= link_to t("custom_routines.edit"), edit_custom_routine_path(custom_routine), class: "routine-row-link grid place-items-center" %>
     </div>
   <% else %>
@@ -38,7 +39,7 @@
       <div class="success w-full justify-center !gap-1.5 !px-2 !py-1.5 <%= "success-fresh" if fresh %>" role="status">
         <svg viewBox="0 0 24 24" class="success-check size-5 flex-none" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>
         <p class="text-xs font-bold"><%= t("custom_routines.done") %></p>
-        <% if custom_routine.habit_plan && custom_routine.checks.find_by(checked_on: Date.current)&.minimum? %><p class="text-[11px]"><%= t("habit_records.minimum_badge") %></p><% end %>
+        <% if custom_routine.checks.find_by(checked_on: Date.current)&.minimum? %><p class="text-[11px]"><%= t("habit_records.minimum_badge") %></p><% end %>
         <%= render "shared/success_burst" if fresh %>
       </div>
     <% elsif !custom_routine.active_on? %>
@@ -47,10 +48,8 @@
     <% else %>
       <div class="flex gap-2">
         <%= button_to t("custom_routines.check"), check_custom_routine_path(custom_routine), method: :post, class: "btn btn-primary w-full !py-2 text-xs", form: { class: "min-w-0 flex-1" } %>
-        <%# SMART の目標は、忙しい日の「最小だけ」も押せる %>
-        <% if custom_routine.habit_plan && steps.own_levels? %>
-          <%= button_to t("habit_records.minimum_short"), check_custom_routine_path(custom_routine, kind: "minimum"), method: :post, class: "btn btn-secondary w-full !py-2 text-xs", form: { class: "min-w-0 flex-1" } %>
-        <% end %>
+        <%# 忙しい日は「最小だけ」でもできたになる %>
+        <%= button_to t("habit_records.minimum_short"), check_custom_routine_path(custom_routine, kind: "minimum"), method: :post, class: "btn btn-secondary w-full !py-2 text-xs", form: { class: "min-w-0 flex-1" } %>
       </div>
     <% end %>
   </div>
@@ -61,6 +60,10 @@
   <% end %>
   <% if checked %>
     <%= button_to t("custom_routines.undo"), uncheck_custom_routine_path(custom_routine), method: :delete, class: "routine-row-link", form: { class: "col-span-3 mt-1 justify-self-center" } %>
+  <% end %>
+
+  <% if steps.more_steps? && !steps.ready_for_next? %>
+    <p class="col-span-3 mt-2 text-center text-[11px] text-sage-deep"><%= t("home.remaining", count: steps.remaining_for_next) %></p>
   <% end %>
 
   <%# 十分できたら、次の一歩をそっと勧める（押すかどうかは本人しだい。勝手には上がらない） %>

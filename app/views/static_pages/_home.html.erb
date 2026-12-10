@@ -1,8 +1,7 @@
 <%# ホーム: 挨拶 → 今日の習慣（自分で選んだもの） → 基本のルーティン → 今日の気分 → また始める → 明日の私へ %>
 <% home = @home %>
 <div class="page">
-  <%# 習慣がある人には写真の部分を小さくして、今日やることをすぐ見せる %>
-  <%= render "static_pages/top_vision", compact: home.habits.any? %>
+  <%= render "static_pages/top_vision" %>
 
   <main class="mx-auto mt-4 max-w-md space-y-4 px-4">
 

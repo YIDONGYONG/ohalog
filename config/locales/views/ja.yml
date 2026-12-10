@@ -585,9 +585,9 @@ ja:
       great: とてもいい
 
   top_vision:
-    slogan_small: 続けたい習慣を
-    slogan_big: ひとつだけ
-    button: 習慣をひとつ選ぶ
+    slogan_small: 小さな目標を
+    slogan_big: 設定しましょう
+    button: 目標設定する
 
   home:
     today_habit: 今日の習慣
@@ -599,6 +599,8 @@ ja:
     all_done_note: よくがんばりました。また明日。
     rest_day: 今日はお休みの日です
     rest_day_note: ゆっくり過ごしてください。
+    remaining: "あと%{count}回できたら、次の段階に挑戦できます"
+    minimum_hint: 忙しい日は、少しだけでも大丈夫です
 
   attendance:
     check_in: 今日の出席をする（これまで%{count}日）

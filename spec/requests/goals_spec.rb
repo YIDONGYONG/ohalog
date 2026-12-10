@@ -8,7 +8,7 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
   def start(habit, extra = {}) = post(goal_path, params: { habit: habit }.merge(extra))
   def routine = user.custom_routines.sole
 
-  it "ホームの「習慣をひとつ選ぶ」から、人気の習慣の一覧が開く" do
+  it "ホームの「目標設定する」から、人気の習慣の一覧が開く" do
     get root_path
     expect(response.body).to include(%(href="#{new_goal_path}"))
     get new_goal_path
@@ -91,16 +91,40 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     expect(response.body).to include("Success!", %(data-timer-clear-activity-key-value="custom-#{routine.id}"))
   end
 
-  it "1回できたら次の段階を勧める。押すと10分になり、同じ日に続けては勧めない" do
+  # 今日までの n 日分を「できた」にする（始めた日もその分さかのぼる）
+  def done_days(count, kind: "full")
+    routine.update_columns(step_started_on: Date.current - count)
+    count.times { |i| routine.check!(Date.current - i, kind: kind) }
+  end
+
+  it "あと何回かを見せて、5回できるまでは勧めない" do
     start("muscle_goal")
-    expect(routine.steps.ready_for_next?).to be false
-    routine.check!
+    get routines_path
+    expect(response.body).to include("あと5回できたら")
+
+    done_days(4)
+    expect(routine.steps).to have_attributes(remaining_for_next: 1, ready_for_next?: false)
+    get routines_path
+    expect(response.body).to include("あと1回できたら")
+    expect(response.body).not_to include("次の一歩へ進む")
+  end
+
+  it "5回できたら次の段階を勧める。押すと10分になり、回数は数え直し" do
+    start("muscle_goal")
+    done_days(5)
     get routines_path
     expect(response.body).to include("次は「筋トレ 10分」に挑戦できます")
+    expect(response.body).not_to include("回できたら、次の段階")
 
     patch step_custom_routine_path(routine, direction: "next", from: 1)
     expect(routine.reload.timer_seconds).to eq 600
-    expect(routine.steps.ready_for_next?).to be false
+    expect(routine.steps.remaining_for_next).to eq 5
+  end
+
+  it "「最小だけ」の日は、次の段階への回数に数えない" do
+    start("muscle_goal")
+    done_days(5, kind: "minimum")
+    expect(routine.steps.remaining_for_next).to eq 5
   end
 
   it "ホームに今日やることが出る" do

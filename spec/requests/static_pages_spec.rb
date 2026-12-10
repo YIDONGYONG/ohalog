@@ -14,7 +14,7 @@ RSpec.describe "StaticPages", type: :request do
 
     it "まだ何もない人には、習慣を選ぶボタンだけを見せる" do
       get root_path
-      expect(response.body).to include("続けたい習慣を", "ひとつだけ", "習慣をひとつ選ぶ")
+      expect(response.body).to include("小さな目標を", "設定しましょう", "目標設定する")
       expect(response.body).not_to include("レベル1からスタート", 'id="today_habit"')
     end
 
@@ -49,7 +49,7 @@ RSpec.describe "ホームの内容", type: :request do
   it "写真の目標カードを出し、集計や庭のカードは出さない" do
     post guest_login_path
     get root_path
-    expect(response.body).to include("top_goal", "続けたい習慣を", "習慣をひとつ選ぶ", 'href="/goal/new"')
+    expect(response.body).to include("top_goal", "小さな目標を", "設定しましょう", "目標設定する", 'href="/goal/new"')
     expect(response.body).not_to include("最優先の目標")
     expect(response.body).not_to include("朝の庭", "今日までの歩み", "これまでに迎えた朝", "小さな証拠")
   end

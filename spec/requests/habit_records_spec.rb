@@ -78,11 +78,11 @@ RSpec.describe "SMART目標の今日の記録", type: :request do
     expect(response.body).to include("（最小）")
   end
 
-  it "ふつうの自分のルーティンには「最小だけ」を出さない" do
+  it "ふつうの自分のルーティンでも「最小だけ」を押せる" do
     routine.destroy
     user.custom_routines.create!(name: "水を飲む", icon: "water")
     get routines_path
-    expect(response.body).not_to include("最小だけ")
+    expect(response.body).to include("最小だけ")
   end
 
   it "ホームに今日やることが出て、目標の画面を開ける。記録すると「できました」" do

@@ -25,16 +25,20 @@ class HabitSteps
   def current_text = texts[current - 1]
   def can_go_back? = available? && current > 1
 
-  # この段階を始めてから「できた」を何回押したか
-  def checks_count = @routine.checks.where(checked_on: (@routine.step_started_on || @routine.created_at.to_date)..).count
+  # この段階を始めてから、全部できた回数（「最小だけ」の日は続けた記録にはなるが、次へ進む回数には数えない）。
+  # 段階を上げた日の記録は前の段階のものなので、目標設定の習慣では段階の番号でも絞る
+  def checks_count
+    done = @routine.checks.where(kind: "full", checked_on: (@routine.step_started_on || @routine.created_at.to_date)..)
+    done = done.where(level_number: current) if @routine.goal_preset?
+    done.count
+  end
+
+  # まだ上の段階があるか / 次を勧めるまで、あと何回か
+  def more_steps? = available? && current < max
+  def remaining_for_next = [ UP_AFTER_CHECKS - checks_count, 0 ].max
 
   # 十分できたので、次の一歩を勧める（上げるかどうかは本人が決める。勝手には上がらない）
-  # 目標設定の習慣は、いまの段階で1回できたら勧める。段階を上げた日の記録は前の段階のものなので、続けては上がらない
-  def ready_for_next?
-    return false unless available? && current < max
-
-    @routine.goal_preset? ? @routine.checks.where(level_number: current).exists? : checks_count >= UP_AFTER_CHECKS
-  end
+  def ready_for_next? = more_steps? && remaining_for_next.zero?
 
   # 段階を1つ上げる("next") / 戻す("back")。知らない向きや範囲外なら何もしない。戻しても責めない（記録は消えない）
   # from はボタンを表示したときの段階。いまと違えば、そのボタンはもう反映済みなので何もしない（二重に送られても1段階）

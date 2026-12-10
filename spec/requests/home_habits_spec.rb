@@ -19,7 +19,7 @@ RSpec.describe "ホームは自分で選んだ習慣が主役", type: :request d
     follow_redirect!
     expect(focus_title).to eq "いつもより30分長く寝る"
     expect(page.at_css("#today_habit").text).to include("今日の習慣", "寝る前", "ステップ 2 / 6", "Start")
-    expect(response.body).not_to include("はじめての方へ", "習慣をひとつ選ぶ")
+    expect(response.body).not_to include("はじめての方へ")
   end
 
   it "いつやるかは決めなくてもよい。知らない値は無視する" do
@@ -36,16 +36,47 @@ RSpec.describe "ホームは自分で選んだ習慣が主役", type: :request d
     expect(page.at_css('[aria-labelledby="other-habits-title"]').text).to include("早く寝る")
   end
 
-  it "ホームで押すとホームに戻り、Success と次の段階のボタンが出る。開き直すと次の習慣になる" do
+  it "ホームで押すとホームに戻り、Success が出る。開き直すと次の習慣になる" do
     start("lib_sleep")
     start("lib_early_bed")
     post check_custom_routine_path(habit("lib_sleep"), back_to: "home")
     expect(response).to redirect_to(root_path)
     follow_redirect!
-    expect(page.at_css("#today_habit").text).to include("Success!", "次の一歩へ進む")
+    expect(page.at_css("#today_habit").text).to include("Success!", "あと4回できたら")
+    expect(page.at_css("#today_habit").text).not_to include("次の一歩へ進む")
 
     get root_path
     expect(focus_title).to eq "寝る時間のアラームを設定する"
+  end
+
+  it "5回目ができたら、ホームに次の段階のボタンが出る" do
+    start("lib_sleep")
+    habit("lib_sleep").update_columns(step_started_on: Date.current - 4)
+    4.times { |i| habit("lib_sleep").check!(Date.current - i - 1) }
+    post check_custom_routine_path(habit("lib_sleep"), back_to: "home")
+    follow_redirect!
+    expect(page.at_css("#today_habit").text).to include("次の一歩へ進む")
+  end
+
+  it "どの習慣にも「最小だけできた」がある。押すとできたになり、あとで全部に直せる" do
+    start("lib_sleep")
+    get root_path
+    expect(page.at_css("#today_habit").text).to include("最小だけできた", "少しだけでも大丈夫")
+
+    post check_custom_routine_path(habit("lib_sleep"), kind: "minimum", back_to: "home")
+    follow_redirect!
+    expect(page.at_css("#today_habit").text).to include("Success!", "最小の行動ができました", "全部もできた")
+
+    post check_custom_routine_path(habit("lib_sleep"), kind: "full", back_to: "home")
+    expect(habit("lib_sleep").checks.sole.kind).to eq "full"
+  end
+
+  it "タイマーの習慣も「最小だけできた」で終われる" do
+    start("lib_study")
+    get root_path
+    expect(page.at_css("#today_habit").text).to include("最小だけできた")
+    get routines_path
+    expect(response.body).to include("最小だけできた")
   end
 
   it "全部できたら、できたことを伝える" do
