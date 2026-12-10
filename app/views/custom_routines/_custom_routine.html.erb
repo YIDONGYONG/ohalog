@@ -1,7 +1,8 @@
 <%# 自分のルーティン1件の行。基本の4つと同じ配置: [アイコン] [名前] [輪] の下に、[ボタン(2列ぶん)] [右端のリンク]。locals: custom_routine, checked(今日できたか) %>
 <% steps = custom_routine.steps %>
-<% sub = [ (t("custom_routines.minutes_label", count: custom_routine.minutes) if custom_routine.minutes && !steps.available?),
-           (t("custom_routines.times_of_day.#{custom_routine.time_of_day}") unless custom_routine.time_of_day == "anytime"),
+<% sub = [ (t("tiny_goals.cues.#{custom_routine.cue}") if custom_routine.cue),
+           (t("custom_routines.minutes_label", count: custom_routine.minutes) if custom_routine.minutes && !steps.available?),
+           (t("custom_routines.times_of_day.#{custom_routine.time_of_day}") unless custom_routine.time_of_day == "anytime" || custom_routine.cue),
            (custom_routine.weekdays.map { |wday| t("custom_routines.weekday_names")[wday] }.join("・") unless custom_routine.every_day?) ].compact %>
 <section id="<%= dom_id(custom_routine) %>" class="routine-row tone-planning">
   <span class="routine-row-icon [&>svg]:size-6"><%= render "custom_routines/icon", icon: custom_routine.icon %></span>

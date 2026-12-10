@@ -30,3 +30,6 @@ application.register("share", ShareController)
 
 import ScrollRevealController from "./scroll_reveal_controller"
 application.register("scroll-reveal", ScrollRevealController)
+
+import TinyGoalController from "./tiny_goal_controller"
+application.register("tiny-goal", TinyGoalController)

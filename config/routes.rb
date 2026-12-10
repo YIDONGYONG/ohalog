@@ -39,6 +39,8 @@ Rails.application.routes.draw do
       post :miss
     end
   end
+  # 質問3つの目標設定
+  resource :tiny_goal, only: %i[new create]
   # 出席（ホーム右上の稲妻）
   resource :attendance, only: :create
   # 今日の気分

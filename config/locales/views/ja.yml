@@ -536,3 +536,47 @@ ja:
   attendance:
     check_in: 今日の出席をする（これまで%{count}日）
     done: 今日は出席しました（これまで%{count}日）
+
+  tiny_goals:
+    title: 小さな目標をつくる
+    lead: 3つ答えるだけ。いちばん疲れた日でもできるくらい、小さくします。
+    q_habit: どんな習慣をつくりたいですか？
+    q_step: いちばん小さな一歩は？
+    q_cue: いつやりますか？
+    step_placeholder: 例）スクワットを1回する
+    step_hint: 上の例を押すか、自分の言葉で書いてください（20文字まで）。
+    sentence: "%{cue}、%{step}"
+    submit: この一歩をはじめる
+    detail: くわしい目標を書く（期限や数値）
+    created: 「%{sentence}」をはじめます
+    habits:
+      exercise:
+        label: 運動
+        steps: [スクワットを1回する, 背伸びを1回する, 靴を玄関に出す]
+      reading:
+        label: 読書
+        steps: [本を開く, 1ページだけ読む, 本を枕元に置く]
+      meditation:
+        label: 瞑想
+        steps: [深呼吸を1回する, 目を閉じて10秒, 1分だけ静かに座る]
+      writing:
+        label: 日記
+        steps: [ノートを開く, 日付だけ書く, 1行だけ書く]
+      water:
+        label: 水を飲む
+        steps: [コップに水を注ぐ, 水をひと口飲む, 水を1杯飲む]
+      other:
+        label: その他
+        steps: []
+    cues:
+      wake: 起きたらすぐ
+      teeth: 歯みがきの後
+      coffee: コーヒーの後
+      bed: 寝る前
+
+  activemodel:
+    attributes:
+      tiny_goal:
+        habit: 習慣
+        step: 小さな一歩
+        cue: やるタイミング

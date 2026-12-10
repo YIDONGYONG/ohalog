@@ -1,0 +1,61 @@
+<%# 質問3つの目標設定。ひと目で終わる長さにして、くわしい目標は別の画面に任せる %>
+<% chip = "grid min-h-11 place-items-center rounded-2xl border-2 border-transparent bg-surface-muted px-3 py-2 text-center text-sm font-bold text-ink-muted peer-checked:border-brand peer-checked:bg-amber-soft peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40" %>
+<div class="page">
+  <%= render "shared/hero", title: t("tiny_goals.title"), compact: true %>
+  <main class="page-body page-body-tight max-w-md space-y-4">
+    <p class="px-2 text-sm leading-relaxed text-ink-muted"><%= t("tiny_goals.lead") %></p>
+
+    <%= form_with model: @tiny_goal, url: tiny_goal_path, scope: :tiny_goal, class: "space-y-4", html: { novalidate: true }, data: { controller: "tiny-goal", tiny_goal_template_value: t("tiny_goals.sentence", cue: "%cue", step: "%step") } do |form| %>
+      <% if @tiny_goal.errors.any? %>
+        <div class="field-error space-y-1" role="alert">
+          <% @tiny_goal.errors.full_messages.each do |message| %><p><%= message %></p><% end %>
+        </div>
+      <% end %>
+
+      <fieldset class="card space-y-3">
+        <legend class="sr-only"><%= t("tiny_goals.q_habit") %></legend>
+        <p class="font-bold text-ink" aria-hidden="true"><span class="mr-1.5 text-sage-deep">1</span><%= t("tiny_goals.q_habit") %></p>
+        <div class="grid grid-cols-3 gap-2">
+          <% TinyGoal::HABITS.each_key do |key| %>
+            <label class="cursor-pointer">
+              <%= form.radio_button :habit, key, class: "peer sr-only", data: { action: "tiny-goal#chooseHabit" } %>
+              <span class="<%= chip %>"><%= t("tiny_goals.habits.#{key}.label") %></span>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+
+      <section class="card space-y-3">
+        <label for="tiny_goal_step" class="block font-bold text-ink"><span class="mr-1.5 text-sage-deep" aria-hidden="true">2</span><%= t("tiny_goals.q_step") %></label>
+        <% TinyGoal::HABITS.each_key do |key| %>
+          <div class="flex flex-wrap gap-2 <%= "hidden" unless key == @tiny_goal.habit %>" data-tiny-goal-target="examples" data-habit="<%= key %>">
+            <% t("tiny_goals.habits.#{key}.steps").each do |example| %>
+              <button type="button" class="cursor-pointer rounded-full border-0 bg-surface-muted px-3.5 py-2.5 text-sm font-bold text-ink-body active:scale-95" data-action="tiny-goal#useExample"><%= example %></button>
+            <% end %>
+          </div>
+        <% end %>
+        <%= form.text_field :step, maxlength: CustomRoutine::NAME_MAX, placeholder: t("tiny_goals.step_placeholder"), class: "field-input", data: { tiny_goal_target: "step", action: "input->tiny-goal#preview" } %>
+        <p class="text-xs leading-relaxed text-ink-muted"><%= t("tiny_goals.step_hint") %></p>
+      </section>
+
+      <fieldset class="card space-y-3">
+        <legend class="sr-only"><%= t("tiny_goals.q_cue") %></legend>
+        <p class="font-bold text-ink" aria-hidden="true"><span class="mr-1.5 text-sage-deep">3</span><%= t("tiny_goals.q_cue") %></p>
+        <div class="grid grid-cols-2 gap-2">
+          <% TinyGoal::CUES.each_key do |key| %>
+            <label class="cursor-pointer">
+              <%= form.radio_button :cue, key, class: "peer sr-only", data: { action: "tiny-goal#preview", tiny_goal_target: "cue", label: t("tiny_goals.cues.#{key}") } %>
+              <span class="<%= chip %>"><%= t("tiny_goals.cues.#{key}") %></span>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+
+      <p class="hidden rounded-3xl bg-sage-tint px-5 py-4 text-center text-lg leading-relaxed font-bold text-ink [overflow-wrap:anywhere]" aria-live="polite" data-tiny-goal-target="sentence"></p>
+
+      <%= form.submit t("tiny_goals.submit"), class: "btn btn-primary btn-lg w-full" %>
+    <% end %>
+
+    <p class="text-center text-sm"><%= link_to t("tiny_goals.detail"), new_vision_path, class: "topnav-link" %></p>
+  </main>
+</div>

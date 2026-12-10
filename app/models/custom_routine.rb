@@ -33,6 +33,7 @@ class CustomRoutine < ApplicationRecord
   validates :minutes, numericality: { only_integer: true, in: MINUTES_RANGE }, allow_nil: true
   validates :time_of_day, inclusion: { in: TIMES_OF_DAY }
   validates :preset_key, inclusion: { in: PRESETS.keys }, allow_nil: true
+  validates :cue, inclusion: { in: ->(_) { TinyGoal::CUES.keys } }, allow_nil: true
   validate :step_within_range
   validates :weekdays, presence: true
   validate :weekdays_in_range

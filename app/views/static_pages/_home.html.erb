@@ -45,6 +45,19 @@
         <% if (meditation = home.extra_meditation) %>
           <%= render "static_pages/goal_button", routine: meditation, label: home.step_goal(meditation), note: home.today_note(meditation) %>
         <% end %>
+
+        <%# 自分で決めた小さな一歩（きっかけと一緒に見せる） %>
+        <% home.tiny_routines.each do |tiny| %>
+          <%= link_to routines_path(anchor: dom_id(tiny)), class: "goal-card" do %>
+            <span class="goal-card-icon"><%= render "custom_routines/icon", icon: tiny.icon %></span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-xs opacity-80"><%= t("tiny_goals.cues.#{tiny.cue}") %></span>
+              <span class="block text-base leading-snug font-bold text-balance [overflow-wrap:anywhere]"><%= tiny.name %></span>
+            </span>
+            <% if tiny.checked_on? %><span class="flex-none text-xs opacity-80">できました</span><% end %>
+            <span class="goal-card-go" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <% end %>
+        <% end %>
       </div>
     </section>
 
