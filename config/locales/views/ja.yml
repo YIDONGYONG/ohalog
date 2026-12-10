@@ -530,7 +530,8 @@ ja:
       great: とてもいい
 
   top_vision:
-    slogan: SMART目標を設定しましょう
+    slogan_small: SMART目標を
+    slogan_big: 設定しましょう
     button: 目標設定する
 
   attendance:
