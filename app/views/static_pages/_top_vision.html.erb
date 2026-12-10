@@ -1,4 +1,4 @@
-<%# ホームの最初のカード: 風景の上に、いちばん大事な目標を重ねる。locals: home(HomePresenter)。カード全体が目標への入口 %>
+<%# ホームの最初のカード: 朝焼けの写真の上に、いちばん大事な目標を重ねる。locals: home(HomePresenter)。カード全体が目標への入口 %>
 <% vision = home.top_vision %>
 <% if vision %>
   <% eyebrow = vision.top_priority? ? "★ 最優先の目標" : "いちばん近い目標" %>
@@ -14,7 +14,8 @@
 <% end %>
 <section id="top_vision" class="rise">
   <%= link_to path, class: "relative block aspect-[3/2] overflow-hidden rounded-3xl text-white no-underline shadow-card" do %>
-    <%= render "static_pages/lake_scene" %>
+    <%= image_tag "top_goal.jpg", alt: "", class: "absolute inset-0 size-full object-cover" %>
+    <span class="absolute inset-x-0 top-0 block px-4 pt-5 text-center text-lg font-bold tracking-wide text-white/65 [text-shadow:0_1px_6px_rgb(0_0_0/0.45)]"><%= t("top_vision.slogan") %></span>
     <span class="absolute inset-x-0 bottom-0 block bg-[#0d1b26]/65 px-5 py-3">
       <span class="block text-xs font-bold text-white/85"><%= eyebrow %></span>
       <h2 class="line-clamp-2 text-xl leading-snug font-bold text-white [overflow-wrap:anywhere]"><%= title %></h2>

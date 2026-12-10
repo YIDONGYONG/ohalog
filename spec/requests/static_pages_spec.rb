@@ -14,7 +14,7 @@ RSpec.describe "StaticPages", type: :request do
 
     it "offers a start button before any routine exists" do
       get root_path
-      expect(response.body).to include("レベル1からスタート").and include("これまでに迎えた朝")
+      expect(response.body).to include("レベル1からスタート", "SMARTな目標を設定しましょう")
     end
 
     it "shows a single step with one start button, then the finished state" do
@@ -37,12 +37,12 @@ RSpec.describe "Health check", type: :request do
   end
 end
 
-RSpec.describe "ホームの今日までの歩み", type: :request do
-  it "迎えた朝・今週のクリア日・レベル・バッジの数を表示する" do
+RSpec.describe "ホームの内容", type: :request do
+  it "写真の目標カードを出し、集計や庭のカードは出さない" do
     post guest_login_path
     get root_path
-    expect(response.body).to include("今日までの歩み").and include("迎えた朝").and include("今週のクリア日")
-    expect(response.body).to include("レベル").and include("バッジ")
+    expect(response.body).to include("top_goal", "SMARTな目標を設定しましょう")
+    expect(response.body).not_to include("朝の庭", "今日までの歩み", "これまでに迎えた朝", "小さな証拠")
   end
 end
 
