@@ -1,0 +1,23 @@
+<%# 今日の全体の状況: 左に一言と次へ進むボタン、右に達成の割合の輪。記録のたびに Turbo Stream で差し替える。locals: summary %>
+<div id="routine_summary">
+  <% if summary.total.positive? %>
+    <section class="mb-4 flex items-center gap-4 rounded-3xl bg-brand p-5 text-white shadow-card" aria-label="<%= t("today_summary.label") %>">
+      <div class="min-w-0 flex-1 space-y-3">
+        <p class="text-base leading-relaxed font-bold text-balance"><%= t("today_summary.message.#{summary.state}") %></p>
+        <p class="text-xs text-white/80"><%= t("today_summary.count", done: summary.done, total: summary.total) %></p>
+        <% if summary.next_item %>
+          <a href="#<%= dom_id(summary.next_item) %>" class="inline-block rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-brand no-underline" data-turbo="false"><%= t("today_summary.next") %></a>
+        <% end %>
+      </div>
+      <div class="relative size-24 flex-none">
+        <svg viewBox="0 0 120 120" class="size-full -rotate-90" aria-hidden="true">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#fff" stroke-width="12" opacity="0.22"/>
+          <% if summary.percent.positive? %>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="<%= summary.percent %> 100"/>
+          <% end %>
+        </svg>
+        <span class="absolute inset-0 grid place-items-center text-lg font-extrabold tabular-nums"><%= summary.percent %>%</span>
+      </div>
+    </section>
+  <% end %>
+</div>

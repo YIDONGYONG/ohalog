@@ -489,3 +489,14 @@ ja:
     earned_label: "%{number}回のバッジ（獲得済み）"
     locked_label: "%{number}回のバッジ（まだ）"
     note: はじめての1回と、5回ごとに100回までもらえます。タップすると全部見られます。
+
+  today_summary:
+    label: 今日の全体の状況
+    count: "%{total}個のうち%{done}個できました"
+    next: 次の一歩へ
+    message:
+      start: 今日は、ひとつから始めてみましょう。
+      going: いい調子です。次の一歩も、少しだけ。
+      almost: あと少しで、今日の分が全部そろいます。
+      complete: 今日の分は、全部できました。おつかれさまでした。
+      rested: 今日はここまで。休むことも、大切な一歩です。
