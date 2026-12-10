@@ -19,7 +19,7 @@
 
   <fieldset>
     <legend class="field-label"><%= t("custom_routines.form.icon") %></legend>
-    <div class="grid grid-cols-7 gap-1.5">
+    <div class="grid grid-cols-8 gap-1">
       <% CustomRoutine::ICONS.each do |icon| %>
         <label class="cursor-pointer">
           <%= form.radio_button :icon, icon, class: "peer sr-only" %>
