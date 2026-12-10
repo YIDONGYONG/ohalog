@@ -21,6 +21,6 @@ class TinyGoalsController < ApplicationController
   def ensure_room
     return if current_user.custom_routines.count < CustomRoutine::MAX_PER_USER
 
-    redirect_to routines_path, alert: t("custom_routines.flash.limit", count: CustomRoutine::MAX_PER_USER)
+    redirect_to new_goal_path, alert: t("custom_routines.flash.limit", count: CustomRoutine::MAX_PER_USER)
   end
 end

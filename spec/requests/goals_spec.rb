@@ -217,10 +217,15 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("追加済み")
 
+    # ルーティン画面には移らず、この画面で知らせる
     get new_goal_path(habit: "reading_goal")
-    expect(response).to redirect_to(routines_path)
+    expect(response).to redirect_to(new_goal_path)
+    follow_redirect!
+    expect(response.body).to include("3つまでです")
     start("reading_goal")
-    expect(response).to redirect_to(routines_path)
+    expect(response).to redirect_to(new_goal_path)
+    get new_custom_routine_path
+    expect(response).to redirect_to(new_goal_path)
     expect(user.custom_routines.count).to eq 3
   end
 end

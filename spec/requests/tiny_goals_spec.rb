@@ -53,6 +53,6 @@ RSpec.describe "質問3つの目標設定", type: :request do
   it "上限まで作っていたら、入力の前に知らせる" do
     CustomRoutine::MAX_PER_USER.times { |i| user.custom_routines.create!(name: "習慣#{i}", icon: "leaf") }
     get new_tiny_goal_path
-    expect(response).to redirect_to(routines_path)
+    expect(response).to redirect_to(new_goal_path)
   end
 end

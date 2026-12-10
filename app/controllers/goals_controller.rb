@@ -50,6 +50,7 @@ class GoalsController < ApplicationController
   def full? = current_user.custom_routines.count >= CustomRoutine::MAX_PER_USER
 
   def redirect_full
-    redirect_to routines_path, alert: t("custom_routines.flash.limit", count: CustomRoutine::MAX_PER_USER)
+    # ルーティン画面へは移さず、新しい習慣の画面にとどまって知らせる
+    redirect_to new_goal_path, alert: t("custom_routines.flash.limit", count: CustomRoutine::MAX_PER_USER)
   end
 end

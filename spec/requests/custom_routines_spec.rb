@@ -36,9 +36,9 @@ RSpec.describe "自分のルーティン", type: :request do
     # 上限に達したら追加の入口を出さない（案内文は表示しない）
     expect(response.body).not_to include("＋ 自分のルーティンを追加")
     expect(response.body).not_to include("つまでです")
-    # 下部の「＋」から開こうとしたときだけ、理由を知らせて一覧へ戻す
+    # 「＋」から開こうとしたときだけ、新しい習慣の画面で理由を知らせる
     get new_custom_routine_path
-    expect(response).to redirect_to(routines_path)
+    expect(response).to redirect_to(new_goal_path)
     expect(flash[:alert]).to include("つまでです")
   end
 
