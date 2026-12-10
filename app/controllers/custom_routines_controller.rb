@@ -32,6 +32,9 @@ class CustomRoutinesController < ApplicationController
 
   def destroy
     @custom_routine.destroy
+    # 一覧の × から消すときは、画面の位置が上に戻らないように、その行だけを取り除く
+    return render turbo_stream: removal_streams if params[:in_place] && request.format.turbo_stream?
+
     redirect_to routines_path, status: :see_other, notice: t("custom_routines.flash.destroyed")
   end
 
@@ -62,6 +65,13 @@ class CustomRoutinesController < ApplicationController
   end
 
   private
+
+  # 消した行を取り除き、今日の達成の割合と「n / 3」を合わせる
+  def removal_streams
+    [ turbo_stream.remove(@custom_routine),
+      turbo_stream.replace("routine_summary", partial: "routines/summary", locals: { summary: TodaySummary.new(current_user) }),
+      turbo_stream.update("custom_routines_count", "#{current_user.custom_routines.count} / #{CustomRoutine::MAX_PER_USER}") ]
+  end
 
   # ホームや目標の画面から押したときは同じ画面に、それ以外はルーティン一覧のその行に戻る
   def return_path

@@ -27,7 +27,7 @@
     <section class="mt-6 space-y-3" aria-labelledby="custom-routines-title">
       <div class="flex items-baseline justify-between px-1">
         <h2 id="custom-routines-title" class="eyebrow"><%= t("custom_routines.title") %></h2>
-        <span class="text-xs text-ink-muted"><%= @custom_routines.size %> / <%= CustomRoutine::MAX_PER_USER %></span>
+        <span id="custom_routines_count" class="text-xs text-ink-muted"><%= @custom_routines.size %> / <%= CustomRoutine::MAX_PER_USER %></span>
       </div>
       <div class="space-y-3">
         <% @custom_routines.each do |custom_routine| %>

@@ -5,7 +5,7 @@
 <% timer_seconds = custom_routine.timer_seconds if !checked && custom_routine.active_on? %>
 <section id="<%= dom_id(custom_routine) %>" class="routine-row tone-planning relative !pt-8">
   <%# 右上の × で削除。押し間違えても消えないよう、一度たずねる。見た目は小さく、押せる範囲は広めにする %>
-  <%= button_to custom_routine_path(custom_routine), method: :delete,
+  <%= button_to custom_routine_path(custom_routine, in_place: 1), method: :delete,
                 form: { class: "absolute top-1 right-1", data: { turbo_confirm: t("custom_routines.remove_confirm", name: custom_routine.name) } },
                 class: "group grid size-9 cursor-pointer place-items-center border-0 bg-transparent p-0",
                 aria: { label: t("custom_routines.remove", name: custom_routine.name) } do %>
