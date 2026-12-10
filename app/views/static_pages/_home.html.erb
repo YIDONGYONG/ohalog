@@ -46,6 +46,13 @@
             <span class="min-w-0 flex-1 text-sm"><span class="block text-xs opacity-80">今日の一歩を始める</span><span class="block truncate text-base font-bold"><%= home.step_goal(routine) %></span></span>
             <span class="goal-card-go" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <% end %>
+          <% if (meditation = home.extra_meditation) %>
+            <%= link_to routines_path(anchor: dom_id(meditation)), class: "goal-card" do %>
+              <span class="goal-card-icon"><%= render "routines/icon", category: meditation.category %></span>
+              <span class="min-w-0 flex-1 text-sm"><span class="block text-xs opacity-80">瞑想も始める</span><span class="block truncate text-base font-bold"><%= home.step_goal(meditation) %></span></span>
+              <span class="goal-card-go" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <% end %>
+          <% end %>
         <% end %>
       </div>
     </section>

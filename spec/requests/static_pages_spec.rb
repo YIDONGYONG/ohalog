@@ -22,7 +22,13 @@ RSpec.describe "StaticPages", type: :request do
       get root_path
       expect(response.body).to include("今日の一歩を始める").and include("玄関の前に10秒立つ")
 
-      user.routines.each { |r| r.record_achieved! }
+      expect(response.body).to include("瞑想も始める")
+
+      user.routines.find_by(category: :meditation).record_achieved!
+      get root_path
+      expect(response.body).not_to include("瞑想も始める")
+
+      user.routines.reject(&:meditation?).each { |r| r.record_achieved! }
       get root_path
       expect(response.body).to include("今日の一歩、できました")
       expect(response.body).not_to include("今日の一歩を始める")
