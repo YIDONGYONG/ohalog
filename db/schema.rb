@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_110000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -65,6 +65,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_110000) do
     t.integer "step", default: 1, null: false
     t.date "step_started_on"
     t.index ["user_id"], name: "index_custom_routines_on_user_id"
+  end
+
+  create_table "mood_checks", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.date "checked_on", null: false
+    t.integer "feeling", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "checked_on"], name: "index_mood_checks_on_user_id_and_checked_on", unique: true
+    t.index ["user_id"], name: "index_mood_checks_on_user_id"
   end
 
   create_table "progress_logs", force: :cascade do |t|
@@ -175,6 +185,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_110000) do
   add_foreign_key "coach_messages", "users"
   add_foreign_key "custom_routine_checks", "custom_routines"
   add_foreign_key "custom_routines", "users"
+  add_foreign_key "mood_checks", "users"
   add_foreign_key "progress_logs", "smart_goals"
   add_foreign_key "push_subscriptions", "users"
   add_foreign_key "routine_logs", "routines"

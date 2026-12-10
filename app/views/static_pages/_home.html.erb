@@ -11,6 +11,9 @@
     <%# いちばん大事な目標（最優先に選んだもの。なければ達成予定日が近いもの）を、最初に見せる %>
     <%= render "static_pages/top_vision", home: home %>
 
+    <%# 今日の気分 %>
+    <%= render "mood_checks/card", check: current_user.mood_checks.find_by(checked_on: Date.current) %>
+
     <%# 今日のひとこと（AIコーチ）。始めている人にだけ、後から読み込んで表示する（読み込み中は小さな枠） %>
     <% if home.started? && !current_user.guest? %>
       <%= turbo_frame_tag "coach", src: coach_path, loading: :lazy do %>

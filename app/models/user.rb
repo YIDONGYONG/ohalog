@@ -11,6 +11,7 @@ class User < ApplicationRecord
   has_many :push_subscriptions, dependent: :destroy
   has_many :coach_messages, dependent: :destroy
   has_many :smart_goals, dependent: :destroy
+  has_many :mood_checks, dependent: :destroy
   validates :level, inclusion: { in: 1..Routine::MAX_LEVEL }
   validates :rest_tickets, numericality: { greater_than_or_equal_to: 0 }
 

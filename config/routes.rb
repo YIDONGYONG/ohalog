@@ -39,6 +39,8 @@ Rails.application.routes.draw do
       post :miss
     end
   end
+  # 今日の気分
+  resource :mood_check, only: :create
   # プロフィール（ログアウトはここから）
   resource :profile, only: :show
   # 朝の通知: 起きる時間の設定(update)・端末の登録/解除・外部の定期実行からの呼び出し(create)
