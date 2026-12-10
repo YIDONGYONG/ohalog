@@ -1,6 +1,8 @@
 # プレミアム（有料プラン）の案内と、Google Play で購入した結果の受け取り
 class PremiumsController < ApplicationController
   STATUSES = { ok: :created, invalid: :unprocessable_entity, taken: :conflict }.freeze
+  # 受け付けるたびに Google へ問い合わせるので、くり返し送れないようにする
+  rate_limit to: 10, within: 3.minutes, only: :create, with: -> { head :too_many_requests }
 
   def show; end
 

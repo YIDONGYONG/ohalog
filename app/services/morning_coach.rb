@@ -2,7 +2,7 @@
 #
 # 外部（Claude API）に送るのは、名前もメールも目標の文章も含まない「数字だけの状況」。
 # 自由な文章を送らないので、入力の悪用（プロンプトインジェクション）の余地もない。
-# 1人1日1回だけ作って保存し、ゲストには AI を使わせない（費用の保護）。
+# 1人1日1回（言語ごと）だけ作って保存し、ゲストには AI を使わせない（費用の保護）。
 class MorningCoach
   # 全ユーザー合計の、1日あたりのAI呼び出しの上限（想定外の費用を防ぐ）
   DAILY_AI_LIMIT = 300
@@ -29,17 +29,19 @@ class MorningCoach
 
   # 今日のメッセージ（保存済みならそれを、なければ作って保存して返す）
   def message_for(user)
-    CoachMessage.find_by(user: user, for_date: @today) || create_for(user)
+    saved(user) || create_for(user)
   end
 
   private
 
+  def saved(user) = CoachMessage.find_by(user: user, for_date: @today, locale: I18n.locale.to_s)
+
   def create_for(user)
     situation = situation_for(user)
     text = ai_text(user, situation)
-    CoachMessage.create!(user: user, for_date: @today, body: text || fallback_text(situation), source: text ? "ai" : "fallback")
+    CoachMessage.create!(user: user, for_date: @today, locale: I18n.locale.to_s, body: text || fallback_text(situation), source: text ? "ai" : "fallback")
   rescue ActiveRecord::RecordNotUnique
-    CoachMessage.find_by!(user: user, for_date: @today) # 同時に2回開かれても、1件にそろえる
+    saved(user) || raise # 同時に2回開かれても、1件にそろえる
   end
 
   def ai_text(user, situation)

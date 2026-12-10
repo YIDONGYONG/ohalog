@@ -45,19 +45,26 @@ export default class extends Controller {
   // 機種変更や、購入のあとに通信が切れた場合
   async restore() {
     if (!this.service) return
-    for (const purchase of await this.service.listPurchases()) {
-      if (await this.register(purchase.purchaseToken)) return window.location.reload()
-    }
+    try {
+      for (const purchase of await this.service.listPurchases()) {
+        if (await this.register(purchase.purchaseToken)) return window.location.reload()
+      }
+    } catch (_error) { /* 下の案内を出す */ }
     this.fail()
   }
 
+  // 通信できなかったときも false を返し、支払いの画面を閉じて案内を出せるようにする
   async register(purchaseToken) {
     const token = document.querySelector('meta[name="csrf-token"]')?.content
-    const response = await fetch(PREMIUM_PATH, {
-      method: "POST", credentials: "same-origin", body: JSON.stringify({ purchase_token: purchaseToken }),
-      headers: { "Content-Type": "application/json", "X-CSRF-Token": token || "" }
-    })
-    return response.ok
+    try {
+      const response = await fetch(PREMIUM_PATH, {
+        method: "POST", credentials: "same-origin", body: JSON.stringify({ purchase_token: purchaseToken }),
+        headers: { "Content-Type": "application/json", "X-CSRF-Token": token || "" }
+      })
+      return response.ok
+    } catch (_error) {
+      return false
+    }
   }
 
   fail() {

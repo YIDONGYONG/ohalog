@@ -28,6 +28,19 @@ RSpec.describe "先週のふりかえり", type: :request do
       expect(client).to have_received(:complete).once
     end
 
+    it "言語を切り替えたら、その言語で書き直し、元の言語の分も残す" do
+      habit.check!(last_monday)
+      allow(client).to receive(:complete).and_return("日本語のふりかえり", "An English review")
+      get weekly_insight_path
+      patch locale_path(locale: "en")
+      get weekly_insight_path
+      expect(response.body).to include("An English review")
+      patch locale_path(locale: "ja")
+      get weekly_insight_path
+      expect(response.body).to include("日本語のふりかえり")
+      expect(client).to have_received(:complete).twice
+    end
+
     it "AIに、名前やメールを送らない" do
       habit.check!(last_monday)
       get weekly_insight_path

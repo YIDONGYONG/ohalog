@@ -51,6 +51,29 @@ RSpec.describe "AIで段階に分ける", type: :request do
     expect(response.body).to include("プレミアムで、もっと使う")
   end
 
+  it "失敗のくり返しは、1日の回数で止める（費用の保護）" do
+    allow(client).to receive(:complete).and_return(nil)
+    (AiStepGenerator::ATTEMPTS_PER_DAY + 3).times { generate }
+    expect(client).to have_received(:complete).exactly(AiStepGenerator::ATTEMPTS_PER_DAY).times
+  end
+
+  it "通信の例外が起きても、使った回数に数えない" do
+    allow(client).to receive(:complete).and_raise(IOError)
+    expect { AiStepGenerator.new(user, client: client).call(habit) }.to raise_error(IOError)
+    expect(AiStepGenerator.new(user, client: client).remaining).to eq 3
+  end
+
+  it "作っている途中の分も数えるので、同時に押しても無料の回数を超えない" do
+    generator = AiStepGenerator.new(user, client: client)
+    left_while_running = nil
+    allow(client).to receive(:complete) do
+      left_while_running = generator.remaining
+      { steps: steps }.to_json
+    end
+    generator.call(habit)
+    expect(left_while_running).to eq 2
+  end
+
   it "プレミアムなら、4回目も使える" do
     user.update!(premium_until: 1.month.from_now)
     4.times { generate }

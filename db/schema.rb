@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_235000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_235500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -56,7 +56,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_235000) do
     t.string "source", default: "ai", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["user_id", "for_date"], name: "index_coach_messages_on_user_id_and_for_date", unique: true
+    t.string "locale", default: "ja", null: false
+    t.index ["user_id", "for_date", "locale"], name: "index_coach_messages_on_user_id_and_for_date_and_locale", unique: true
     t.index ["user_id"], name: "index_coach_messages_on_user_id"
   end
 
@@ -249,7 +250,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_235000) do
     t.text "body", null: false
     t.string "source", null: false
     t.datetime "created_at", null: false
-    t.index ["user_id", "week_start"], name: "index_weekly_insights_on_user_id_and_week_start", unique: true
+    t.string "locale", default: "ja", null: false
+    t.index ["user_id", "week_start", "locale"], name: "index_weekly_insights_on_user_id_and_week_start_and_locale", unique: true
     t.index ["user_id"], name: "index_weekly_insights_on_user_id"
   end
 

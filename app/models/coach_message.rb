@@ -5,7 +5,7 @@ class CoachMessage < ApplicationRecord
 
   validates :for_date, :body, presence: true
   validates :source, inclusion: { in: SOURCES }
-  validates :for_date, uniqueness: { scope: :user_id }
+  validates :for_date, uniqueness: { scope: %i[user_id locale] }
 
   def ai? = source == "ai"
 end

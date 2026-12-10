@@ -101,6 +101,24 @@ RSpec.describe "英語の画面", type: :request do
     expect(response.body).to include('<html lang="en">')
   end
 
+  it "今日のひとことは、切り替えた言語で出す" do
+    post guest_login_path, headers: ENGLISH # 名前などのサンプルも英語で作る
+    patch locale_path(locale: "ja")
+    get coach_path
+    expect(response.body).to match(JAPANESE)
+
+    patch locale_path(locale: "en")
+    get coach_path
+    expect_english
+  end
+
+  it "ホーム画面に追加するときの名前と説明も、ブラウザの言語になる" do
+    get pwa_manifest_path, headers: ENGLISH
+    expect(JSON.parse(response.body)).to include("name" => "Ohalog", "lang" => "en")
+    get pwa_manifest_path
+    expect(JSON.parse(response.body)).to include("name" => "おはログ", "lang" => "ja")
+  end
+
   it "知らない言語は受け付けない" do
     patch locale_path(locale: "xx")
     get root_path

@@ -4,6 +4,7 @@
 class AiStepGenerator
   FREE_TRIES = 3           # 無料の人が、試せる回数（通算）
   PREMIUM_PER_MONTH = 30   # プレミアムの人が、1か月に使える回数
+  ATTEMPTS_PER_DAY = 10    # 1人が1日に試せる回数（失敗も数える。くり返し押して費用がかさむのを防ぐ）
   DAILY_LIMIT = 200        # 全ユーザー合計の、1日の上限（想定外の費用を防ぐ）
   MAX_TOKENS = 2000
   TIMEOUT_SECONDS = 20
@@ -54,21 +55,46 @@ class AiStepGenerator
   # :ok / :failed / :limit / :unavailable
   def call(routine)
     return :unavailable unless available?
-    return :limit if remaining.zero? || AiRequest.steps.where(created_at: @now.beginning_of_day..).count >= DAILY_LIMIT
 
-    request = @user.ai_requests.create!(kind: "steps", created_at: @now)
-    levels = parse(ask(routine.name))
-    return :failed unless levels
+    request = reserve
+    return :limit unless request
 
-    # 途中の段階で保存に失敗しても、前の段階が残るようにする
-    RoutineLevel.transaction(requires_new: true) { RoutineLevel.replace_all!(routine, levels) }
-    request.update!(succeeded: true)
-    :ok
-  rescue ActiveRecord::RecordInvalid
-    :failed
+    saved = false
+    begin
+      saved = save_steps(routine, parse(ask(routine.name)))
+    ensure
+      # 作れなかった分は、使った回数に数えない
+      request.update!(succeeded: false) unless saved
+    end
+    saved ? :ok : :failed
   end
 
   private
+
+  # AI を呼ぶ前に、1回分を押さえる。同時に2回押されても上限を超えないように、本人の行をロックする。
+  # 呼んでいる間は「使った」ことにしておく
+  def reserve
+    @user.with_lock do
+      next if remaining.zero? || over_daily_limit?
+
+      @user.ai_requests.create!(kind: "steps", succeeded: true, created_at: @now)
+    end
+  end
+
+  def over_daily_limit?
+    today = AiRequest.steps.where(created_at: @now.beginning_of_day..)
+    today.where(user_id: @user.id).count >= ATTEMPTS_PER_DAY || today.count >= DAILY_LIMIT
+  end
+
+  # 途中の段階で保存に失敗しても、前の段階が残るようにする
+  def save_steps(routine, levels)
+    return false unless levels
+
+    RoutineLevel.transaction(requires_new: true) { RoutineLevel.replace_all!(routine, levels) }
+    true
+  rescue ActiveRecord::RecordInvalid
+    false
+  end
 
   def ask(name)
     system = format(SYSTEM_PROMPT, count: RoutineLevel::COUNT, language: LANGUAGES.fetch(I18n.locale, LANGUAGES[:ja]))

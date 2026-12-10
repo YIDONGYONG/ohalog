@@ -1,6 +1,6 @@
 # プレミアムの人向けの、先週のふりかえり。AI（使えなければ定型文）が、記録をもとに短く書く。
 # 外部（Claude API）に送るのは、習慣の名前と、できた曜日だけ（氏名・メールは送らない）。
-# 1人につき1週に1回だけ作って保存する。
+# 1人につき1週に1回（言語ごと）だけ作って保存する。
 class WeeklyInsightWriter
   MAX_CHARS = 300
   MAX_TOKENS = 600
@@ -26,18 +26,20 @@ class WeeklyInsightWriter
 
   # 先週の記録がなければ nil（書くことがない）
   def call
-    WeeklyInsight.find_by(user: @user, week_start: @week.begin) || create
+    saved || create
   end
 
   private
+
+  def saved = WeeklyInsight.find_by(user: @user, week_start: @week.begin, locale: I18n.locale.to_s)
 
   def create
     return nil if active_dates.empty?
 
     text = ai_text
-    WeeklyInsight.create!(user: @user, week_start: @week.begin, body: text || fallback_text, source: text ? "ai" : "fallback")
+    WeeklyInsight.create!(user: @user, week_start: @week.begin, locale: I18n.locale.to_s, body: text || fallback_text, source: text ? "ai" : "fallback")
   rescue ActiveRecord::RecordNotUnique
-    WeeklyInsight.find_by!(user: @user, week_start: @week.begin) # 同時に2回開かれても、1件にそろえる
+    saved || raise # 同時に2回開かれても、1件にそろえる
   end
 
   def ai_text
