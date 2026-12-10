@@ -133,9 +133,9 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     expect(response.body).to include("本を1ページ読む")
   end
 
-  describe "人気の習慣20個" do
+  describe "人気の習慣21個" do
     it "どれも6段階で、名前は上限以内。タイマーの分数の数もそろっている" do
-      expect(CustomRoutine::LIBRARY_PRESETS.size).to eq 20
+      expect(CustomRoutine::LIBRARY_PRESETS.size).to eq 21
       CustomRoutine::LIBRARY_PRESETS.each do |key, preset|
         expect(I18n.t("custom_routines.preset_steps.#{key}").size).to eq(6), key
         expect(preset[:minutes].size).to eq(6), key

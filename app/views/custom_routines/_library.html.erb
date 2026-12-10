@@ -1,4 +1,4 @@
-<%# 人気の習慣20個。押すと、始める段階と期限を決める画面へ %>
+<%# 人気の習慣21個。押すと、始める段階と期限を決める画面へ %>
 <% added = current_user.custom_routines.where(preset_key: CustomRoutine::LIBRARY_PRESETS.keys).index_by(&:preset_key) %>
 <section class="space-y-2" aria-labelledby="library-title">
   <div class="flex items-baseline justify-between gap-2 px-1">

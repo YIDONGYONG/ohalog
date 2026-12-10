@@ -33,7 +33,7 @@ class CustomRoutine < ApplicationRecord
     "reading_goal" => { icon: "pen",   minutes: [ nil, 3, 5, 8, 10, 13, 16, 20 ] },
     "water_goal"   => { icon: "water", minutes: [ nil, nil, nil, nil, nil ] }
   }.freeze
-  # 「自分で決めて作る」の上に並べる人気の習慣20個（並び順 = 順位）。どれも6段階で、形は GOAL_PRESETS と同じ
+  # 「自分で決めて作る」の上に並べる人気の習慣21個（並び順 = 順位）。どれも6段階で、形は GOAL_PRESETS と同じ
   LIBRARY_PRESETS = {
     "lib_sleep" => { icon: "bed", minutes: [ nil, nil, nil, nil, nil, nil ] },
     "lib_early_bed" => { icon: "star", minutes: [ nil, nil, nil, nil, nil, nil ] },
@@ -54,10 +54,11 @@ class CustomRoutine < ApplicationRecord
     "lib_diary" => { icon: "diary", minutes: [ nil, nil, 5, nil, nil, 5 ] },
     "lib_gratitude" => { icon: "heart", minutes: [ nil, nil, nil, nil, nil, nil ] },
     "lib_mood" => { icon: "heart", minutes: [ nil, nil, nil, nil, nil, nil ] },
-    "lib_study" => { icon: "pen", minutes: [ 5, 10, 15, 20, 30, 30 ] }
+    "lib_study" => { icon: "pen", minutes: [ 5, 10, 15, 20, 30, 30 ] },
+    "lib_cleaning" => { icon: "cleaner", minutes: [ nil, nil, nil, 5, 10, 15 ] }
   }.freeze
-  # 新しい習慣の画面で最初に見せる5つ。選びやすいように、分野（睡眠・水・食事・勉強・日記）を散らす。残りは「＋」の画面の一覧から選ぶ
-  FEATURED_LIBRARY_KEYS = %w[lib_sleep lib_water lib_meal lib_study lib_diary].freeze
+  # 新しい習慣の画面で最初に見せる6つ。選びやすいように、分野（睡眠・水・食事・勉強・日記・掃除）を散らす。残りは「＋」の画面の一覧から選ぶ
+  FEATURED_LIBRARY_KEYS = %w[lib_sleep lib_water lib_meal lib_study lib_diary lib_cleaning].freeze
   # 段階を選んで始められる習慣すべて
   STAGED_PRESETS = GOAL_PRESETS.merge(LIBRARY_PRESETS).freeze
   # 期限の欄にはじめから入れておく日数
