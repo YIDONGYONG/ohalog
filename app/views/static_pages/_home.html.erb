@@ -38,18 +38,12 @@
             <p class="text-xl leading-relaxed font-bold text-ink"><%= home.step_goal(routine) %></p>
             <p class="text-sm leading-relaxed text-ink-muted">少しだけでも大丈夫。できた分が、立派な一歩です。</p>
           </div>
-          <%= link_to routines_path(anchor: dom_id(routine)), class: "goal-card" do %>
-            <span class="goal-card-icon"><%= render "routines/icon", category: routine.category %></span>
-            <span class="min-w-0 flex-1 truncate text-base font-bold"><%= home.step_goal(routine) %></span>
-            <span class="goal-card-go" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          <% end %>
-          <% if (meditation = home.extra_meditation) %>
-            <%= link_to routines_path(anchor: dom_id(meditation)), class: "goal-card" do %>
-              <span class="goal-card-icon"><%= render "routines/icon", category: meditation.category %></span>
-              <span class="min-w-0 flex-1 truncate text-base font-bold"><%= home.step_goal(meditation) %></span>
-              <span class="goal-card-go" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            <% end %>
-          <% end %>
+          <%= render "static_pages/goal_button", routine: routine, label: home.step_goal(routine), note: nil %>
+        <% end %>
+
+        <%# 瞑想は、休んだ日もできた日も、ここに残す %>
+        <% if (meditation = home.extra_meditation) %>
+          <%= render "static_pages/goal_button", routine: meditation, label: home.step_goal(meditation), note: home.today_note(meditation) %>
         <% end %>
       </div>
     </section>

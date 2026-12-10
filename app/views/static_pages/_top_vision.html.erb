@@ -13,10 +13,10 @@
   </header>
 
   <div class="relative flex flex-1 flex-col items-center justify-center gap-6 px-5 py-6 text-center">
-    <%# 左上の挨拶と同じ組み方（小さく細い1行 ＋ 大きく太い1行） %>
-    <h2 class="[text-shadow:0_1px_6px_rgb(0_0_0/0.5)]">
-      <span class="block text-sm font-normal text-white/90"><%= t("top_vision.slogan_small") %></span>
-      <span class="block text-2xl leading-tight font-extrabold tracking-tight text-white"><%= t("top_vision.slogan_big") %></span>
+    <%# 2行とも同じ大きさ・同じ色 %>
+    <h2 class="text-2xl leading-snug font-extrabold tracking-tight text-white [text-shadow:0_1px_6px_rgb(0_0_0/0.5)]">
+      <span class="block"><%= t("top_vision.slogan_small") %></span>
+      <span class="block"><%= t("top_vision.slogan_big") %></span>
     </h2>
     <%= link_to t("top_vision.button"), new_vision_path, class: "flex min-h-11 items-center rounded-full bg-white px-8 text-base font-bold text-ink no-underline shadow-card transition active:scale-95" %>
   </div>

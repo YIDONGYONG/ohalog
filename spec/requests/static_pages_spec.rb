@@ -24,14 +24,15 @@ RSpec.describe "StaticPages", type: :request do
 
       expect(response.body.scan('class="goal-card"').size).to eq 2
 
-      user.routines.find_by(category: :meditation).record_achieved!
+      user.routines.find_by(category: :meditation).record_missed!
       get root_path
-      expect(response.body.scan('class="goal-card"').size).to eq 1
+      expect(response.body.scan('class="goal-card"').size).to eq 2
+      expect(response.body).to include("今日はお休み")
 
       user.routines.reject(&:meditation?).each { |r| r.record_achieved! }
       get root_path
       expect(response.body).to include("今日の一歩、できました")
-      expect(response.body).not_to include("goal-card")
+      expect(response.body.scan('class="goal-card"').size).to eq 1 # 瞑想だけ残る
     end
   end
 end

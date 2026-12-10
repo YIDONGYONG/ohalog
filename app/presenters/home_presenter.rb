@@ -44,8 +44,18 @@ class HomePresenter
   def started? = routines.any?
   def pending_routines = routines.reject(&:recorded_today?)
   def step_routine = pending_routines.first
-  # 今日の一歩の下に並べる瞑想。もう記録した日や、瞑想そのものが今日の一歩のときは出さない
-  def extra_meditation = pending_routines.drop(1).find(&:meditation?)
+  # 今日の一歩の下に並べる瞑想。休んだ日もできた日も出す（瞑想そのものが今日の一歩のときだけ出さない）
+  def extra_meditation
+    meditation = routines.find(&:meditation?)
+    meditation unless meditation == step_routine
+  end
+
+  # 今日もう記録したルーティンに添える状態。まだなら nil
+  def today_note(routine)
+    return unless routine.recorded_today?
+
+    achieved_today_ids.include?(routine.id) ? "できました" : "今日はお休み"
+  end
   def all_done_today? = started? && pending_routines.empty?
 
   def step_goal(routine = step_routine)
