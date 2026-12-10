@@ -39,6 +39,7 @@ RSpec.describe "ルーティン画面の全体の状況", type: :request do
   it "一覧の上に表示し、記録すると差し替える" do
     get routines_path
     expect(response.body).to include('id="routine_summary"', "次の一歩へ")
+    expect(response.body).not_to include("今日は休む")
     post activity_logs_path, params: { activity_log: { activity_key: "planning" } }, as: :turbo_stream
     expect(response.body).to include('target="routine_summary"', "25%")
   end

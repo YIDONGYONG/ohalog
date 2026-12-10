@@ -125,7 +125,6 @@ ja:
     level_short: "レベル %{level} / %{max}"
     done_today: 今日できました
     check: できた
-    rest: 今日は休む
   custom_routines:
     add_label: ルーティンを追加
     move_up: 1つ上へ

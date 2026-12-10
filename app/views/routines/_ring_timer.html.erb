@@ -21,7 +21,7 @@
   <%# 残り時間。読み上げは「はじまり」と「完了」のときだけ(残り時間そのものは読み上げない) %>
   <span class="col-start-1 row-start-2 mt-3 justify-self-center text-sm font-extrabold text-ink tabular-nums" data-ring-timer-target="remaining"><%= seconds < 60 ? seconds : format("%d:%02d", seconds / 60, seconds % 60) %></span>
 
-  <div class="col-start-2 row-start-2 mt-3 flex w-full gap-1.5 whitespace-nowrap [&>button]:!px-2 [&>button]:!py-2 [&>button]:text-xs">
+  <div class="col-span-2 col-start-2 row-start-2 mt-3 flex w-full gap-1.5 whitespace-nowrap [&>button]:!px-2 [&>button]:!py-2 [&>button]:text-xs">
     <button type="button" class="btn btn-primary w-full" data-ring-timer-target="startButton" data-action="ring-timer#start">はじめる</button>
     <% if pauseable %>
       <button type="button" class="btn btn-secondary hidden w-full" data-ring-timer-target="pauseButton" data-action="ring-timer#togglePause">一時停止</button>
