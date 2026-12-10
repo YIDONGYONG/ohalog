@@ -8,7 +8,7 @@
     <div class="flex items-center gap-6">
       <% if logged_in? %>
         <%= link_to t("nav.home"), root_path, class: ["topnav-link", ("topnav-link-active" if current_page?(root_path))] %>
-        <%= link_to t("nav.goals"), visions_path, class: ["topnav-link", ("topnav-link-active" if controller_name == "visions")] %>
+        <%= link_to t("nav.goals"), new_goal_path, class: ["topnav-link", ("topnav-link-active" if %w[goals visions smart_goals].include?(controller_name))] %>
         <%= link_to t("nav.routines"), routines_path, class: ["topnav-link", ("topnav-link-active" if controller_name == "routines")] %>
         <%= link_to current_user_name, profile_path, class: ["topnav-link", ("topnav-link-active" if controller_name == "profiles")] %>
         <%# DELETE を JS なしでも送れるよう button_to を使う %>

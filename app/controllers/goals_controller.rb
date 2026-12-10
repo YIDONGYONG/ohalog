@@ -1,11 +1,10 @@
-# 目標設定: 人気の習慣から1つ選び、期限を決めて始める。ホームの「目標設定する」から開く
+# 目標設定: 人気の習慣から1つ選び、期限を決めて始める。下部タブの「目標」と、ホームの「目標設定する」から開く
 class GoalsController < ApplicationController
-  before_action :ensure_room
-
-  # ?habit= がなければ一覧、あれば期限を決める画面
+  # ?habit= がなければ一覧、あれば期限を決める画面。一覧は「目標」タブなので、上限でもいつでも開ける
   def new
     @key = params[:habit].to_s
     return unless CustomRoutine::GOAL_PRESETS.key?(@key)
+    return redirect_full if full?
 
     @routine = build_routine(@key)
     render :deadline
@@ -19,6 +18,8 @@ class GoalsController < ApplicationController
     if (existing = current_user.custom_routines.find_by(preset_key: @key))
       return redirect_to routines_path(anchor: helpers.dom_id(existing))
     end
+
+    return redirect_full if full?
 
     @routine = build_routine(@key)
     @routine.deadline_on = params[:deadline_on].presence unless params[:skip_deadline]
@@ -35,10 +36,10 @@ class GoalsController < ApplicationController
     current_user.custom_routines.build(name: t("goals.habits.#{key}"), preset_key: key, icon: CustomRoutine::GOAL_PRESETS[key][:icon])
   end
 
-  # 自分のルーティンには上限があるので、選ばせる前に知らせる
-  def ensure_room
-    return if current_user.custom_routines.count < CustomRoutine::MAX_PER_USER
+  # 自分のルーティンには上限があるので、期限を入力させる前に知らせる
+  def full? = current_user.custom_routines.count >= CustomRoutine::MAX_PER_USER
 
+  def redirect_full
     redirect_to routines_path, alert: t("custom_routines.flash.limit", count: CustomRoutine::MAX_PER_USER)
   end
 end

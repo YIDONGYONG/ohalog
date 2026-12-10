@@ -109,9 +109,22 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     expect(response.body).to include("本を1ページ読む")
   end
 
-  it "上限まで作ったら、選ぶ前に知らせる" do
+  it "下部の「目標」タブから開く" do
+    get routines_path
+    tab = Nokogiri::HTML(response.body).css("nav.tabbar a").find { |a| a.text.strip == "目標" }
+    expect(tab["href"]).to eq new_goal_path
+  end
+
+  it "上限まで作っても一覧は開ける。新しく選ぶと知らせる" do
     %w[muscle_goal stretch_goal water_goal].each { |key| start(key) }
     get new_goal_path
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("追加済み")
+
+    get new_goal_path(habit: "reading_goal")
     expect(response).to redirect_to(routines_path)
+    start("reading_goal")
+    expect(response).to redirect_to(routines_path)
+    expect(user.custom_routines.count).to eq 3
   end
 end
