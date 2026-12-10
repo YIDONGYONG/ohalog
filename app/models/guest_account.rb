@@ -25,7 +25,9 @@ class GuestAccount
 
     User.transaction do
       RoutineLog.where(routine_id: Routine.where(user_id: ids)).delete_all
-      [ Routine, ActivityLog, WeeklyReview, Vision ].each { |model| model.where(user_id: ids).delete_all }
+      CustomRoutineCheck.where(custom_routine_id: CustomRoutine.where(user_id: ids)).delete_all
+      # users を参照するテーブルは、すべてここに並べる（漏れると外部キー違反で、ゲストログイン全体が失敗する）
+      [ Routine, ActivityLog, WeeklyReview, Vision, CustomRoutine, CoachMessage, PushSubscription ].each { |model| model.where(user_id: ids).delete_all }
       User.where(id: ids, guest: true).delete_all
     end
   end
