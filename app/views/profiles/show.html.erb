@@ -2,17 +2,9 @@
 <div class="page">
   <main class="mx-auto max-w-md space-y-4 px-4 pt-6">
     <h1 class="sr-only">プロフィール</h1>
-    <%# 今年の1月〜12月。横に動かして選ぶと、その月の月間レポートを開く。これからの月は押せない %>
+    <%# 月を押すと、その月の月間レポートを開く %>
     <% this_month = Date.current.beginning_of_month %>
-    <nav class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]" aria-label="月の切り替え" data-controller="center-selected">
-      <% (1..12).each do |number| %>
-        <% month = Date.new(this_month.year, number, 1) %>
-        <div class="w-[4.25rem] flex-none" <%= "data-center-selected-target=selected".html_safe if month == this_month %>>
-          <%= render "shared/month_card", month: month, selected: month == this_month, compact: true,
-                                          url: (monthly_report_path(month: month.strftime("%Y-%m")) if month <= this_month) %>
-        </div>
-      <% end %>
-    </nav>
+    <%= render "shared/month_strip", selected: this_month, from: this_month.beginning_of_year %>
 
     <% if current_user.guest? %>
       <p class="px-2 text-sm leading-relaxed text-ink-muted"><%= t(".guest_note") %></p>

@@ -1,11 +1,7 @@
 # 月間の振り返り。?month=YYYY-MM で月を切り替える
 class MonthlyReportsController < ApplicationController
-  # 月のカードを、選んでいる月の前後に何枚並べるか
-  MONTHS_EACH_SIDE = 2
-
   def show
     @report = MonthlyReport.new(current_user, month: requested_month)
-    @months = (-MONTHS_EACH_SIDE..MONTHS_EACH_SIDE).map { |offset| @report.month_start >> offset }
   end
 
   private

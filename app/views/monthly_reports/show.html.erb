@@ -2,17 +2,14 @@
 <% report = @report %>
 <% weekdays = t(".weekdays") %>
 <div class="page">
+  <%# 月の切り替え。プロフィールと同じ場所（いちばん上）に置く %>
+  <div class="mx-auto max-w-md px-4 pt-6">
+    <%= render "shared/month_strip", selected: report.month_start, from: @selectable.begin %>
+  </div>
   <%= render "shared/hero", title: t(".title"), compact: true %>
 
   <main class="page-body page-body-tight max-w-md space-y-4">
-    <%# 月の切り替え: 選んでいる月を真ん中に、前後2か月のカードを並べる。未来と、選べない昔の月は押せない %>
     <h2 class="sr-only"><%= l(report.month_start, format: t(".month_format")) %></h2>
-    <nav class="grid grid-cols-5 gap-2" aria-label="月の切り替え">
-      <% @months.each do |month| %>
-        <%= render "shared/month_card", month: month, selected: month == report.month_start,
-                                        url: (monthly_report_path(month: month.strftime("%Y-%m")) if @selectable.cover?(month)) %>
-      <% end %>
-    </nav>
 
     <% if report.empty? %>
       <section class="card card-amber"><p class="leading-relaxed text-ink"><%= t(".empty") %></p></section>
