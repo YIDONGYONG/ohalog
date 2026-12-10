@@ -597,8 +597,10 @@ ja:
     timer: "タイマー %{duration}"
     others: ほかの習慣
     done: できました
-    all_done: 今日の習慣、できました
-    all_done_note: よくがんばりました。また明日。
+    proverbs:
+      - 継続は力なり
+      - 千里の道も一歩から
+      - 塵も積もれば山となる
     rest_day: 今日はお休みの日です
     rest_day_note: ゆっくり過ごしてください。
     remaining: "あと%{count}回できたら、次の段階に挑戦できます"

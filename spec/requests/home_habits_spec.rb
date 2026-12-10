@@ -82,7 +82,9 @@ RSpec.describe "ホームは自分で選んだ習慣が主役", type: :request d
     start("lib_sleep")
     habit("lib_sleep").check!
     get root_path
-    expect(response.body).to include("今日の習慣、できました")
+    expect(I18n.t("home.proverbs")).to eq %w[継続は力なり 千里の道も一歩から 塵も積もれば山となる]
+    expect(I18n.t("home.proverbs").count { |proverb| response.body.include?(proverb) }).to eq 1
+    expect(response.body).not_to include("今日の習慣、できました", "よくがんばりました。また明日。")
     expect(page.at_css("#today_habit")).to be_nil
   end
 

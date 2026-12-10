@@ -2,11 +2,16 @@
 <% focus = home.focus_habit(flash[:fresh_custom_routine_id]) %>
 <% if focus %>
   <%= render "static_pages/today_habit", habit: focus %>
+<% elsif home.todays_habits.any? %>
+  <%# 全部できた日は、続けることのことわざを毎回ランダムにひとつ %>
+  <section class="card rise text-center">
+    <p class="py-2 text-xl font-bold text-ink"><%= t("home.proverbs").sample %></p>
+  </section>
 <% else %>
   <section class="card rise space-y-1 text-center">
     <p class="eyebrow"><%= t("home.today_habit") %></p>
-    <p class="text-xl font-bold text-ink"><%= t(home.todays_habits.any? ? "home.all_done" : "home.rest_day") %></p>
-    <p class="text-sm text-ink-muted"><%= t(home.todays_habits.any? ? "home.all_done_note" : "home.rest_day_note") %></p>
+    <p class="text-xl font-bold text-ink"><%= t("home.rest_day") %></p>
+    <p class="text-sm text-ink-muted"><%= t("home.rest_day_note") %></p>
   </section>
 <% end %>
 
