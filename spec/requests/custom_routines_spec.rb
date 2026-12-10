@@ -221,6 +221,22 @@ RSpec.describe "習慣の段階（ステップ）", type: :request do
     expect(routine.reload.step).to eq 5
   end
 
+  it "同じ画面のボタンが2回送られても、1段階しか動かない" do
+    routine = create_walk
+    2.times { patch step_custom_routine_path(routine, direction: "next", from: 1) }
+    expect(routine.reload.step).to eq 2
+
+    2.times { patch step_custom_routine_path(routine, direction: "back", from: 2) }
+    expect(routine.reload.step).to eq 1
+  end
+
+  it "段階のボタンは、表示したときの段階を一緒に送る" do
+    routine = create_walk
+    HabitSteps::UP_AFTER_CHECKS.times { |i| routine.check!(Date.current + i) }
+    get routines_path
+    expect(response.body).to include("direction=next&amp;from=1")
+  end
+
   it "知らない向きは無視し、他人の習慣は動かせない" do
     routine = create_walk
     patch step_custom_routine_path(routine, direction: "jump")

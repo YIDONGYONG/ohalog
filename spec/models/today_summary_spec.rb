@@ -36,6 +36,14 @@ end
 RSpec.describe "ルーティン画面の全体の状況", type: :request do
   before { post guest_login_path }
 
+  it "休んだ日の記録は Success! と表示しない" do
+    routine = User.where(guest: true).last.routines.find_by!(category: :meditation)
+    post miss_routine_path(routine)
+    get routines_path
+    expect(response.body).to include("今日はお休み")
+    expect(response.body).not_to include("Success!")
+  end
+
   it "一覧の上に表示し、記録すると差し替える" do
     get routines_path
     expect(response.body).to include('id="routine_summary"', "次の一歩へ")

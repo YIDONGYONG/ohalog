@@ -1,6 +1,8 @@
 <%# ルーティン1件の行（アイコン・名前・右端に今日の進み具合の輪）。Turbo Stream で丸ごと差し替えられるよう id を持つ。locals: routine, today_log(任意), notice(任意), fresh(任意) %>
 <% activity = routine.activity %>
 <% done = routine.recorded_today? %>
+<%# 「休む」の記録も recorded_today? になるので、達成とは分けて見せる %>
+<% rested = done && !local_assigns[:fresh] && routine.logs.exists?(recorded_on: Date.current, achieved: false) %>
 <section id="<%= dom_id(routine) %>" class="routine-row tone-<%= routine.category %> <%= 'card-celebrate' if local_assigns[:fresh] %>">
   <span class="routine-row-icon"><%= render "routines/art", category: routine.category %></span>
   <div class="min-w-0">
@@ -9,7 +11,10 @@
     <span class="block text-[11px] text-ink-muted"><%= t("routines.level_short", level: routine.current_level, max: Routine::MAX_LEVEL) %></span>
   </div>
 
-  <% if done %>
+  <% if rested %>
+    <%= render "routines/progress_ring", percent: 0 %>
+    <p class="col-span-3 mt-3 w-full rounded-2xl bg-surface-muted px-2 py-2 text-center text-xs text-ink-muted" role="status"><%= t("routines.rested_today") %></p>
+  <% elsif done %>
     <%# サーバーに記録済み。ブラウザに残っているこのルーティンのタイマーの状態(ミニバッジなど)を片付ける %>
     <span data-controller="timer-clear" data-timer-clear-activity-key-value="<%= routine.category %>" hidden></span>
     <%= render "routines/progress_ring", percent: 100 %>

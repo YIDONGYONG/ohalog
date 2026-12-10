@@ -42,7 +42,7 @@
   <% if steps.ready_for_next? %>
     <div class="col-span-3 mt-2 space-y-1 text-center">
       <p class="text-[11px] leading-snug text-sage-deep"><%= t("custom_routines.ready_note", count: steps.checks_count) %></p>
-      <%= button_to t("custom_routines.next_step"), step_custom_routine_path(custom_routine, direction: "next"), method: :patch, class: "btn btn-secondary w-full !py-2 text-xs", form: { class: "w-full" } %>
+      <%= button_to t("custom_routines.next_step"), step_custom_routine_path(custom_routine, direction: "next", from: steps.current), method: :patch, class: "btn btn-secondary w-full !py-2 text-xs", form: { class: "w-full" } %>
     </div>
   <% end %>
 </section>

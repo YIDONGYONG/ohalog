@@ -124,6 +124,7 @@ ja:
   routines:
     level_short: "レベル %{level} / %{max}"
     done_today: Success!
+    rested_today: 今日はお休み
     check: Start
   custom_routines:
     add_label: ルーティンを追加

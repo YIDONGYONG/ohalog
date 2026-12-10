@@ -103,7 +103,11 @@ class CustomRoutine < ApplicationRecord
   end
 
   def within_limit
-    return unless user && user.custom_routines.count >= MAX_PER_USER
+    return unless user
+
+    # 同時に作成しても上限を超えないよう、保存が終わるまでユーザーの行をロックして数える
+    User.lock.where(id: user.id).pick(:id)
+    return unless user.custom_routines.count >= MAX_PER_USER
 
     errors.add(:base, :limit_reached, count: MAX_PER_USER)
   end

@@ -9,7 +9,7 @@
       </div>
     <% end %>
     <% if custom_routine.steps.can_go_back? %>
-      <%= button_to t("custom_routines.back_step"), step_custom_routine_path(custom_routine, direction: "back"), method: :patch, class: "btn btn-secondary w-full", form: { class: "contents" } %>
+      <%= button_to t("custom_routines.back_step"), step_custom_routine_path(custom_routine, direction: "back", from: custom_routine.step), method: :patch, class: "btn btn-secondary w-full", form: { class: "contents" } %>
     <% end %>
   </section>
 <% end %>

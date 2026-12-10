@@ -43,7 +43,7 @@ class CustomRoutinesController < ApplicationController
 
   # 段階を上げる(next) / 戻す(back)
   def step
-    @custom_routine.steps.move!(params[:direction])
+    @custom_routine.steps.move!(params[:direction], from: params[:from])
     redirect_to routines_path(anchor: helpers.dom_id(@custom_routine)), status: :see_other, notice: t("custom_routines.flash.step_changed")
   end
 

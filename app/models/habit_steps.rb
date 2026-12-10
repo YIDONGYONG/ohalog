@@ -26,10 +26,16 @@ class HabitSteps
   def ready_for_next? = available? && current < max && checks_count >= UP_AFTER_CHECKS
 
   # 段階を1つ上げる("next") / 戻す("back")。知らない向きや範囲外なら何もしない。戻しても責めない（記録は消えない）
-  def move!(direction, today: Date.current)
+  # from はボタンを表示したときの段階。いまと違えば、そのボタンはもう反映済みなので何もしない（二重に送られても1段階）
+  def move!(direction, from: nil, today: Date.current)
     offset = DIRECTIONS[direction.to_s]
-    return unless offset && available? && (current + offset).between?(1, max)
+    return unless offset && available?
 
-    @routine.update!(step: current + offset, step_started_on: today)
+    @routine.with_lock do
+      next if from.present? && from.to_i != current
+      next unless (current + offset).between?(1, max)
+
+      @routine.update!(step: current + offset, step_started_on: today)
+    end
   end
 end
