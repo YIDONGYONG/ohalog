@@ -9,5 +9,18 @@ class StaticPagesController < ApplicationController
     Attendance.check_in!(current_user)
     WeeklyEvaluator.new(current_user).call
     @home = HomePresenter.new(current_user)
+    @stats = PersonalStats.new(current_user)
+    @month = calendar_month
+  end
+
+  private
+
+  # カレンダーに出す月（?month=YYYY-MM）。読めない値や未来の月は今月にする
+  def calendar_month
+    this_month = Date.current.beginning_of_month
+    month = Date.strptime(params[:month].to_s, "%Y-%m")
+    month > this_month ? this_month : month
+  rescue Date::Error
+    this_month
   end
 end

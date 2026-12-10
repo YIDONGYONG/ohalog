@@ -8,7 +8,6 @@
     <% end %>
 
     <%= render "profiles/stats", stats: @stats %>
-    <%= render "profiles/calendar", stats: @stats, month: @month %>
 
     <%# 月間レポートへの入口 %>
     <%= link_to monthly_report_path, class: "card menu-row !py-4" do %>

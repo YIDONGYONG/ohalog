@@ -1,4 +1,4 @@
-<%# ホーム: 挨拶 → 今日の習慣（自分で選んだもの） → 基本のルーティン → 今日の気分 → また始める → 明日の私へ %>
+<%# ホーム: 挨拶 → 今日の習慣（自分で選んだもの） → 基本のルーティン → カレンダー → 今日の気分 → また始める → 明日の私へ %>
 <% home = @home %>
 <div class="page">
   <%= render "static_pages/top_vision" %>
@@ -43,6 +43,9 @@
       </div>
     </section>
     <% end %>
+
+    <%# できた日のカレンダー。「今日の一歩」のすぐ下 %>
+    <%= render "static_pages/calendar", stats: @stats, month: @month %>
 
     <%# 今日の気分（今日まだ選んでいないときだけ） %>
     <%= render "mood_checks/card" unless current_user.mood_checks.exists?(checked_on: Date.current) %>

@@ -49,18 +49,21 @@ end
 RSpec.describe "プロフィールの個人統計とカレンダー", type: :request do
   before { post guest_login_path }
 
-  it "統計とカレンダーを表示する" do
+  it "プロフィールには統計を、ホームにはカレンダーを表示する" do
     get profile_path
-    expect(response.body).to include("個人統計", "合計分数", "現在の連続記録", "最長連続記録", 'id="activity_calendar"')
+    expect(response.body).to include("個人統計", "合計分数", "現在の連続記録", "最長連続記録")
+    expect(response.body).not_to include('id="activity_calendar"')
+    get root_path
+    expect(response.body).to include('id="activity_calendar"')
   end
 
   it "期間と月を切り替えられる。未来や不正な月は今月にする" do
     get profile_path(days: 7)
     expect(response.body).to include("過去7日間")
-    get profile_path(month: "2026-01")
+    get root_path(month: "2026-01")
     expect(response.body).to include("1月, 2026")
     [ "2999-01", "abc" ].each do |bad|
-      get profile_path(month: bad)
+      get root_path(month: bad)
       expect(response.body).to include("#{Date.current.month}月, #{Date.current.year}")
     end
   end
