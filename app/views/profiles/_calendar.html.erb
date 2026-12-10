@@ -1,0 +1,32 @@
+<%# 活動カレンダー（日曜はじまり）。できた日は緑、今日は濃い丸、未来は薄く。locals: stats, month %>
+<%= turbo_frame_tag "activity_calendar", class: "block" do %>
+  <section class="card space-y-3">
+    <% today = Date.current %>
+    <div class="grid grid-cols-[2.75rem_1fr_2.75rem] items-center">
+      <%= link_to profile_path(month: month.prev_month.strftime("%Y-%m")), class: "grid size-11 place-items-center rounded-full border border-line text-ink no-underline", aria: { label: t("personal_stats.prev_month") } do %>
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      <% end %>
+      <h2 class="text-center text-lg font-bold text-ink"><%= t("personal_stats.month_title", month: month.month, year: month.year) %></h2>
+      <% if month < today.beginning_of_month %>
+        <%= link_to profile_path(month: month.next_month.strftime("%Y-%m")), class: "grid size-11 place-items-center rounded-full border border-line text-ink no-underline", aria: { label: t("personal_stats.next_month") } do %>
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        <% end %>
+      <% end %>
+    </div>
+    <div class="grid grid-cols-7 border-b border-line pb-2 text-center text-xs font-bold text-ink-muted">
+      <% t("custom_routines.weekday_names").each do |name| %><span><%= name %></span><% end %>
+    </div>
+    <ol class="grid grid-cols-7 gap-y-2 text-center text-sm">
+      <% month.wday.times do %><li aria-hidden="true"></li><% end %>
+      <% (month..month.end_of_month).each do |date| %>
+        <% active = stats.active_on?(date) %>
+        <li class="flex justify-center">
+          <span class="relative flex size-10 items-center justify-center rounded-full tabular-nums <%= if date == today then "border-2 border-dashed border-white bg-ink font-bold text-white ring-2 ring-ink" elsif active then "bg-sage-tint font-bold text-sage-deep" elsif date > today then "text-beige-deep" else "text-ink" end %>"
+                <%= "aria-current=date".html_safe if date == today %>>
+            <%= date.day %><% if active %><span class="sr-only"><%= t("personal_stats.done_day") %></span><% end %>
+          </span>
+        </li>
+      <% end %>
+    </ol>
+  </section>
+<% end %>

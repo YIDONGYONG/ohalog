@@ -7,6 +7,9 @@
       <p class="px-2 text-sm leading-relaxed text-ink-muted"><%= t(".guest_note") %></p>
     <% end %>
 
+    <%= render "profiles/stats", stats: @stats %>
+    <%= render "profiles/calendar", stats: @stats, month: @month %>
+
     <%# 月間レポートへの入口 %>
     <%= link_to monthly_report_path, class: "card menu-row !py-4" do %>
       <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>

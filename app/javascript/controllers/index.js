@@ -24,3 +24,6 @@ application.register("menu", MenuController)
 
 import PushController from "./push_controller"
 application.register("push", PushController)
+
+import ShareController from "./share_controller"
+application.register("share", ShareController)
