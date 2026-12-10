@@ -16,17 +16,17 @@
     <section class="card rise overflow-hidden p-0 md:p-0">
       <div class="space-y-4 p-6">
         <% if home.all_done_today? %>
-          <p class="eyebrow">今日の一歩</p>
-          <p class="text-xl leading-relaxed font-bold text-ink">今日の一歩、できました。</p>
+          <p class="eyebrow"><%= t("ui.today.title") %></p>
+          <p class="text-xl leading-relaxed font-bold text-ink"><%= t("ui.today.done") %></p>
           <% if home.done_labels.empty? %>
-            <p class="text-sm leading-relaxed text-ink-muted">今日はゆっくり休みましょう。それも大切な一日です。</p>
+            <p class="text-sm leading-relaxed text-ink-muted"><%= t("ui.today.rest") %></p>
           <% end %>
         <% else %>
           <% routine = home.step_routine %>
           <div class="tone-<%= routine.category %> space-y-1">
-            <p class="eyebrow">今日の一歩 ・ <%= routine.category_label %></p>
+            <p class="eyebrow"><%= t("ui.today.title") %><%= t("ui.separator") %><%= routine.category_label %></p>
             <p class="text-xl leading-relaxed font-bold text-ink"><%= home.step_goal(routine) %></p>
-            <p class="text-sm leading-relaxed text-ink-muted">少しだけでも大丈夫。できた分が、立派な一歩です。</p>
+            <p class="text-sm leading-relaxed text-ink-muted"><%= t("ui.today.encourage") %></p>
           </div>
           <%= render "static_pages/goal_button", routine: routine, label: home.step_goal(routine), note: nil %>
         <% end %>
@@ -67,18 +67,18 @@
     <%# また始める（数日あいたときだけ表示） %>
     <% if home.returning? %>
       <section class="card card-amber rise space-y-1">
-        <h2 class="text-lg font-bold text-ink">数日、休みましたね。大丈夫です。</h2>
-        <p class="leading-relaxed text-ink-muted">今日、また開いたこと。それがもう、はじまりです。</p>
+        <h2 class="text-lg font-bold text-ink"><%= t("ui.returning.title") %></h2>
+        <p class="leading-relaxed text-ink-muted"><%= t("ui.returning.body") %></p>
       </section>
     <% end %>
 
     <%# 明日の私へ（夕方以降だけ表示） %>
     <% if home.tomorrow_card? %>
       <section class="card card-lavender rise space-y-2">
-        <p class="eyebrow !text-lavender-deep">明日の私へ</p>
-        <h2 class="text-xl leading-relaxed font-bold text-ink">明日の最初の一歩</h2>
+        <p class="eyebrow !text-lavender-deep"><%= t("ui.tomorrow.eyebrow") %></p>
+        <h2 class="text-xl leading-relaxed font-bold text-ink"><%= t("ui.tomorrow.title") %></h2>
         <p class="rounded-2xl bg-white/70 px-4 py-3 text-ink-body"><%= home.tomorrow_goal %></p>
-        <p class="text-sm text-ink-muted">明日の朝、少しだけ会いましょう。</p>
+        <p class="text-sm text-ink-muted"><%= t("ui.tomorrow.body") %></p>
       </section>
     <% end %>
   </main>

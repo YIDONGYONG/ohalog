@@ -4,7 +4,7 @@
 <% this_month = Date.current.beginning_of_month %>
 <% first = from.beginning_of_year %>
 <% months = (0...((this_month.year - first.year + 1) * 12)).map { |offset| first >> offset } %>
-<nav class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]" aria-label="月の切り替え" data-controller="center-selected">
+<nav class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]" aria-label="<%= t("ui.month_switch") %>" data-controller="center-selected">
   <% months.each do |month| %>
     <div class="w-[4.25rem] flex-none" <%= "data-center-selected-target=selected".html_safe if month == selected %>>
       <%= render "shared/month_card", month: month, selected: month == selected,

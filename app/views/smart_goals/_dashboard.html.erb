@@ -61,7 +61,7 @@
       <ul class="divide-y divide-line">
         <% pace.logs.reverse.first(7).each do |entry| %>
           <li class="flex items-center justify-between gap-2 text-sm">
-            <span class="text-ink-muted"><%= l(entry.recorded_at, format: "%-m月%-d日") %></span>
+            <span class="text-ink-muted"><%= l(entry.recorded_at, format: :month_day) %></span>
             <span class="ml-auto font-bold text-ink"><%= pace_amount(entry.value, goal.unit) %></span>
             <%= button_to t("smart_goals.input.delete"), smart_goal_progress_log_path(goal, entry), method: :delete, class: "min-h-11 cursor-pointer border-0 bg-transparent px-2 text-xs text-ink-muted" %>
           </li>

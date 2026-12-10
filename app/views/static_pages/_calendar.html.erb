@@ -6,7 +6,7 @@
       <%= link_to root_path(month: month.prev_month.strftime("%Y-%m")), class: "grid size-11 place-items-center rounded-full border border-line text-ink no-underline", aria: { label: t("personal_stats.prev_month") } do %>
         <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
       <% end %>
-      <h2 class="text-center text-lg font-bold text-ink"><%= t("personal_stats.month_title", month: month.month, year: month.year) %></h2>
+      <h2 class="text-center text-lg font-bold text-ink"><%= t("personal_stats.month_title", month: month.month, year: month.year, month_name: l(month, format: :month_name)) %></h2>
       <% if month < today.beginning_of_month %>
         <%= link_to root_path(month: month.next_month.strftime("%Y-%m")), class: "grid size-11 place-items-center rounded-full border border-line text-ink no-underline", aria: { label: t("personal_stats.next_month") } do %>
           <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>

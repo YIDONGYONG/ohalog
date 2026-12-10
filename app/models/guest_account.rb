@@ -51,7 +51,7 @@ class GuestAccount
   private
 
   def create_user
-    User.create!(guest: true, last_name: "ゲスト", first_name: "ユーザー",
+    User.create!(guest: true, last_name: I18n.t("guest_sample.last_name"), first_name: I18n.t("guest_sample.first_name"), locale: I18n.locale.to_s,
                  email: "guest-#{SecureRandom.hex(8)}@#{EMAIL_DOMAIN}",
                  password: SecureRandom.base58(32), level: LEVEL, rest_tickets_refilled_on: @today)
   end
@@ -92,9 +92,9 @@ class GuestAccount
   end
 
   def create_visions(user)
-    user.visions.create!(title: "朝の1時間を、自分の学びに使う", content: "小さな一歩を重ねて、読書と計画の時間をつくる。",
+    user.visions.create!(title: I18n.t("guest_sample.vision_title"), content: I18n.t("guest_sample.vision_content"),
                          target_date: @today + 90, top_priority: true)
-    user.visions.create!(title: "朝、外の空気を吸う", content: "起きたら玄関の外に出てみる。",
+    user.visions.create!(title: I18n.t("guest_sample.done_title"), content: I18n.t("guest_sample.done_content"),
                          target_date: @today + 30).achieve!
   end
 end

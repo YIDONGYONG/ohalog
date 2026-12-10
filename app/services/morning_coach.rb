@@ -13,7 +13,7 @@ class MorningCoach
 
   SYSTEM_PROMPT = <<~TEXT.freeze
     あなたは、朝の習慣づくりアプリ「おはログ」のやさしいコーチです。
-    利用者の最近の状況（数字）を受けて、今日の朝に向けた一言を日本語で書いてください。
+    利用者の最近の状況（数字）を受けて、今日の朝に向けた一言を%<language>sで書いてください。
     守ること:
     - 1〜2文、%<max>d文字以内。絵文字は使わない。
     - 「休んでも責めない」が最優先。できなかったことを指摘したり、叱ったり、焦らせたりしない。
@@ -45,16 +45,20 @@ class MorningCoach
   def ai_text(user, situation)
     return nil if user.guest? || !@client.configured? || ai_limit_reached?
 
-    raw = @client.complete(system: format(SYSTEM_PROMPT, max: MAX_CHARS), user: stats_for(user, situation).to_json)
+    system = format(SYSTEM_PROMPT, max: max_chars, language: AiStepGenerator::LANGUAGES.fetch(I18n.locale, "日本語"))
+    raw = @client.complete(system: system, user: stats_for(user, situation).to_json)
     clean(raw)
   end
+
+  # 英語は、同じ内容でも文字数が多くなる
+  def max_chars = I18n.locale == :en ? MAX_CHARS * 2 : MAX_CHARS
 
   def ai_limit_reached? = CoachMessage.where(for_date: @today, source: "ai").count >= DAILY_AI_LIMIT
 
   # 前後の空白・引用符を取り除き、長すぎるときは使わない（途中で切ると不自然になるため）
   def clean(raw)
     text = raw.to_s.strip.delete_prefix("「").delete_suffix("」").strip
-    text.presence if text.length.between?(1, MAX_CHARS * 2)
+    text.presence if text.length.between?(1, max_chars * 2)
   end
 
   # AIに渡す、数字だけの状況

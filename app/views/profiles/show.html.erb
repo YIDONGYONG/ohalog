@@ -1,7 +1,7 @@
 <%# プロフィール: 月を選ぶカード → 統計・月間レポート・バッジ → ログアウト。ログアウトを下部タブに置かず、ここに入れて押し間違いを防ぐ %>
 <div class="page">
   <main class="mx-auto max-w-md space-y-4 px-4 pt-6">
-    <h1 class="sr-only">プロフィール</h1>
+    <h1 class="sr-only"><%= t(".title") %></h1>
     <%# 月を押すと、その月の月間レポートを開く %>
     <% this_month = Date.current.beginning_of_month %>
     <%= render "shared/month_strip", selected: this_month, from: this_month.beginning_of_year %>
@@ -73,6 +73,8 @@
         <%= render "shared/google_login", label: t("google_sessions.connect") %>
       <% end %>
     <% end %>
+
+    <%= render "shared/language_switch" %>
 
     <section class="space-y-3">
       <%= button_to t(".logout"), logout_path, method: :delete, class: "btn btn-secondary w-full", form: { class: "contents" } %>

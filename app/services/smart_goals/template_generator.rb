@@ -4,12 +4,12 @@ module SmartGoals
   class TemplateGenerator
     # 目標の文から習慣の種類を判断する。上から順に調べ、どれにも当たらなければ other
     KEYWORDS = {
-      "prayer" => /祈|礼拝|聖書/,
-      "meditation" => /瞑想|呼吸|マインドフル/,
-      "study" => /勉強|学習|英語|単語|資格/,
-      "exercise" => /運動|筋トレ|スクワット|腕立て|ジョギング|ランニング|走|歩|散歩|ストレッチ|ヨガ/,
-      "writing" => /日記|書く|ノート/,
-      "reading" => /読書|本|読/
+      "prayer" => /祈|礼拝|聖書|pray|bible/i,
+      "meditation" => /瞑想|呼吸|マインドフル|meditat|breath|mindful/i,
+      "study" => /勉強|学習|英語|単語|資格|study|learn|vocab|exam/i,
+      "exercise" => /運動|筋トレ|スクワット|腕立て|ジョギング|ランニング|走|歩|散歩|ストレッチ|ヨガ|exercise|workout|squat|push-?up|jog|run|walk|stretch|yoga/i,
+      "writing" => /日記|書く|ノート|journal|diary|write/i,
+      "reading" => /読書|本|読|read|book/i
     }.freeze
     # 段階ごとの目安の時間（分）。本人が使える時間より長くはしない
     MINUTES = [ 1, 1, 2, 3, 5, 10, 15 ].freeze

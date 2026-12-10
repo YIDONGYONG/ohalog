@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { t, formatDate } from "../i18n.js"
 
 // SMART の質問を1画面に1問ずつ見せる。入力は1つのフォームにまとまっていて、最後の確認画面でまとめて送る。
 export default class extends Controller {
@@ -69,13 +70,13 @@ export default class extends Controller {
     if (field === "weekdays") {
       const all = [...this.element.querySelectorAll('input[type="checkbox"][name="habit_plan[weekdays][]"]')]
       const checked = all.filter((input) => input.checked)
-      return checked.length === all.length ? this.everyDayValue : checked.map((input) => input.dataset.label).join("・")
+      return checked.length === all.length ? this.everyDayValue : checked.map((input) => input.dataset.label).join(t("list_separator"))
     }
     const inputs = [...this.element.querySelectorAll(`[name="habit_plan[${field}]"]`)]
     if (inputs[0]?.type === "radio") return inputs.find((input) => input.checked)?.dataset.label
     const value = inputs[0]?.value.trim()
     if (inputs[0]?.type !== "date" || !value) return value
     const [year, month, day] = value.split("-").map(Number)
-    return `${year}年${month}月${day}日`
+    return formatDate(year, month, day)
   }
 }

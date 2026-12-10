@@ -25,7 +25,7 @@
         <span class="goal-card-icon"><%= render "custom_routines/icon", icon: habit.icon %></span>
         <span class="min-w-0 flex-1">
           <%# 他のボタンと同じ高さにするため、2行に収める（状態は上の小さい行に添える） %>
-          <span class="block truncate text-xs leading-4 opacity-80"><%= [ habit.name, (t("home.done") if habit.checked_on?) ].compact.join(" ・ ") %></span>
+          <span class="block truncate text-xs leading-4 opacity-80"><%= [ habit.name, (t("home.done") if habit.checked_on?) ].compact.join(t("ui.separator")) %></span>
           <span class="block truncate text-[15px] leading-6 font-bold"><%= habit.todays_text %></span>
         </span>
         <span class="goal-card-go" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>

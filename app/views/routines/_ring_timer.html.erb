@@ -24,10 +24,10 @@
   <div class="col-span-2 col-start-2 row-start-2 mt-3 flex w-full gap-1.5 whitespace-nowrap [&>button]:!px-2 [&>button]:!py-2 [&>button]:text-xs">
     <button type="button" class="btn btn-primary w-full" data-ring-timer-target="startButton" data-action="ring-timer#start">Start</button>
     <% if pauseable %>
-      <button type="button" class="btn btn-secondary hidden w-full" data-ring-timer-target="pauseButton" data-action="ring-timer#togglePause">一時停止</button>
+      <button type="button" class="btn btn-secondary hidden w-full" data-ring-timer-target="pauseButton" data-action="ring-timer#togglePause"><%= t("js.pause") %></button>
     <% end %>
     <%# 送ったのに記録されなかったとき(通信の失敗など)だけ表示される。タイマーの結果は消えない %>
-    <button type="button" class="btn btn-secondary hidden w-full" data-ring-timer-target="retryButton" data-action="ring-timer#retry">もう一度送る</button>
+    <button type="button" class="btn btn-secondary hidden w-full" data-ring-timer-target="retryButton" data-action="ring-timer#retry"><%= t("ui.retry_send") %></button>
   </div>
   <p class="col-span-3 mt-1.5 text-center text-xs font-bold text-sage-deep empty:hidden" aria-live="polite" data-ring-timer-target="status"></p>
 

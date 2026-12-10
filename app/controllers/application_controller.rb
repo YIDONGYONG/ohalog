@@ -1,6 +1,8 @@
 class ApplicationController < ActionController::Base
   # 全コントローラ共通: ログイン判定とログイン必須の制御
   helper_method :logged_in?, :current_user
+  # ログインの確認で出すお知らせも訳せるように、言語を最初に決める
+  around_action :switch_locale
   before_action :require_login
   before_action :refresh_premium
 
@@ -21,6 +23,13 @@ class ApplicationController < ActionController::Base
   end
 
   private
+
+  # 画面の言語。本人が選んだもの、なければブラウザの設定に合わせる。通知を同じ言語で送れるように保存する
+  def switch_locale(&)
+    locale = LocaleChoice.resolve(saved: cookies[:locale].presence || current_user&.locale, accept_language: request.headers["Accept-Language"])
+    current_user.update_columns(locale: locale) if current_user && current_user.locale != locale
+    I18n.with_locale(locale, &)
+  end
 
   # 定期購入が自動更新されていれば、期限を延ばす（期限が切れたときだけ問い合わせる）
   def refresh_premium

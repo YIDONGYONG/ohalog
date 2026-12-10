@@ -2,8 +2,8 @@
     config.x.ad_slots が false の間、または「広告なし」のユーザーには何も出さない。実際の広告タグを入れるときは、このファイルの中だけを差し替える。
     操作ボタンの近くには置かない（誤タップは広告ポリシー違反になるため） %>
 <% if ad_slots_visible? %>
-  <aside class="ad-slot ad-slot-<%= size %>" aria-label="広告">
-    <span class="ad-slot-label">広告</span>
+  <aside class="ad-slot ad-slot-<%= size %>" aria-label="<%= t("ui.ad") %>">
+    <span class="ad-slot-label"><%= t("ui.ad") %></span>
     <%# TODO: 広告タグ（AdSense など）をここに入れる。いまは枠の大きさを確認するための仮表示 %>
     <span class="ad-slot-size"><%= { rectangle: "300×250", native: "320×100", banner: "320×50" }.fetch(size) %></span>
   </aside>

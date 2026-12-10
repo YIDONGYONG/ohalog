@@ -3,8 +3,8 @@
 <% done = user.visions.where.not(achieved_at: nil).count %>
 <p id="visions_progress" class="mb-4 text-sm text-ink-muted">
   <% if total.zero? %>
-    最初の目標を決めましょう。
+    <%= t("ui.visions.first") %>
   <% else %>
-    達成した目標 <b class="text-lg text-sage-deep"><%= done %></b> / <%= total %>
+    <%= t("ui.visions.achieved_count") %> <b class="text-lg text-sage-deep"><%= done %></b> / <%= total %>
   <% end %>
 </p>

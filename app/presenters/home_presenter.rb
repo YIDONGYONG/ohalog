@@ -20,9 +20,9 @@ class HomePresenter
 
   def greeting
     case @now.hour
-    when 5..10 then [ "おはようございます。", "今日は、ひとつだけやってみましょう。" ]
-    when 11..17 then [ "こんにちは。", "今日の一歩は、まだ間に合います。" ]
-    else [ "おつかれさまでした。", "明日の朝を、そっと準備しましょう。" ]
+    when 5..10 then I18n.t("presenter.greeting.morning")
+    when 11..17 then I18n.t("presenter.greeting.day")
+    else I18n.t("presenter.greeting.evening")
     end
   end
 
@@ -63,7 +63,7 @@ class HomePresenter
   def today_note(routine)
     return unless routine.recorded_today?
 
-    achieved_today_ids.include?(routine.id) ? I18n.t("home.done") : "今日はお休み"
+    achieved_today_ids.include?(routine.id) ? I18n.t("home.done") : I18n.t("routines.rested_today")
   end
   def all_done_today? = started? && pending_routines.empty?
 
@@ -133,19 +133,19 @@ class HomePresenter
   def week_up? = this_week > last_week
 
   def hope_title
-    if week_up? then "先週より、朝を#{this_week - last_week}回多く迎えました。"
-    elsif total_mornings.positive? then "これまでに、朝を#{total_mornings}回迎えました。"
-    else "ここが最初の一歩です。"
+    if week_up? then I18n.t("presenter.hope.more", number: this_week - last_week)
+    elsif total_mornings.positive? then I18n.t("presenter.hope.total", number: total_mornings)
+    else I18n.t("presenter.hope.first")
     end
   end
 
   def hope_body
     if total_mornings.zero?
-      "うまくいかなかった日の記録は、ここにはありません。今日の小さな一歩から始めましょう。"
+      I18n.t("presenter.hope_body.first")
     elsif returning?
-      "休んだ日があっても、積み上げた#{total_mornings}回の朝は消えません。"
+      I18n.t("presenter.hope_body.returning", number: total_mornings)
     else
-      "小さな一歩が積み重なっている証拠です。今日の一歩も、その上にそっと重ねましょう。"
+      I18n.t("presenter.hope_body.keep")
     end
   end
 

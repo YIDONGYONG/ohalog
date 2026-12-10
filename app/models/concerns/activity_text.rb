@@ -8,9 +8,9 @@ module ActivityText
   def duration(seconds)
     seconds = seconds.to_i
     minutes, rest = seconds.divmod(60)
-    return "#{rest}秒" if minutes.zero?
+    return I18n.t("duration.seconds", s: rest) if minutes.zero?
 
-    rest.zero? ? "#{minutes}分" : "#{minutes}分#{rest}秒"
+    rest.zero? ? I18n.t("duration.minutes", m: minutes) : I18n.t("duration.both", m: minutes, s: rest)
   end
 
   def value(activity)

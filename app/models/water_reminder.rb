@@ -19,9 +19,11 @@ class WaterReminder
     return false unless routine.cups_tracker.available? && routine.active_on?(today) && due?(routine)
     return false if routine.checked_on?(today)
 
-    delivered = routine.user.push_subscriptions.map do |subscription|
-      @sender.deliver(subscription, title: routine.name, body: body(routine.cups_tracker), path: "/routines")
-    end.any?
+    delivered = I18n.with_locale(routine.user.locale.presence || I18n.default_locale) do
+      routine.user.push_subscriptions.map do |subscription|
+        @sender.deliver(subscription, title: routine.name, body: body(routine.cups_tracker), path: "/routines")
+      end.any?
+    end
     routine.update_columns(alarmed_at: @now) if delivered
     delivered
   end

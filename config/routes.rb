@@ -56,6 +56,8 @@ Rails.application.routes.draw do
   resource :attendance, only: :create
   # 今日の気分
   resource :mood_check, only: :create
+  # 画面の言語の切り替え
+  resource :locale, only: :update
   # プロフィール（ログアウトはここから）
   resource :profile, only: :show
   # 有料プランの案内と、購入の受け取り

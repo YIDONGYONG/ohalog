@@ -1,8 +1,8 @@
 <%# ビジョン作成 %>
 <div class="page">
-  <%= render "shared/hero", title: "目標を作る" %>
+  <%= render "shared/hero", title: t("ui.visions.new_title") %>
   <main class="page-body max-w-md">
     <%= render "form", vision: @vision %>
-    <%= link_to "一覧へ戻る", visions_path, class: "btn btn-secondary mt-4 block" %>
+    <%= link_to t("ui.back_to_list"), visions_path, class: "btn btn-secondary mt-4 block" %>
   </main>
 </div>

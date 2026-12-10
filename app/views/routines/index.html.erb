@@ -10,8 +10,8 @@
 
     <% if @missing_categories.any? %>
       <div class="card mb-4 py-8 text-center">
-        <p class="mb-4 text-ink-muted">まずは、ごく小さな目標から始めましょう。</p>
-        <%= button_to "レベル1からスタート", routines_path, method: :post, class: "btn btn-primary mx-auto w-full max-w-64" %>
+        <p class="mb-4 text-ink-muted"><%= t("ui.routines.start_small") %></p>
+        <%= button_to t("ui.routines.start_level_one"), routines_path, method: :post, class: "btn btn-primary mx-auto w-full max-w-64" %>
       </div>
     <% end %>
 

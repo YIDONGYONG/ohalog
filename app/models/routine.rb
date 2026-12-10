@@ -59,10 +59,17 @@ class Routine < ApplicationRecord
   CATEGORY_LABELS = { "exercise" => "運動", "meditation" => "瞑想", "reading" => "読書", "planning" => "1日の計画" }.freeze
 
   # 表示用ヘルパー: 名前・説明・現在レベルの目標・コンセプト・最大/記録済み判定
-  def category_label = CATEGORY_LABELS[category]
-  def category_tagline = CATEGORY_TAGLINES[category]
+  # 日本語はここの定義をそのまま使い、ほかの言語は locale の basic_routine.* で置き換える
+  def self.label_for(category) = I18n.t("basic_routine.labels.#{category}", default: CATEGORY_LABELS.fetch(category.to_s))
+  def category_label = self.class.label_for(category)
+  def category_tagline = I18n.t("basic_routine.taglines.#{category}", default: CATEGORY_TAGLINES[category])
   def level_data(level = current_level) = LEVELS[level - 1]
-  def activity(level = current_level) = level_data(level)[category.to_sym]
+
+  def activity(level = current_level)
+    base = level_data(level)[category.to_sym]
+    key = "basic_routine.goals.#{category}"
+    I18n.exists?(key) ? base.merge(I18n.t(key)[level - 1]) : base
+  end
   def goal(level = current_level) = ActivityText.text(activity(level))
   # タイマーの実際の長さ(秒)。サーバーの検証(ActivityLog)と画面の両方がこの値を使う
   def timer_seconds = DEBUG_TIMER_SECONDS || activity[:seconds]

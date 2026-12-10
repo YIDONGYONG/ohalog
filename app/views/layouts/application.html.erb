@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="<%= I18n.locale %>">
   <head>
-    <title>おはログ | 朝のはじまり</title>
+    <title><%= t("ui.page_title") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="icon" href="/icon.png" type="image/png">
@@ -36,5 +36,7 @@
     <%= render "shared/footer" %>
     <%= render "shared/confirm_dialog" %>
     <%= render "routines/celebration" if flash[:fresh_all_done] %>
+    <%# JavaScript が出す文言 %>
+    <script type="application/json" id="js-i18n"><%= raw t("js").to_json %></script>
   </body>
 </html>

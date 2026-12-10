@@ -16,7 +16,7 @@ class RoutinesController < ApplicationController
     Routine.categories.each_key do |category|
       current_user.routines.find_or_create_by!(category: category) { |routine| routine.current_level = current_user.level }
     end
-    redirect_to routines_path, notice: "レベル1から始めました。小さな一歩で大丈夫です"
+    redirect_to routines_path, notice: t("notices.started")
   end
 
   # 今日の「達成」を記録する
@@ -45,11 +45,11 @@ class RoutinesController < ApplicationController
 
   # 達成時のフラッシュメッセージ
   def complete_message(result)
-    result ? "今日の一歩、できましたね" : "今日はすでに記録済みです"
+    t(result ? "notices.step_done" : "notices.already_recorded")
   end
 
   # 「今日は休む」時のフラッシュメッセージ（レベルは下がらない）
   def miss_message(result)
-    result ? "今日はお休みですね。大丈夫、また明日" : "今日はすでに記録済みです"
+    t(result ? "notices.rested" : "notices.already_recorded")
   end
 end

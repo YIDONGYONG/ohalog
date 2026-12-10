@@ -63,10 +63,10 @@ class Vision < ApplicationRecord
 
   def target_date_must_be_valid
     if unparsable_target_date?
-      errors.add(:target_date, "は正しい日付で入力してください")
+      errors.add(:target_date, :bad_date)
     elsif target_date && target_date_changed? # 保存済みの過去の日付は、他の項目の編集を妨げない
-      errors.add(:target_date, "は今日以降の日付にしてください") if target_date < Date.current
-      errors.add(:target_date, "は#{MAX_YEARS_AHEAD}年以内の日付にしてください") if target_date > Date.current + MAX_YEARS_AHEAD.years
+      errors.add(:target_date, :past_date) if target_date < Date.current
+      errors.add(:target_date, :too_far, count: MAX_YEARS_AHEAD) if target_date > Date.current + MAX_YEARS_AHEAD.years
     end
   end
 end

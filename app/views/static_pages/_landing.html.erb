@@ -1,29 +1,29 @@
 <%# 未ログインの紹介ページ。主役のボタンは「はじめる」ひとつだけ %>
 <div class="page">
   <%= render "shared/hero",
-             title: safe_join(["また始めても、", tag.br, "大丈夫。"]),
-             lead: "意志の強さを測るアプリではありません。小さな朝を、少しずつ積み重ねましょう。" %>
+             title: safe_join([t("ui.landing.title_first"), tag.br, t("ui.landing.title_second")]),
+             lead: t("ui.landing.lead") %>
 
   <main class="page-body max-w-md space-y-4">
     <div class="card overflow-hidden p-0 md:p-0">
       <%= render "shared/sunrise" %>
       <div class="space-y-4 p-6">
-        <p class="leading-relaxed text-ink-body">今日は、ひとつだけ。休んだ日があっても、積み上げた朝は消えません。</p>
-        <%= link_to "はじめる", new_user_path, class: "btn btn-primary btn-lg" %>
+        <p class="leading-relaxed text-ink-body"><%= t("ui.landing.body") %></p>
+        <%= link_to t("ui.landing.start"), new_user_path, class: "btn btn-primary btn-lg" %>
         <%= render "shared/google_login" %>
         <%= render "shared/guest_login" %>
-        <p class="text-center text-sm"><%= link_to "ログインはこちら", login_path, class: "topnav-link" %></p>
+        <p class="text-center text-sm"><%= link_to t("ui.landing.login"), login_path, class: "topnav-link" %></p>
       </div>
     </div>
 
     <div class="card-grid">
       <section class="card card-yellow">
-        <h2 class="eyebrow">今日の一歩</h2>
-        <p class="mt-1 text-ink-body">やることは、いつもひとつだけ。選ぶ疲れをなくします。</p>
+        <h2 class="eyebrow"><%= t("ui.today.title") %></h2>
+        <p class="mt-1 text-ink-body"><%= t("ui.landing.one_thing") %></p>
       </section>
       <section class="card card-yellow">
-        <h2 class="eyebrow">積み上げた朝</h2>
-        <p class="mt-1 text-ink-body">連続日数ではなく、迎えた朝の数を数えます。芽は枯れません。</p>
+        <h2 class="eyebrow"><%= t("ui.landing.mornings_title") %></h2>
+        <p class="mt-1 text-ink-body"><%= t("ui.landing.mornings") %></p>
       </section>
     </div>
   </main>

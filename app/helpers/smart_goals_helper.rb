@@ -32,9 +32,9 @@ module SmartGoalsHelper
   def pace_message(pace)
     case pace.status
     when :achieved then t("smart_goals.message.achieved")
-    when :upcoming then t("smart_goals.message.upcoming", date: l(pace.goal.start_date, format: "%-m月%-d日"))
+    when :upcoming then t("smart_goals.message.upcoming", date: l(pace.goal.start_date, format: :month_day))
     when :overdue then t("smart_goals.message.overdue", amount: pace_amount(pace.remaining_amount, pace.goal.unit))
-    else "#{pace_difference_text(pace)}・#{t("smart_goals.message.days_left", count: pace.remaining_days)}"
+    else [ pace_difference_text(pace), t("smart_goals.message.days_left", count: pace.remaining_days) ].join(t("ui.list_separator"))
     end
   end
 end

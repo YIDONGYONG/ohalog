@@ -4,7 +4,7 @@ module ApplicationHelper
   def deadline_text(date, today: Date.current)
     days = (date - today).to_i
     key = days.positive? ? "left" : (days.zero? ? "today" : "past")
-    t("goals.deadline_text.#{key}", date: l(date, format: "%-m月%-d日"), count: days)
+    t("goals.deadline_text.#{key}", date: l(date, format: :month_day), count: days)
   end
 
   # 0時からの分を、時刻の入力欄の形 "09:00" にする（nil は空欄）

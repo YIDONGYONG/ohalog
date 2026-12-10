@@ -84,6 +84,13 @@ ja:
               confirmation: とパスワードの入力が一致しません
   errors:
     messages:
+      under_one_second: は1秒以上にしてください
+      over_target: が目標時間を超えています
+      invalid_time: が不正です
+      mismatch_elapsed: が経過時間と合いません
+      bad_date: は正しい日付で入力してください
+      past_date: は今日以降の日付にしてください
+      too_far: は%{count}年以内の日付にしてください
       blank: を入力してください
       too_long: は%{count}文字以内で入力してください
       not_a_number: は数値で入力してください
@@ -335,6 +342,7 @@ ja:
         on_title: 広告なしで利用中
         on_body: ご支援ありがとうございます。広告は表示されません。
   accounts:
+    confirm_word: 削除
     show:
       title: アカウントの削除
       body: アカウントを削除すると、次のデータがすべて消えます。
@@ -413,6 +421,8 @@ ja:
     destroy:
       success: ログアウトしました
   google_sessions:
+    fallback_name: ユーザー
+    honorific: さん
     button: Googleでログイン
     connect: Googleアカウントを連携する
     connected: Googleアカウントと連携しています
@@ -974,3 +984,151 @@ ja:
     empty: 先週の記録がまだありません。ひとつできると、次の週にここへ届きます。
     fallback: "先週は%{count}日、小さな一歩を踏み出せました。今週も、ひとつだけで大丈夫です。"
     fallback_with_habit: "先週は%{count}日、小さな一歩を踏み出せました。「%{name}」は%{done}日できています。今週も、ひとつだけで大丈夫です。"
+  date:
+    formats:
+      long: "%Y年%-m月%-d日"
+      long_date: "%Y年%-m月%-d日"
+      month_day: "%-m月%-d日"
+      month_abbr: 月
+      month_name: "%-m月"
+  duration:
+    seconds: "%{s}秒"
+    minutes: "%{m}分"
+    both: "%{m}分%{s}秒"
+  js:
+    app_name: おはログ
+    timer: タイマー
+    other_timer: 他のタイマーが実行中
+    pause: 一時停止
+    resume: つづける
+    timer_complete: やりました。今日の一歩、できました
+    timer_partial: "%{duration}できました。ここまでで、じゅうぶん立派な一歩です"
+    timer_record: できました。記録する
+    timer_saved: 記録しました
+    paused_clock: "%{clock}（一時停止中）"
+    timer_finished: "%{label}、できました。おつかれさまでした。"
+    seconds: "%{s}秒"
+    minutes: "%{m}分"
+    minutes_seconds: "%{m}分%{s}秒"
+    date: "%{year}年%{month}月%{day}日"
+    list_separator: "・"
+  manifest:
+    description: 休んでも責めない、朝の習慣化アプリ
+    today: 今日の一歩を始める
+    today_short: 今日の一歩
+    goals: 目標を見る
+    goals_short: 目標
+    settings: プロフィール・通知の設定
+    settings_short: 設定
+  notices:
+    already_recorded: 今日はすでに記録済みです
+    record_failed: うまく記録できませんでした。もう一度ためしてください
+    started: レベル1から始めました。小さな一歩で大丈夫です
+    step_done: 今日の一歩、できましたね
+    rested: 今日はお休みですね。大丈夫、また明日
+    vision_created: ビジョンを登録しました
+    vision_updated: ビジョンを更新しました
+    vision_destroyed: ビジョンを削除しました
+    vision_achieved: 目標を達成しました。おめでとうございます
+    vision_reopened: 目標をもとに戻しました
+    prioritized: 最優先の目標に設定しました
+    unprioritized: 最優先を外しました
+    review_accepted: 一段階、ゆっくりにしました。ここからまた始めましょう
+    review_declined: そのままで大丈夫です。今日の一歩から、また始めましょう
+  guest_sample:
+    last_name: ゲスト
+    first_name: ユーザー
+    vision_title: 朝の1時間を、自分の学びに使う
+    vision_content: 小さな一歩を重ねて、読書と計画の時間をつくる。
+    done_title: 朝、外の空気を吸う
+    done_content: 起きたら玄関の外に出てみる。
+  presenter:
+    greeting:
+      morning: [おはようございます。, 今日は、ひとつだけやってみましょう。]
+      day: [こんにちは。, 今日の一歩は、まだ間に合います。]
+      evening: [おつかれさまでした。, 明日の朝を、そっと準備しましょう。]
+    hope:
+      more: "先週より、朝を%{number}回多く迎えました。"
+      total: "これまでに、朝を%{number}回迎えました。"
+      first: ここが最初の一歩です。
+    hope_body:
+      first: うまくいかなかった日の記録は、ここにはありません。今日の小さな一歩から始めましょう。
+      returning: "休んだ日があっても、積み上げた%{number}回の朝は消えません。"
+      keep: 小さな一歩が積み重なっている証拠です。今日の一歩も、その上にそっと重ねましょう。
+  ui:
+    app_name: おはログ
+    page_title: おはログ | 朝のはじまり
+    full_name: "%{last} %{first}"
+    separator: " ・ "
+    list_separator: "・"
+    date_range: "%{from} 〜 %{to}"
+    retry_send: もう一度送る
+    ad: 広告
+    footer: 卒業制作 2026 どんさん
+    month_switch: 月の切り替え
+    main_menu: メインメニュー
+    running_timer: 進行中のタイマー
+    delete: 削除
+    delete_confirm: 削除してもよろしいですか？
+    back_to_list: 一覧へ戻る
+    routines:
+      start_small: まずは、ごく小さな目標から始めましょう。
+      start_level_one: レベル1からスタート
+    guest:
+      try: ゲストとして試す
+      preparing: 準備中…（数秒かかります）
+      note: 登録なしで、サンプルの記録が入った状態を体験できます（データは1日ほどで削除されます）。
+    garden:
+      grown: "%{date} 朝を迎えた日"
+      rested: "%{date} 休んだ日"
+      today: 今日
+    today:
+      title: 今日の一歩
+      done: 今日の一歩、できました。
+      rest: 今日はゆっくり休みましょう。それも大切な一日です。
+      encourage: 少しだけでも大丈夫。できた分が、立派な一歩です。
+    returning:
+      title: 数日、休みましたね。大丈夫です。
+      body: 今日、また開いたこと。それがもう、はじまりです。
+    tomorrow:
+      eyebrow: 明日の私へ
+      title: 明日の最初の一歩
+      body: 明日の朝、少しだけ会いましょう。
+    landing:
+      title_first: また始めても、
+      title_second: 大丈夫。
+      lead: 意志の強さを測るアプリではありません。小さな朝を、少しずつ積み重ねましょう。
+      body: 今日は、ひとつだけ。休んだ日があっても、積み上げた朝は消えません。
+      start: はじめる
+      login: ログインはこちら
+      one_thing: やることは、いつもひとつだけ。選ぶ疲れをなくします。
+      mornings_title: 積み上げた朝
+      mornings: 連続日数ではなく、迎えた朝の数を数えます。芽は枯れません。
+    visions:
+      heading: 目標
+      tagline_first: 大きな夢も、
+      tagline_second: 今日の一歩から。
+      create: 新しい目標を作る
+      new_title: 目標を作る
+      edit_title: 目標を編集
+      title_placeholder: タイトルを入力
+      content_placeholder: このビジョンについて詳しく書いてみましょう...
+      date_hint: 達成日を決めてください
+      first: 最初の目標を決めましょう。
+      achieved_count: 達成した目標
+      undo_achieve: 達成を取り消す
+      achieve: 達成にする
+      top: ★ 最優先
+      achieved: 達成しました
+      menu: メニューを開く
+      prioritize: 最優先にする
+      unprioritize: 最優先を外す
+      achieved_on: "%{date}に達成"
+      due_on: "達成予定日：%{date}"
+    review:
+      rest_title: 先週はお休みでしたね。大丈夫です。
+      rest_body: "休み券を1枚使ったので、レベルはそのままです（残り%{tickets}枚・毎月2枚に戻ります）。"
+      lighter_title: 今週は、一段階軽くしてみませんか？
+      lighter_body: "先週は、すべてできた日がありませんでした。レベル%{level}に下げて、小さな一歩からまた始められます。このままでも大丈夫です。"
+      accept: 一段階軽くする
+      decline: このままでいい

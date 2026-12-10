@@ -13,7 +13,7 @@ class ActivityLog < ApplicationRecord
   validates :started_at, :completed_at, presence: true
   validates :actual_seconds, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   validates :target_seconds, numericality: { only_integer: true, greater_than: 0 }, if: :kind_timer?
-  validates :actual_seconds, numericality: { greater_than: 0, message: "は1秒以上にしてください" }, if: :kind_timer?
+  validates :actual_seconds, numericality: { greater_than: 0, message: :under_one_second }, if: :kind_timer?
   validate :actual_within_target, if: :kind_timer?
   validate :times_are_consistent
 
@@ -54,7 +54,7 @@ class ActivityLog < ApplicationRecord
   private
 
   def actual_within_target
-    errors.add(:actual_seconds, "が目標時間を超えています") if target_seconds && actual_seconds > target_seconds
+    errors.add(:actual_seconds, :over_target) if target_seconds && actual_seconds > target_seconds
   end
 
   # 開始が未来・古すぎる、またはできた秒数が実際の経過時間より長い記録は受け付けない
@@ -62,7 +62,7 @@ class ActivityLog < ApplicationRecord
     return unless started_at && completed_at
 
     elapsed = completed_at - started_at
-    errors.add(:started_at, "が不正です") if elapsed < -CLOCK_TOLERANCE || elapsed > MAX_ELAPSED
-    errors.add(:actual_seconds, "が経過時間と合いません") if kind_timer? && actual_seconds > elapsed + 1
+    errors.add(:started_at, :invalid_time) if elapsed < -CLOCK_TOLERANCE || elapsed > MAX_ELAPSED
+    errors.add(:actual_seconds, :mismatch_elapsed) if kind_timer? && actual_seconds > elapsed + 1
   end
 end

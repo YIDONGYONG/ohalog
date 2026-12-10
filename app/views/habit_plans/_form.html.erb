@@ -90,7 +90,7 @@
       <% HabitPlansHelper::SUMMARY_ROWS.each do |field, letter, index| %>
         <div class="flex items-start gap-3 py-2">
           <div class="min-w-0 flex-1">
-            <dt class="text-xs font-bold text-sage-deep"><%= [ letter, t("habit_plans.labels.#{field}") ].compact.join(" ・ ") %></dt>
+            <dt class="text-xs font-bold text-sage-deep"><%= [ letter, t("habit_plans.labels.#{field}") ].compact.join(t("ui.separator")) %></dt>
             <dd class="text-sm text-ink [overflow-wrap:anywhere]" data-habit-wizard-target="summary" data-field="<%= field %>"></dd>
           </div>
           <button type="button" class="min-h-11 cursor-pointer border-0 bg-transparent px-2 text-xs font-bold text-ink-muted underline" data-action="habit-wizard#jump" data-habit-wizard-index-param="<%= index %>"><%= t("habit_plans.fix") %></button>

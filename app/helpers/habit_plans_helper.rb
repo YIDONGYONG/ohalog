@@ -10,10 +10,10 @@ module HabitPlansHelper
     routine = plan.custom_routine
     case field
     when :title then routine.name
-    when :weekdays then routine.every_day? ? t("habit_plans.every_day") : routine.weekdays.map { |wday| t("custom_routines.weekday_names")[wday] }.join("・")
+    when :weekdays then routine.every_day? ? t("habit_plans.every_day") : routine.weekdays.map { |wday| t("custom_routines.weekday_names")[wday] }.join(t("ui.list_separator"))
     when :time_of_day then t("custom_routines.times_of_day.#{routine.time_of_day}")
     when :daily_minutes then plan.daily_minutes && t("habit_plans.minutes", count: plan.daily_minutes)
-    when :starts_on, :review_on then plan[field] && l(plan[field], format: "%Y年%-m月%-d日")
+    when :starts_on, :review_on then plan[field] && l(plan[field], format: :long_date)
     else plan[field].presence
     end
   end

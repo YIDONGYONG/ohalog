@@ -40,11 +40,11 @@
         <% max = [ report.runs_by_category.values.max, 1 ].max %>
         <% report.runs_by_category.each do |category, count| %>
           <div class="tone-<%= category %>">
-            <div class="flex justify-between text-sm"><span class="font-bold text-ink"><%= Routine::CATEGORY_LABELS[category] %></span><span class="text-ink-muted"><%= count %><%= t(".runs_unit") %></span></div>
+            <div class="flex justify-between text-sm"><span class="font-bold text-ink"><%= Routine.label_for(category) %></span><span class="text-ink-muted"><%= count %><%= t(".runs_unit") %></span></div>
             <div class="meter mt-1 !h-2"><i style="width: <%= count * 100 / max %>%"></i></div>
           </div>
         <% end %>
-        <p class="text-sm text-ink-muted"><%= t(".top_category", name: Routine::CATEGORY_LABELS[report.top_category]) %></p>
+        <p class="text-sm text-ink-muted"><%= t(".top_category", name: Routine.label_for(report.top_category)) %></p>
       </section>
 
       <% change = report.active_days_change %>

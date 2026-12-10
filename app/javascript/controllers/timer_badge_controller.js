@@ -1,6 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 import * as M from "../timer/timer_math.mjs"
 import { timerStore } from "../timer/timer_store.js"
+import { t } from "../i18n.js"
 
 // 進行中のタイマーを、ルーティン以外の画面でも小さく見せるミニバッジ。タップでルーティン画面(そのカード)へ。
 // 状態は timerStore から読むだけ。終わる瞬間には settle() を呼び、完了通知(全タブで一度だけ)を出す。
@@ -37,13 +38,13 @@ export default class extends Controller {
     this.element.href = `${this.routinesPathValue}#${state.anchor}`
     this.labelTarget.textContent = state.label
     if (state.status === "finished") {
-      this.timeTarget.textContent = "できました。記録する"
+      this.timeTarget.textContent = t("timer_record")
       this.recordInBackground()
       return
     }
     const seconds = Math.max(Math.ceil(M.remainingMs(state, Date.now()) / 1000), 0)
-    const clock = seconds < 60 ? `${seconds}秒` : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`
-    this.timeTarget.textContent = state.status === "paused" ? `${clock}（一時停止中）` : clock
+    const clock = seconds < 60 ? t("seconds", { s: seconds }) : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`
+    this.timeTarget.textContent = state.status === "paused" ? t("paused_clock", { clock }) : clock
     if (state.status === "running") this.timer = setTimeout(() => this.sync(), 1000)
   }
 
@@ -67,7 +68,7 @@ export default class extends Controller {
       if (!response.ok) return
       timerStore.clear(claimed.activityKey)
       this.element.classList.remove("hidden")
-      this.timeTarget.textContent = "記録しました"
+      this.timeTarget.textContent = t("timer_saved")
       this.timer = setTimeout(() => this.sync(), SAVED_MESSAGE_MS)
     } catch (_error) { /* 通信に失敗したときは、そのまま残す(あとで送れる) */ }
   }

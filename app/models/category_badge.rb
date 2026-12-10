@@ -11,7 +11,7 @@ class CategoryBadge
   # category は色の切り替えに使う。name は追加した習慣の名前（基本の4つは nil）
   Progress = Data.define(:category, :count, :name) do
     def initialize(category:, count:, name: nil) = super
-    def label = name || Routine::CATEGORY_LABELS.fetch(category)
+    def label = name || Routine.label_for(category)
     def earned?(milestone) = count >= milestone
     def earned_count = MILESTONES.count { |milestone| earned?(milestone) }
     # いちばん新しくもらったバッジ（まだなら nil）

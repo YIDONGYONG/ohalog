@@ -5,6 +5,6 @@ class UserPresenter
 
     # 姓名を整形して返す
     def full_name
-      "#{@user.last_name} #{@user.first_name}"
+      I18n.t("ui.full_name", last: @user.last_name, first: @user.first_name)
     end
 end

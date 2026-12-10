@@ -2,6 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 import * as M from "../timer/timer_math.mjs"
 import { timerStore } from "../timer/timer_store.js"
 import { ensurePermission } from "../timer/notifier.js"
+import { t, duration } from "../i18n.js"
 
 // 円形リングタイマーの「見た目」担当。時間の状態そのものは timerStore(localStorage に保存)が持つので、
 // 画面を移動しても、リロードしても、アプリを閉じて開き直しても、正しい残り時間から続きを描く。
@@ -86,7 +87,7 @@ export default class extends Controller {
     this.startButtonTarget.classList.remove("hidden")
     // 別のタイマーが進行中なら、2つ目は始められない
     this.startButtonTarget.disabled = this.otherActive
-    this.startButtonTarget.textContent = this.otherActive ? "他のタイマーが実行中" : "Start"
+    this.startButtonTarget.textContent = this.otherActive ? t("other_timer") : "Start"
     this.statusTarget.textContent = ""
   }
 
@@ -97,7 +98,7 @@ export default class extends Controller {
     this.retryButtonTarget.classList.add("hidden")
     if (this.hasPauseButtonTarget) {
       this.pauseButtonTarget.classList.remove("hidden")
-      this.pauseButtonTarget.textContent = s.status === "paused" ? "つづける" : "一時停止"
+      this.pauseButtonTarget.textContent = t(s.status === "paused" ? "resume" : "pause")
     }
     if (!this.warned && M.remainingMs(s, Date.now()) / 1000 <= WARN_BEFORE_SECONDS(this.secondsValue)) this.warned = true // 復元時は鳴らさない
     this.render()
@@ -118,9 +119,9 @@ export default class extends Controller {
     this.render()
     if (s.finishedKind === "complete") {
       this.face().classList.add("ring-done") // リングがセージ色に変わる
-      this.announce("やりました。今日の一歩、できました")
+      this.announce(t("timer_complete"))
     } else {
-      this.announce(`${this.durationJa(M.actualSeconds(s))}できました。ここまでで、じゅうぶん立派な一歩です`)
+      this.announce(t("timer_partial", { duration: duration(M.actualSeconds(s)) }))
     }
     this.submitIfNeeded()
   }
@@ -213,12 +214,6 @@ export default class extends Controller {
 
   // 読み上げ(aria-live)は、完了のときだけ(同じ文言のときは更新しない)
   announce(message) { if (this.statusTarget.textContent !== message) this.statusTarget.textContent = message }
-
-  durationJa(seconds) {
-    const m = Math.floor(seconds / 60), s = seconds % 60
-    if (m === 0) return `${s}秒`
-    return s === 0 ? `${m}分` : `${m}分${s}秒`
-  }
 
   // タブが隠れて戻ったとき、経過時間を時計から計算し直す
   onVisibility() {

@@ -9,7 +9,7 @@
           <% value = habit_plan_value(@plan, field) %>
           <% next unless value %>
           <div class="py-2">
-            <dt class="text-xs font-bold text-sage-deep"><%= [ letter, t("habit_plans.labels.#{field}") ].compact.join(" ・ ") %></dt>
+            <dt class="text-xs font-bold text-sage-deep"><%= [ letter, t("habit_plans.labels.#{field}") ].compact.join(t("ui.separator")) %></dt>
             <dd class="text-sm text-ink [overflow-wrap:anywhere]"><%= value %></dd>
           </div>
         <% end %>

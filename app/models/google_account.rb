@@ -1,8 +1,5 @@
 # Google の本人情報から、ログインするユーザーを決める。
 class GoogleAccount
-  FALLBACK_NAME = "ユーザー"
-  HONORIFIC = "さん"
-
   def initialize(claims)
     @uid = claims.fetch("sub")
     @email = claims.fetch("email")
@@ -39,7 +36,7 @@ class GoogleAccount
   # 姓と名がそろわない Google アカウントもあるので、足りないときは「○○ さん」にする
   def names
     parts = [ @claims["family_name"], @claims["given_name"] ].compact_blank
-    parts = [ @claims["name"].presence || FALLBACK_NAME, HONORIFIC ] if parts.size < 2
+    parts = [ @claims["name"].presence || I18n.t("google_sessions.fallback_name"), I18n.t("google_sessions.honorific") ] if parts.size < 2
     parts.map { |part| part.first(255) }
   end
 end

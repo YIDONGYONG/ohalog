@@ -27,9 +27,11 @@ class MorningReminder
     return false unless kind
     return false if recorded_today?(user)
 
-    delivered = user.push_subscriptions.map do |subscription|
-      @sender.deliver(subscription, title: I18n.t("reminders.title"), body: I18n.t("reminders.#{kind}"), path: NOTIFICATION_PATH)
-    end.any?
+    delivered = I18n.with_locale(user.locale.presence || I18n.default_locale) do
+      user.push_subscriptions.map do |subscription|
+        @sender.deliver(subscription, title: I18n.t("reminders.title"), body: I18n.t("reminders.#{kind}"), path: NOTIFICATION_PATH)
+      end.any?
+    end
     user.update_columns(kind == :first ? { reminded_on: today } : { followed_up_on: today }) if delivered
     delivered
   end

@@ -17,6 +17,7 @@ module App
     config.autoload_lib(ignore: %w[assets tasks])
 
     config.i18n.default_locale = :ja
+    config.i18n.available_locales = %i[ja en]
 
     # 広告枠の表示。広告タグを入れる準備ができるまでは false（枠そのものを出さない）。
     # 開発環境では、レイアウト確認のために仮の枠を表示する（config/environments/development.rb）

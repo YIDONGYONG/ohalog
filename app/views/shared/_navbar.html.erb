@@ -1,7 +1,7 @@
 <%# 上部ナビ。ログイン時はモバイルで非表示（下部タブが代わりを担う） %>
 <header class="bg-card shadow-sm <%= 'hidden md:block' if logged_in? %>">
   <nav class="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 md:px-8">
-    <%= link_to root_path, aria: { label: "ホーム" } do %>
+    <%= link_to root_path, aria: { label: t("nav.home") } do %>
       <%= render "shared/logo" %>
     <% end %>
 

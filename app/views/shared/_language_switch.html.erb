@@ -1,0 +1,7 @@
+<%# 言語の切り替え。それぞれの言葉は、その言語で書く %>
+<div class="mt-2 flex justify-center gap-2" role="group" aria-label="Language">
+  <% { "ja" => "日本語", "en" => "English" }.each do |code, name| %>
+    <%= button_to name, locale_path(locale: code), method: :patch, lang: code, aria: { pressed: I18n.locale.to_s == code },
+                  class: "min-h-11 rounded-full border px-4 text-sm font-bold #{I18n.locale.to_s == code ? "border-brand bg-sage-tint text-ink" : "border-line bg-card text-ink-muted"}" %>
+  <% end %>
+</div>

@@ -16,13 +16,13 @@ class WeeklyReviewsController < ApplicationController
       current_user.change_level!(current_user.level - 1)
       @review.update!(responded_at: Time.current, accepted: true)
     end
-    redirect_to root_path, notice: "一段階、ゆっくりにしました。ここからまた始めましょう", status: :see_other
+    redirect_to root_path, notice: t("notices.review_accepted"), status: :see_other
   end
 
   # 「このままでいい」
   def decline
     @review.update!(responded_at: Time.current, accepted: false) if @review.awaiting_response?
-    redirect_to root_path, notice: "そのままで大丈夫です。今日の一歩から、また始めましょう", status: :see_other
+    redirect_to root_path, notice: t("notices.review_declined"), status: :see_other
   end
 
   private
