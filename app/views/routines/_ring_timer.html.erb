@@ -9,21 +9,19 @@
      data-ring-timer-label-value="<%= routine.category_label %>"
      data-ring-timer-anchor-value="<%= dom_id(routine) %>">
 
-  <%# リングはカードの先頭に置きたいので、CSS の order で上に出す %>
-  <div class="timer-ring timer-ring-lg order-first" data-ring-timer-target="face">
+  <%# 輪は行の右端。中の数字が、タイマーの進み具合(%) %>
+  <div class="routine-ring" data-ring-timer-target="face">
     <svg viewBox="0 0 120 120" class="size-full" aria-hidden="true">
-      <defs><linearGradient id="ring-grad-<%= routine.category %>" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="ring-grad-a"/><stop offset="1" class="ring-grad-b"/></linearGradient></defs>
-      <circle class="ring-track" cx="60" cy="60" r="54"/>
-      <circle class="ring-progress" cx="60" cy="60" r="54" style="stroke: url(#ring-grad-<%= routine.category %>)" data-ring-timer-target="ring"/>
+      <circle class="ring-track" cx="60" cy="60" r="52"/>
+      <circle class="ring-progress" cx="60" cy="60" r="52" data-ring-timer-target="ring"/>
     </svg>
-    <div class="ring-label"><%= render "routines/art", category: routine.category %></div>
-    <span class="sr-only"><span data-ring-timer-target="percent">0</span>%</span>
+    <span class="ring-label routine-ring-text"><span><span data-ring-timer-target="percent">0</span>%</span></span>
   </div>
 
   <%# 残り時間。読み上げは「はじまり」と「完了」のときだけ(残り時間そのものは読み上げない) %>
-  <span class="mt-auto pt-2 text-sm font-extrabold text-ink tabular-nums" data-ring-timer-target="remaining"><%= seconds < 60 ? seconds : format("%d:%02d", seconds / 60, seconds % 60) %></span>
+  <span class="col-start-1 row-start-2 mt-3 justify-self-center text-sm font-extrabold text-ink tabular-nums" data-ring-timer-target="remaining"><%= seconds < 60 ? seconds : format("%d:%02d", seconds / 60, seconds % 60) %></span>
 
-  <div class="mt-1.5 flex w-full flex-col gap-1.5 whitespace-nowrap [&>button]:!px-2 [&>button]:!py-2 [&>button]:text-xs">
+  <div class="col-start-2 row-start-2 mt-3 flex w-full gap-1.5 whitespace-nowrap [&>button]:!px-2 [&>button]:!py-2 [&>button]:text-xs">
     <button type="button" class="btn btn-primary w-full" data-ring-timer-target="startButton" data-action="ring-timer#start">はじめる</button>
     <% if pauseable %>
       <button type="button" class="btn btn-secondary hidden w-full" data-ring-timer-target="pauseButton" data-action="ring-timer#togglePause">一時停止</button>
@@ -32,7 +30,7 @@
     <%# 送ったのに記録されなかったとき(通信の失敗など)だけ表示される。タイマーの結果は消えない %>
     <button type="button" class="btn btn-secondary hidden w-full" data-ring-timer-target="retryButton" data-action="ring-timer#retry">もう一度送る</button>
   </div>
-  <p class="w-full text-center text-xs font-bold text-sage-deep empty:hidden" aria-live="polite" data-ring-timer-target="status"></p>
+  <p class="col-span-3 mt-1.5 text-center text-xs font-bold text-sage-deep empty:hidden" aria-live="polite" data-ring-timer-target="status"></p>
 
   <%# 完了・中断時にこのフォームを Turbo で送る（CSRF トークンは form_with が入れる）。送る値は開始時刻と「できた秒数」だけで、サーバー側で検証する %>
   <%= form_with url: activity_logs_path, scope: :activity_log, class: "hidden", data: { ring_timer_target: "form" } do |f| %>

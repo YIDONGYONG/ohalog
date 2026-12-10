@@ -103,16 +103,13 @@
   /* ルーティンカード: カテゴリ色のごく淡い面（ミント・サンド・ラベンダー）で、一覧にリズムを出す */
   .card-tone { background: color-mix(in srgb, var(--tone-soft) 55%, white); }
   /* ルーティンの2列カード（円形リング + 塗りつぶしアイコン）。最初の1枚だけ白、残りはミント */
-  .routine-card { @apply flex min-w-0 scroll-mt-4 flex-col items-center rounded-3xl bg-amber-soft p-4 text-center shadow-card; }
-  .routine-card:first-child { @apply bg-card; }
-  .routine-card-title { @apply mt-2 block max-w-full truncate text-base leading-tight font-bold text-ink; }
-  .routine-card-sub { @apply block max-w-full px-1 text-xs leading-snug text-balance break-words text-ink-muted; }
-  /* ボタン類は、カードの高さが違っても下にそろえる */
-  .routine-card-actions { @apply mt-auto flex w-full flex-col items-center gap-1 pt-2.5; }
-  .timer-ring.timer-ring-lg { @apply size-32; }
-  .timer-ring-lg svg { overflow: visible; }
-  .timer-ring-lg .ring-track, .timer-ring-lg .ring-progress { stroke-width: 12; }
-  .routine-art { @apply size-14 text-sage; }
+  /* ルーティンの行: [アイコン] [名前・目標] [進み具合の輪]。2行目以降に残り時間とボタンが並ぶ */
+  .routine-row { grid-template-columns: 3rem minmax(0, 1fr) auto; @apply grid scroll-mt-4 items-center gap-x-3 rounded-3xl bg-card p-4 shadow-card; }
+  .routine-row-icon { background: var(--tone-soft); color: var(--tone); @apply grid size-12 place-items-center rounded-2xl; }
+  .routine-row-title { @apply block truncate text-base leading-tight font-bold text-ink; }
+  .routine-row-sub { @apply block text-xs leading-snug break-words text-ink-muted; }
+  .routine-row-link { @apply min-h-11 cursor-pointer border-0 bg-transparent px-1 text-xs font-bold whitespace-nowrap text-ink-muted underline-offset-2 hover:underline; }
+  .routine-art { @apply size-7; }
   /* 追加カード（自分のルーティン）: 鉛筆アイコン + 白い角丸の「+」 */
   .add-card { @apply flex items-center gap-3 rounded-3xl bg-amber-soft p-4 text-ink no-underline shadow-card; }
   .add-card-icon { @apply grid size-11 flex-none place-items-center rounded-full bg-sage/25 text-sage-deep; }
@@ -250,6 +247,11 @@
   .ring-done .ring-progress { stroke: var(--color-sage); }
   .ring-label { @apply absolute inset-0 flex flex-col items-center justify-center; }
   @media (prefers-reduced-motion: reduce) { .ring-progress { transition: none; } }
+  /* 行の右端の輪。色はカテゴリごと */
+  .routine-ring { @apply relative col-start-3 row-start-1 size-14 flex-none; }
+  .routine-ring .ring-track { stroke: var(--tone-soft); stroke-width: 11; }
+  .routine-ring .ring-progress, .routine-ring.ring-done .ring-progress { stroke: var(--tone); stroke-width: 11; }
+  .routine-ring-text { @apply text-xs font-extrabold text-ink tabular-nums; }
 
   /* ---------- 達成の演出（やさしく、でも「やった！」と感じる動き） ---------- */
   .success { @apply relative flex items-center gap-3 rounded-2xl bg-sage-tint px-4 py-3 text-sage-deep; }

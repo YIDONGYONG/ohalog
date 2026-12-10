@@ -1,0 +1,8 @@
+<%# 行の右端の小さな進み具合の輪（タイマーでないもの用）。locals: percent, label(任意。数字の代わりに出す文字) %>
+<div class="routine-ring <%= 'ring-done' if percent >= 100 %>">
+  <svg viewBox="0 0 120 120" class="size-full" aria-hidden="true">
+    <circle class="ring-track" cx="60" cy="60" r="52"/>
+    <% if percent.positive? %><circle class="ring-progress" cx="60" cy="60" r="52" pathLength="1" style="stroke-dasharray: 1; stroke-dashoffset: <%= 1 - percent / 100.0 %>"/><% end %>
+  </svg>
+  <span class="ring-label routine-ring-text"><%= local_assigns[:label] || "#{percent}%" %></span>
+</div>

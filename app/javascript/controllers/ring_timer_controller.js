@@ -8,7 +8,7 @@ import { ensurePermission } from "../timer/notifier.js"
 // 経過時間は、開始時刻との差(endAt - 現在時刻)で毎回計算する。1秒ずつ引く方式は使わない。
 // 描画は requestAnimationFrame、隠れたタブで止まる間は setTimeout と visibilitychange で補う。
 // 終わった(または「ここまででOK」)ら、開始時刻と「できた秒数」を Turbo のフォームで送る。
-const RADIUS = 54
+const RADIUS = 52
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 const WARN_BEFORE_SECONDS = (total) => (total >= 60 ? 10 : 3) // 終わる何秒前に知らせるか
 const RETRY_SHOWN_AFTER_MS = 4000 // 送ったのにカードが差し替わらないとき、再送ボタンを出すまでの時間
