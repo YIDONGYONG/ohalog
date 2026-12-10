@@ -1,22 +1,9 @@
-<%# ホームのいちばん上: 画面の端まで広がる朝焼けの写真に、挨拶・出席・顔アイコンと、いちばん大事な目標を重ねる。locals: home(HomePresenter) %>
-<% vision = home.top_vision %>
-<% if vision %>
-  <% eyebrow = vision.top_priority? ? "★ 最優先の目標" : "いちばん近い目標" %>
-  <% title = vision.title %>
-  <% date = vision.target_date.strftime("%Y年%-m月%-d日") %>
-  <% days = home.top_vision_days_left %>
-  <% note = days ? "#{date}まで（#{days.zero? ? "今日" : "あと#{days}日"}）" : "達成予定日 #{date}" %>
-  <% path = visions_path %>
-<% elsif home.visions_any? %>
-  <% eyebrow, title, note, path = "目標", "すべての目標を達成しました。", "次の目標を決める", new_vision_path %>
-<% else %>
-  <% eyebrow, title, note, path = "目標", "叶えたいことを、ひとつ決めてみませんか。", "目標を決める", new_vision_path %>
-<% end %>
-<section id="top_vision" class="relative mx-auto flex min-h-[max(25svh,14rem)] max-w-md flex-col overflow-hidden rounded-b-3xl text-white shadow-card">
+<%# ホームのいちばん上: 画面の左右いっぱいの朝焼けの写真に、挨拶・出席・顔アイコンと、目標設定への丸いボタンを重ねる %>
+<section id="top_vision" class="relative flex min-h-[max(42svh,20rem)] w-full flex-col overflow-hidden text-white">
   <%= image_tag "top_goal.jpg", alt: "", class: "absolute inset-0 size-full object-cover" %>
-  <span class="absolute inset-0 bg-linear-to-b from-black/35 via-transparent to-black/70" aria-hidden="true"></span>
+  <span class="absolute inset-0 bg-linear-to-b from-black/35 via-transparent to-black/45" aria-hidden="true"></span>
 
-  <header class="relative flex items-center gap-2.5 px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
+  <header class="relative mx-auto flex w-full max-w-md items-center gap-2.5 px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
     <h1 class="min-w-0 flex-1 [text-shadow:0_1px_6px_rgb(0_0_0/0.5)]">
       <span class="block text-sm font-normal text-white/90">Hello,</span>
       <span class="block truncate text-xl leading-tight font-extrabold tracking-tight text-white">Hi <%= current_user_name %></span>
@@ -25,12 +12,11 @@
     <%= render "static_pages/face" %>
   </header>
 
-  <%= link_to path, class: "relative flex flex-1 flex-col justify-end gap-3 px-5 pt-4 pb-5 text-center text-white no-underline [text-shadow:0_1px_6px_rgb(0_0_0/0.55)]" do %>
-    <span class="my-auto block text-xl font-bold tracking-wide text-white/65"><%= t("top_vision.slogan") %></span>
-    <span class="block text-left">
-      <span class="block text-xs font-bold text-white/85"><%= eyebrow %></span>
-      <h2 class="line-clamp-2 text-xl leading-snug font-bold text-white [overflow-wrap:anywhere]"><%= title %></h2>
-      <span class="block text-sm text-white/90"><%= note %></span>
-    </span>
-  <% end %>
+  <div class="relative flex flex-1 flex-col items-center justify-center gap-6 px-5 py-6 text-center">
+    <p class="text-xl font-bold tracking-wide text-white/75 [text-shadow:0_1px_6px_rgb(0_0_0/0.55)]"><%= t("top_vision.slogan") %></p>
+    <%= link_to new_vision_path, class: "flex min-h-11 items-center gap-2 rounded-full bg-white px-7 text-base font-bold text-ink no-underline shadow-card transition active:scale-95" do %>
+      <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+      <%= t("top_vision.button") %>
+    <% end %>
+  </div>
 </section>

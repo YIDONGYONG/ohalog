@@ -131,12 +131,9 @@ RSpec.describe "Visions", type: :request do
       expect(theirs.reload).not_to be_achieved
     end
 
-    it "shows the top priority vision first on the home page" do
-      other_vision = user.visions.create!(title: "Priority goal", content: "x", target_date: 2.years.from_now.to_date)
-      other_vision.toggle_top_priority!
+    it "shows the goal setting button first on the home page" do
       get root_path
-      expect(response.body).to include("Priority goal")
-      expect(response.body.index("top_vision")).to be < response.body.index("はじめの一歩")
+      expect(response.body.index("目標設定する")).to be < response.body.index("はじめの一歩")
     end
   end
 end

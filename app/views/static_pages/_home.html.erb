@@ -1,7 +1,7 @@
 <%# ホーム: 挨拶 → いちばん大事な目標 → 今日の気分 → 今日の一歩 → また始める → 明日の私へ %>
 <% home = @home %>
 <div class="page">
-  <%= render "static_pages/top_vision", home: home %>
+  <%= render "static_pages/top_vision" %>
 
   <%# ホームだけは写真を画面のいちばん上にしたいので、上の広告は写真の下に置く %>
   <% if ad_slots_visible? %><div class="ad-frame ad-frame-top"><%= render "shared/ad_slot", size: :banner %></div><% end %>
