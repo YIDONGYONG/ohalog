@@ -1,4 +1,4 @@
-<%# 自分のルーティン1件の行（基本の4つと同じ、アイコン＋名前＋輪）。locals: custom_routine, checked(今日できたか), movable/first/last(並べ替え用) %>
+<%# 自分のルーティン1件の行。基本の4つと同じ配置: [アイコン] [名前] [輪] の下に、[ボタン(2列ぶん)] [右端のリンク]。locals: custom_routine, checked(今日できたか) %>
 <% steps = custom_routine.steps %>
 <% sub = [ (t("custom_routines.minutes_label", count: custom_routine.minutes) if custom_routine.minutes && !steps.available?),
            (t("custom_routines.times_of_day.#{custom_routine.time_of_day}") unless custom_routine.time_of_day == "anytime"),
@@ -8,48 +8,38 @@
   <div class="min-w-0">
     <strong class="routine-row-title"><%= custom_routine.name %></strong>
     <%# おすすめから作った習慣は、いまの段階の内容を見せる（ごく小さな一歩から） %>
-    <% if steps.available? %>
-      <span class="routine-row-sub"><%= steps.current_text %></span>
-      <span class="block text-[11px] text-ink-muted"><%= t("custom_routines.step_label", step: steps.current, max: steps.max) %></span>
-    <% end %>
-    <% if sub.any? %><span class="routine-row-sub"><%= sub.join(" ・ ") %></span><% end %>
+    <% if steps.available? %><span class="routine-row-sub"><%= steps.current_text %></span><% end %>
+    <% details = [ (t("custom_routines.step_label", step: steps.current, max: steps.max) if steps.available?), *sub ].compact %>
+    <% if details.any? %><span class="block text-[11px] text-ink-muted"><%= details.join(" ・ ") %></span><% end %>
   </div>
   <%= render "routines/progress_ring", percent: checked ? 100 : 0 %>
 
-  <div class="col-span-3 mt-3 flex flex-col items-center gap-1">
+  <div class="col-span-2 col-start-1 row-start-2 mt-3">
     <% if checked %>
       <div class="success w-full justify-center !gap-1.5 !px-2 !py-1.5" role="status">
         <svg viewBox="0 0 24 24" class="success-check size-5 flex-none" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>
         <p class="text-xs font-bold"><%= t("custom_routines.done") %></p>
       </div>
-      <%= button_to t("custom_routines.undo"), uncheck_custom_routine_path(custom_routine), method: :delete, class: "cursor-pointer border-0 bg-transparent px-3 py-2.5 text-xs font-bold text-ink-muted underline-offset-2 hover:underline", form: { class: "contents" } %>
     <% elsif !custom_routine.active_on? %>
       <%# やらない曜日: 責めずに「今日はお休み」と見せる（チェックは出さない） %>
-      <p class="w-full rounded-2xl bg-surface-muted px-2 py-2 text-xs text-ink-muted" role="status"><%= t("custom_routines.rest_day") %></p>
+      <p class="w-full rounded-2xl bg-surface-muted px-2 py-2 text-center text-xs text-ink-muted" role="status"><%= t("custom_routines.rest_day") %></p>
     <% else %>
       <%= button_to t("custom_routines.check"), check_custom_routine_path(custom_routine), method: :post, class: "btn btn-primary w-full !py-2 text-xs", form: { class: "w-full" } %>
     <% end %>
+  </div>
+  <%# 右端は編集（並べ替え・段階を戻す操作は、編集画面にまとめる） %>
+  <div class="col-start-3 row-start-2 mt-3 flex flex-col items-end justify-self-end">
+    <%= link_to t("custom_routines.edit"), edit_custom_routine_path(custom_routine), class: "routine-row-link grid place-items-center" %>
+  </div>
+  <% if checked %>
+    <%= button_to t("custom_routines.undo"), uncheck_custom_routine_path(custom_routine), method: :delete, class: "routine-row-link", form: { class: "col-span-3 mt-1 justify-self-center" } %>
+  <% end %>
 
-    <%# 十分できたら、次の一歩をそっと勧める（押すかどうかは本人しだい。勝手には上がらない） %>
-    <% if steps.ready_for_next? %>
+  <%# 十分できたら、次の一歩をそっと勧める（押すかどうかは本人しだい。勝手には上がらない） %>
+  <% if steps.ready_for_next? %>
+    <div class="col-span-3 mt-2 space-y-1 text-center">
       <p class="text-[11px] leading-snug text-sage-deep"><%= t("custom_routines.ready_note", count: steps.checks_count) %></p>
       <%= button_to t("custom_routines.next_step"), step_custom_routine_path(custom_routine, direction: "next"), method: :patch, class: "btn btn-secondary w-full !py-2 text-xs", form: { class: "w-full" } %>
-    <% end %>
-
-    <%# 並べ替え(2つ以上あるとき)と編集 %>
-    <div class="flex items-center justify-center gap-1">
-      <% if local_assigns[:movable] %>
-        <%= button_to move_custom_routine_path(custom_routine, direction: "up"), method: :patch, disabled: local_assigns[:first], class: "grid size-11 place-items-center rounded-full text-ink-muted disabled:opacity-30", aria: { label: t("custom_routines.move_up") }, form: { class: "contents" } do %>
-          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
-        <% end %>
-        <%= button_to move_custom_routine_path(custom_routine, direction: "down"), method: :patch, disabled: local_assigns[:last], class: "grid size-11 place-items-center rounded-full text-ink-muted disabled:opacity-30", aria: { label: t("custom_routines.move_down") }, form: { class: "contents" } do %>
-          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        <% end %>
-      <% end %>
-      <%= link_to t("custom_routines.edit"), edit_custom_routine_path(custom_routine), class: "grid min-h-11 place-items-center px-2 text-xs font-bold text-ink-muted" %>
     </div>
-    <% if steps.can_go_back? %>
-      <%= button_to t("custom_routines.back_step"), step_custom_routine_path(custom_routine, direction: "back"), method: :patch, class: "cursor-pointer border-0 bg-transparent px-3 py-2 text-[11px] font-bold text-ink-muted underline-offset-2 hover:underline", form: { class: "contents" } %>
-    <% end %>
-  </div>
+  <% end %>
 </section>

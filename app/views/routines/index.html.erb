@@ -1,7 +1,7 @@
 <%# ルーティン一覧: 4つのコアルーティンをカードで表示 %>
 <div class="page">
   <header class="mx-auto flex max-w-md items-center gap-2 px-5 pt-6 pb-3">
-    <h1 class="text-2xl font-extrabold tracking-tight text-ink">今日の進み</h1>
+    <h1 class="text-2xl font-extrabold tracking-tight text-ink">Routine</h1>
     <% if @routines.any? %><span class="grid size-6 place-items-center rounded-full bg-sage-tint text-xs font-bold text-sage-deep"><%= @routines.size %></span><% end %>
   </header>
 
@@ -29,9 +29,8 @@
         <span class="text-xs text-ink-muted"><%= @custom_routines.size %> / <%= CustomRoutine::MAX_PER_USER %></span>
       </div>
       <div class="space-y-3">
-        <% @custom_routines.each_with_index do |custom_routine, index| %>
-          <%= render "custom_routines/custom_routine", custom_routine: custom_routine, checked: @custom_checked_ids.include?(custom_routine.id),
-                     movable: @custom_routines.size > 1, first: index.zero?, last: index == @custom_routines.size - 1 %>
+        <% @custom_routines.each do |custom_routine| %>
+          <%= render "custom_routines/custom_routine", custom_routine: custom_routine, checked: @custom_checked_ids.include?(custom_routine.id) %>
         <% end %>
         <%# 追加カード: 鉛筆アイコン + 白い角丸の「+」ボタン %>
         <% if @custom_routines.size < CustomRoutine::MAX_PER_USER %>
@@ -42,10 +41,6 @@
         <% end %>
         <% end %>
       </div>
-      <% if @custom_routines.size >= CustomRoutine::MAX_PER_USER %>
-        <p class="px-1 text-xs text-ink-muted"><%= t("custom_routines.limit_note", count: CustomRoutine::MAX_PER_USER) %></p>
-      <% end %>
-      <p class="px-1 text-xs leading-relaxed text-ink-muted"><%= t("custom_routines.note") %></p>
     </section>
   </main>
 </div>

@@ -203,8 +203,6 @@ ja:
     done: 今日できました
     undo: 取り消す
     minutes_label: 目安 %{count}分
-    limit_note: 作れるのは%{count}つまでです。
-    note: 自分のルーティンは、基本の4つとは別です。レベルの判定には影響しません。
     form:
       weekdays: やる曜日
       time_of_day: 時間帯

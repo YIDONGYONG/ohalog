@@ -33,8 +33,17 @@ RSpec.describe "自分のルーティン", type: :request do
     CustomRoutine::MAX_PER_USER.times { post custom_routines_path, params: valid }
     expect { post custom_routines_path, params: valid }.not_to change(CustomRoutine, :count)
     get routines_path
-    expect(response.body).to include("つまでです")
+    # 上限に達したら追加の入口を出さない（案内文は表示しない）
     expect(response.body).not_to include("＋ 自分のルーティンを追加")
+    expect(response.body).not_to include("つまでです")
+  end
+
+  it "並べ替えは編集画面から行う" do
+    2.times { |i| post custom_routines_path, params: { custom_routine: valid[:custom_routine].merge(name: "習慣#{i}") } }
+    get edit_custom_routine_path(user.custom_routines.in_order.first)
+    expect(response.body).to include("1つ上へ", "1つ下へ")
+    get routines_path
+    expect(response.body).not_to include("1つ下へ")
   end
 
   it "更新と削除ができる" do
