@@ -143,8 +143,9 @@
   .topnav-link { @apply text-sm font-bold text-ink-muted transition hover:text-sage-deep; }
   .topnav-link-active { @apply text-sage-deep; }
   /* 下部タブ: 画面下に張り付く白いバー（上だけ角丸）。選ばれたタブは濃い緑で塗りつぶし。ホームバーの安全領域も避ける */
-  .tabbar { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); @apply fixed inset-x-0 bottom-0 z-40 mx-auto flex max-w-md items-stretch justify-between rounded-t-3xl bg-card px-2 pt-2 shadow-[0_-8px_28px_rgb(31_61_49/0.10)] md:hidden; }
-  .tab { @apply flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-0.5 border-0 bg-transparent px-0.5 py-1.5 text-[11px] whitespace-nowrap text-ink-faint no-underline; }
+  /* 下から少し浮かせた、半透明（すりガラス風）の丸いバー */
+  .tabbar { bottom: max(0.75rem, env(safe-area-inset-bottom)); @apply fixed inset-x-3 z-40 mx-auto flex max-w-104 items-stretch justify-between rounded-full border border-white/80 bg-card/65 p-1.5 shadow-[0_8px_28px_rgb(31_61_49/0.18)] backdrop-blur-xl backdrop-saturate-150 md:hidden; }
+  .tab { @apply flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-0.5 rounded-full border-0 bg-transparent px-0.5 py-2 text-[11px] whitespace-nowrap text-ink-body no-underline; }
   .tab svg { @apply size-6; }
   /* 中央の追加ボタン: バーから半分浮かせた丸いボタン。隠れている間はキーボードでも選べない（invisible） */
   .tab-add { @apply invisible absolute -top-6 left-1/2 grid size-15 -translate-x-1/2 translate-y-4 scale-50 place-items-center rounded-full bg-brand text-white no-underline opacity-0 shadow-[0_8px_20px_rgb(31_61_49/0.30)] ring-4 ring-canvas transition-all duration-300 motion-reduce:transition-none; }
@@ -152,7 +153,8 @@
   /* ボタンが出ている間は、右側のタブを寄せて中央を空ける */
   .tab-add + .tab { @apply transition-[margin] duration-300 motion-reduce:transition-none; }
   .tab-add.is-visible + .tab { @apply ml-17; }
-  .tab-active { @apply font-bold text-brand; }
+  /* 今いる画面は、半透明の丸い背景で示す */
+  .tab-active { @apply bg-ink/8 font-bold text-brand; }
   .tab-active svg { fill: currentColor; fill-opacity: 0.2; stroke-width: 2.4; }
   /* 濃い緑のゴールカード（ホーム）。白文字・白い丸ボタン */
   .goal-card { @apply flex items-center gap-3.5 rounded-3xl bg-linear-to-br from-brand to-brand-2 p-4 text-white no-underline shadow-cta; }
