@@ -35,6 +35,11 @@
         <% if (meditation = home.extra_meditation) %>
           <%= render "static_pages/goal_button", routine: meditation, label: home.step_goal(meditation), note: home.today_note(meditation) %>
         <% end %>
+
+        <%# 自分で追加した習慣は、瞑想の下に同じ形で並べる（上で大きく出している1つは除く） %>
+        <% (home.todays_habits - [ home.focus_habit(flash[:fresh_custom_routine_id]) ]).each do |habit| %>
+          <%= render "static_pages/habit_button", habit: habit %>
+        <% end %>
       </div>
     </section>
     <% end %>

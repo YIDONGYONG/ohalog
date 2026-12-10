@@ -10,8 +10,9 @@
   </section>
 <% end %>
 
+<%# 残りの習慣。基本のルーティンがある人は、下の「今日の一歩」の中（瞑想の下）に並べる %>
 <% others = home.todays_habits - [ focus ] %>
-<% if others.any? %>
+<% if others.any? && !home.started? %>
   <section class="space-y-2" aria-labelledby="other-habits-title">
     <h2 id="other-habits-title" class="eyebrow px-1"><%= t("home.others") %></h2>
     <% others.each do |habit| %>

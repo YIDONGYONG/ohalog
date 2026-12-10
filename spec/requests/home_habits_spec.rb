@@ -94,6 +94,17 @@ RSpec.describe "ホームは自分で選んだ習慣が主役", type: :request d
     expect(timer.at_css("form")["action"]).to eq check_custom_routine_path(habit("lib_study"), back_to: "home")
   end
 
+  it "基本のルーティンがある人には、追加した習慣を瞑想の下に並べる" do
+    post routines_path
+    start("lib_sleep")
+    habit("lib_sleep").check!
+    get root_path
+    labels = page.css("a.goal-card").map { |node| node.text.squish }
+    expect(labels.last).to include("いつもより15分長く寝る", "できました")
+    expect(labels[-2]).to include(user.routines.find_by!(category: :meditation).goal)
+    expect(response.body).not_to include("ほかの習慣")
+  end
+
   it "基本のルーティンがある人は、自分の習慣の下に出る" do
     post routines_path
     start("lib_sleep")
