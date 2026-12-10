@@ -42,3 +42,6 @@ application.register("habit-wizard", HabitWizardController)
 
 import CenterSelectedController from "./center_selected_controller"
 application.register("center-selected", CenterSelectedController)
+
+import ShareCardController from "./share_card_controller"
+application.register("share-card", ShareCardController)

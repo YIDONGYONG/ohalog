@@ -44,6 +44,10 @@
     </section>
     <% end %>
 
+    <%# 今日できた日は、記録を画像にして共有できる %>
+    <% share_card = ShareCard.new(stats: @stats, total_days: current_user.practiced_dates.size) %>
+    <%= render "static_pages/share_card", card: share_card if share_card.available? %>
+
     <%# できた日のカレンダー。「今日の一歩」のすぐ下 %>
     <%= render "static_pages/calendar", stats: @stats, month: @month %>
 

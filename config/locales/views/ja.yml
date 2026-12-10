@@ -907,3 +907,14 @@ ja:
         habit: 習慣
         step: 小さな一歩
         cue: やるタイミング
+  share_card:
+    button: 画像にしてシェアする
+    streak: "%{count}日連続でできました！"
+    total: "これまで%{count}日できました！"
+    unit: 日
+    tagline: ごく小さな一歩を、続けています
+    brand: "おはログ"
+    saved: 画像を保存しました。SNS に添付して投稿できます。
+    text:
+      streak: "小さな一歩が%{count}日連続！ #おはログ"
+      total: "小さな一歩を%{count}日できました #おはログ"

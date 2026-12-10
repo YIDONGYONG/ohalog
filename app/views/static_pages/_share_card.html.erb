@@ -1,0 +1,12 @@
+<%# できた日の記録を、画像にして共有する。画像は端末の中で作る（サーバーには送らない）。locals: card %>
+<section class="card space-y-3 text-center" data-controller="share-card"
+         data-share-card-number-value="<%= card.number %>"
+         data-share-card-headline-value="<%= t("share_card.#{card.kind}", count: card.number) %>"
+         data-share-card-unit-value="<%= t("share_card.unit", count: card.number) %>"
+         data-share-card-tagline-value="<%= t("share_card.tagline") %>"
+         data-share-card-brand-value="<%= t("share_card.brand") %>"
+         data-share-card-text-value="<%= t("share_card.text.#{card.kind}", count: card.number) %> <%= root_url %>">
+  <p class="text-lg font-bold text-ink"><%= t("share_card.#{card.kind}", count: card.number) %></p>
+  <button type="button" class="btn btn-primary w-full" data-action="share-card#share"><%= t("share_card.button") %></button>
+  <p class="hidden text-xs text-ink-muted" data-share-card-target="saved" role="status"><%= t("share_card.saved") %></p>
+</section>
