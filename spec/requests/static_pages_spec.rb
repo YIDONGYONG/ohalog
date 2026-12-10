@@ -20,18 +20,18 @@ RSpec.describe "StaticPages", type: :request do
     it "shows a single step with one start button, then the finished state" do
       post routines_path
       get root_path
-      expect(response.body).to include("今日の一歩を始める").and include("玄関の前に10秒立つ")
+      expect(response.body).to include("goal-card").and include("玄関の前に10秒立つ")
 
-      expect(response.body).to include("瞑想も始める")
+      expect(response.body.scan('class="goal-card"').size).to eq 2
 
       user.routines.find_by(category: :meditation).record_achieved!
       get root_path
-      expect(response.body).not_to include("瞑想も始める")
+      expect(response.body.scan('class="goal-card"').size).to eq 1
 
       user.routines.reject(&:meditation?).each { |r| r.record_achieved! }
       get root_path
       expect(response.body).to include("今日の一歩、できました")
-      expect(response.body).not_to include("今日の一歩を始める")
+      expect(response.body).not_to include("goal-card")
     end
   end
 end
