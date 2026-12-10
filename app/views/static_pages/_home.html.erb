@@ -1,11 +1,9 @@
-<%# ホーム（今日）: 挨拶 → いちばん大事な目標 → 今日の一歩 → 積み上げた朝 → また始める → 希望の根拠 → 明日の私へ %>
+<%# ホーム: 挨拶 → いちばん大事な目標 → 今日の一歩 → 積み上げた朝 → また始める → 希望の根拠 → 明日の私へ %>
 <% home = @home %>
 <div class="page">
-  <%= render "shared/hero",
-             title: safe_join(home.greeting, tag.br),
-             lead: "#{home.clock_text}・#{current_user_name} さん", art: true %>
+  <%= render "static_pages/greeting" %>
 
-  <main class="page-body max-w-md space-y-4">
+  <main class="mx-auto max-w-md space-y-4 px-4">
 
     <%# はじめての方へ（ルーティンをまだ始めていない間だけ） %>
     <%= render "static_pages/welcome" unless home.started? %>
