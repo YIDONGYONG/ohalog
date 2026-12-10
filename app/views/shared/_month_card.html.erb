@@ -1,9 +1,12 @@
-<%# 月を選ぶカード: 上に年、真ん中に大きく月の数字、下に「月」。url が nil の月は薄くして押せない。locals: month, selected, url %>
-<% card = "flex w-full flex-col items-center gap-1 rounded-2xl py-3 no-underline #{selected ? "bg-brand text-white shadow-card" : "bg-card text-ink"}" %>
+<%# 月を選ぶカード: 上に年、真ん中に大きく月の数字、下に「月」。url が nil の月は薄くして押せない。
+    locals: month, selected, url, compact(高さを低くする。省略時は false) %>
+<% compact = local_assigns.fetch(:compact, false) %>
+<% card = "flex w-full flex-col items-center no-underline #{compact ? "h-13 justify-center rounded-xl" : "gap-1 rounded-2xl py-3"} #{selected ? "bg-brand text-white shadow-card" : "bg-card text-ink"}" %>
+<% small = "#{compact ? "text-[10px] leading-3" : "text-xs"} #{"text-ink-muted" unless selected}" %>
 <% content = capture do %>
-  <span class="text-xs <%= "text-ink-muted" unless selected %>"><%= month.year %></span>
-  <span class="text-2xl font-bold tabular-nums"><%= month.month %></span>
-  <span class="text-xs <%= "text-ink-muted" unless selected %>">月</span>
+  <span class="<%= small %>"><%= month.year %></span>
+  <span class="<%= compact ? "text-lg leading-5" : "text-2xl" %> font-bold tabular-nums"><%= month.month %></span>
+  <span class="<%= small %>">月</span>
 <% end %>
 <% if url %>
   <%= link_to content, url, class: card, aria: { label: l(month, format: t("monthly_reports.show.month_format")), current: ("date" if selected) } %>

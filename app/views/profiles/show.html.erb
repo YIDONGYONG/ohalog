@@ -8,7 +8,7 @@
       <% (1..12).each do |number| %>
         <% month = Date.new(this_month.year, number, 1) %>
         <div class="w-[4.25rem] flex-none" <%= "data-center-selected-target=selected".html_safe if month == this_month %>>
-          <%= render "shared/month_card", month: month, selected: month == this_month,
+          <%= render "shared/month_card", month: month, selected: month == this_month, compact: true,
                                           url: (monthly_report_path(month: month.strftime("%Y-%m")) if month <= this_month) %>
         </div>
       <% end %>
