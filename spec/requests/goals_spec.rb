@@ -160,6 +160,25 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     end
   end
 
+  it "目標の画面に、人気の上位10個が順番どおりに出る。11位より下は出ない" do
+    get new_goal_path
+    names = CustomRoutine::LIBRARY_PRESETS.keys.map { |key| I18n.t("goals.habits.#{key}") }
+    shown = Nokogiri::HTML(response.body).css("main a strong").map { |node| node.text.strip }
+    expect(shown.last(10)).to eq names.first(10)
+    expect(shown).not_to include(names[10])
+    expect(response.body).to include("人気の習慣 TOP10", "10位")
+  end
+
+  it "目標の画面にも、ルーティンと同じ「＋」がある。段階を選ぶ画面にはない" do
+    get new_goal_path
+    plus = Nokogiri::HTML(response.body).at_css("a.tab-add")
+    expect(plus["href"]).to eq new_custom_routine_path
+    expect(plus["data-controller"]).to eq "scroll-reveal"
+
+    get new_goal_path(habit: "lib_sleep")
+    expect(response.body).not_to include('class="tab-add"')
+  end
+
   it "下部の「目標」タブから開く" do
     get routines_path
     tab = Nokogiri::HTML(response.body).css("nav.tabbar a").find { |a| a.text.strip == "目標" }

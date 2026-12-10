@@ -56,6 +56,8 @@ class CustomRoutine < ApplicationRecord
     "lib_mood" => { icon: "heart", minutes: [ nil, nil, nil, nil, nil, nil ] },
     "lib_study" => { icon: "pen", minutes: [ 5, 10, 15, 20, 30, 30 ] }
   }.freeze
+  # 「目標」の画面に最初から出す、人気の上位の数
+  TOP_LIBRARY_COUNT = 10
   # 段階を選んで始められる習慣すべて
   STAGED_PRESETS = GOAL_PRESETS.merge(LIBRARY_PRESETS).freeze
   # 期限の欄にはじめから入れておく日数
