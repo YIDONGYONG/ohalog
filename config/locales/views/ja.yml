@@ -604,6 +604,10 @@ ja:
     remaining: "あと%{count}回できたら、次の段階に挑戦できます"
     minimum_hint: 忙しい日は、少しだけでも大丈夫です
 
+  confirm_dialog:
+    cancel: キャンセル
+    ok: はい
+
   attendance:
     check_in: 今日の出席をする（これまで%{count}日）
     done: 今日は出席しました（これまで%{count}日）

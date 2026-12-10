@@ -87,6 +87,8 @@ RSpec.describe "SMART目標の今日の記録", type: :request do
     form = Nokogiri::HTML(response.body).at_css(%(form[data-turbo-confirm][action="#{custom_routine_path(routine)}"]))
     expect(form["data-turbo-confirm"]).to include("「#{routine.name}」を削除しますか？")
     expect(form.at_css('input[name="_method"]')["value"]).to eq "delete"
+    # ブラウザ標準の確認窓が出ない環境があるので、アプリ内の確認窓を置く
+    expect(Nokogiri::HTML(response.body).css("#confirm_dialog button").map { |b| b.text.strip }).to eq %w[キャンセル はい]
 
     expect { delete custom_routine_path(routine) }.to change(CustomRoutine, :count).by(-1)
     expect(response).to redirect_to(routines_path)

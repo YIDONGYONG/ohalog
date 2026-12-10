@@ -1,5 +1,6 @@
 import "@hotwired/turbo-rails"
 import "./controllers"
+import "./confirm_dialog"
 
 // 完了通知のタップでアプリを開くための Service Worker(キャッシュはしない)
 if ("serviceWorker" in navigator) {

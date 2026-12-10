@@ -1,0 +1,9 @@
+<%# 削除などの前にたずねる、アプリ内の確認窓。ブラウザ標準の確認窓は出ない環境があるので、自分で描く。
+    質問の文は data-turbo-confirm の値が入る（app/javascript/confirm_dialog.js） %>
+<dialog id="confirm_dialog" class="m-auto w-[min(20rem,calc(100vw-3rem))] rounded-3xl border-0 bg-card p-5 text-ink shadow-card backdrop:bg-black/45" aria-labelledby="confirm_dialog_message">
+  <p id="confirm_dialog_message" class="text-center text-sm leading-relaxed font-bold whitespace-pre-line [overflow-wrap:anywhere]"></p>
+  <form method="dialog" class="mt-5 grid grid-cols-2 gap-3">
+    <button value="cancel" class="btn btn-secondary w-full" autofocus><%= t("confirm_dialog.cancel") %></button>
+    <button value="ok" class="btn btn-primary w-full"><%= t("confirm_dialog.ok") %></button>
+  </form>
+</dialog>
