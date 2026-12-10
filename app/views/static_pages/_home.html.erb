@@ -18,9 +18,9 @@
         <% if home.all_done_today? %>
           <p class="eyebrow">今日の一歩</p>
           <p class="text-xl leading-relaxed font-bold text-ink">今日の一歩、できました。</p>
-          <p class="text-sm leading-relaxed text-ink-muted">
-            <%= home.done_labels.any? ? "#{home.done_labels.to_sentence(words_connector: '、', two_words_connector: '、', last_word_connector: '、')}の芽が、ひとつ育ちました。" : "今日はゆっくり休みましょう。それも大切な一日です。" %>
-          </p>
+          <% if home.done_labels.empty? %>
+            <p class="text-sm leading-relaxed text-ink-muted">今日はゆっくり休みましょう。それも大切な一日です。</p>
+          <% end %>
         <% else %>
           <% routine = home.step_routine %>
           <div class="tone-<%= routine.category %> space-y-1">
