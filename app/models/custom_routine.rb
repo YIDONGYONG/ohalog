@@ -62,6 +62,8 @@ class CustomRoutine < ApplicationRecord
   STAGED_PRESETS = GOAL_PRESETS.merge(LIBRARY_PRESETS).freeze
   # 期限の欄にはじめから入れておく日数
   DEFAULT_DEADLINE_DAYS = 30
+  # アラームにはじめから入れておく時刻（0時からの分）: 9時・13時・18時
+  DEFAULT_ALARM_TIMES = [ 9 * 60, 13 * 60, 18 * 60 ].freeze
 
   belongs_to :user
   has_many :checks, class_name: "CustomRoutineCheck", dependent: :destroy
@@ -114,6 +116,18 @@ class CustomRoutine < ApplicationRecord
   # ブラウザに残すタイマーの状態の名前（基本の4つのカテゴリ名と重ならないようにする）
   def timer_key = "custom-#{id}"
 
+  # 水の習慣の杯数は WaterCups が担当する（cups は今日の杯数のカラム）
+  def cups_tracker = WaterCups.new(self)
+
+  # フォームの ON/OFF と時刻（"09:00"）からアラームを設定する。OFF なら空。読めない時刻は除く
+  def assign_alarm(on, times)
+    minutes = Array(times).filter_map do |text|
+      match = text.to_s.match(/\A([01]\d|2[0-3]):([0-5]\d)\z/)
+      match && (match[1].to_i * 60 + match[2].to_i)
+    end
+    self.alarm_times = on.present? ? minutes.uniq.sort.first(DEFAULT_ALARM_TIMES.size) : []
+  end
+
   # 段階（ステップ）の進み方は HabitSteps が担当する
   def steps = HabitSteps.new(self)
 
@@ -144,6 +158,7 @@ class CustomRoutine < ApplicationRecord
 
   def uncheck!(date = Date.current)
     checks.where(checked_on: date).destroy_all
+    update_columns(cups: 0) if cups_on == date
   end
 
   private

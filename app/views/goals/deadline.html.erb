@@ -30,6 +30,7 @@
         <% end %>
         <%= form.label :deadline_on, t(".deadline"), class: "block text-lg font-bold text-ink" %>
         <%= form.date_field :deadline_on, value: params[:deadline_on].presence || Date.current + CustomRoutine::DEFAULT_DEADLINE_DAYS, min: Date.current, class: "field-input text-center" %>
+        <%= render "custom_routines/alarm_fields", routine: @routine if @routine.cups_tracker.available? %>
         <%= form.submit t(".done"), class: "btn btn-primary w-full" %>
         <%= form.submit t(".skip"), name: "skip_deadline", class: "w-full cursor-pointer border-0 bg-transparent py-2 text-sm font-bold text-ink-muted" %>
       </div>

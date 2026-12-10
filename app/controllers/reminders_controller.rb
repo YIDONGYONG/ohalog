@@ -9,7 +9,7 @@ class RemindersController < ApplicationController
     given = request.headers["X-Reminder-Token"].to_s
     return head :not_found if token.blank? || !ActiveSupport::SecurityUtils.secure_compare(given, token)
 
-    render json: { sent: MorningReminder.new.call }
+    render json: { sent: MorningReminder.new.call + WaterReminder.new.call }
   end
 
   # 起きる時間を設定する。空にすると通知しない

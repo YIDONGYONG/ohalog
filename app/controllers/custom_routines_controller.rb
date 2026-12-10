@@ -1,6 +1,6 @@
 # 自分のルーティンの作成・編集・削除と、今日のチェック。基本の4つ（RoutinesController）とは別に扱う
 class CustomRoutinesController < ApplicationController
-  before_action :set_custom_routine, only: %i[edit update destroy check uncheck move step]
+  before_action :set_custom_routine, only: %i[edit update destroy check uncheck move step cups]
 
   def new
     # 下部の「＋」はいつでも押せるので、上限のときは入力させる前に知らせる
@@ -23,6 +23,7 @@ class CustomRoutinesController < ApplicationController
   def edit; end
 
   def update
+    @custom_routine.assign_alarm(params[:alarm_on], params[:alarm_times]) if params.key?(:alarm_times)
     if @custom_routine.update(custom_routine_params)
       redirect_to routines_path, notice: t("custom_routines.flash.updated")
     else
@@ -55,10 +56,32 @@ class CustomRoutinesController < ApplicationController
     was_checked = @custom_routine.checked_on?
     @custom_routine.check!(kind: params[:kind] == "minimum" ? "minimum" : "full")
     # この1回で今日の分が全部そろったら、次の画面で大きく祝う
-    flash[:fresh_all_done] = true if !was_checked && TodaySummary.new(current_user).all_done?
+    flash[:fresh_all_done] = true if !was_checked && all_done_today?
     # 次の画面で、この習慣にだけ達成の演出を出す
     flash[:fresh_custom_routine_id] = @custom_routine.id
     redirect_to return_path, status: :see_other, notice: t("custom_routines.flash.checked")
+  end
+
+  # 水を飲んだ杯数。全部飲んだら「できた」になる。画面の位置が動かないように、その場所だけを差し替える
+  def cups
+    return head :not_found unless @custom_routine.cups_tracker.available?
+
+    was_checked = @custom_routine.checked_on?
+    @custom_routine.cups_tracker.set!(params[:count])
+    completed = !was_checked && @custom_routine.checked_on?
+    all_done = completed && all_done_today?
+
+    respond_to do |format|
+      format.turbo_stream do
+        flash.now[:fresh_custom_routine_id] = @custom_routine.id if completed
+        render turbo_stream: cups_streams(all_done)
+      end
+      format.html do
+        flash[:fresh_custom_routine_id] = @custom_routine.id if completed
+        flash[:fresh_all_done] = true if all_done
+        redirect_to return_path, status: :see_other
+      end
+    end
   end
 
   # 間違えて押したときに、今日の分だけ取り消す
@@ -68,6 +91,22 @@ class CustomRoutinesController < ApplicationController
   end
 
   private
+
+  def all_done_today? = TodaySummary.new(current_user).all_done?
+
+  # 押した画面（ホームの大きいカード / ルーティン一覧の行）を差し替え、全部そろったらお祝いを重ねる
+  def cups_streams(all_done)
+    streams =
+      if params[:back_to] == "home"
+        [ turbo_stream.replace("today_habit", partial: "static_pages/today_habit", locals: { habit: @custom_routine }) ]
+      else
+        [ turbo_stream.replace(@custom_routine, partial: "custom_routines/custom_routine",
+                                                locals: { custom_routine: @custom_routine, checked: @custom_routine.checked_on? }),
+          turbo_stream.replace("routine_summary", partial: "routines/summary", locals: { summary: TodaySummary.new(current_user) }) ]
+      end
+    streams << turbo_stream.append_all("body", partial: "routines/celebration") if all_done
+    streams
+  end
 
   # 消した行を取り除き、今日の達成の割合と「n / 3」を合わせる
   def removal_streams

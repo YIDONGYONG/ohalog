@@ -68,5 +68,7 @@
     <%= form.date_field :deadline_on, class: "field-input" %>
   </div>
 
+  <%= render "custom_routines/alarm_fields", routine: custom_routine if custom_routine.persisted? && custom_routine.cups_tracker.available? %>
+
   <%= form.submit t("custom_routines.form.save"), class: "btn btn-primary w-full" %>
 <% end %>

@@ -163,6 +163,12 @@ ja:
     ready_note: この段階が%{count}回できました
     next_step: 次の一歩へ進む
     back_step: ひとつ前に戻る
+    cups:
+      count: "%{count_cups} / %{target}杯"
+    alarm:
+      title: アラーム
+      drink: "水を飲みませんか？（%{count_cups} / %{target}杯）"
+      left: "あと%{left}杯です（%{count_cups} / %{target}杯）"
     preset_steps:
       lib_sleep: ["いつもより15分長く寝る", "いつもより30分長く寝る", "いつもより45分長く寝る", "いつもより1時間長く寝る", "6.5時間以上寝る", "毎日7〜8時間寝る"]
       lib_early_bed: ["寝る時間のアラームを設定する", "15分早く寝る", "30分早く寝る", "45分早く寝る", "1時間早く寝る", "目標の時刻に寝る（週6日）"]

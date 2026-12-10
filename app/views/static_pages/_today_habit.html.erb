@@ -15,6 +15,8 @@
     <% if habit.habit_plan %><%= link_to t("habit_plans.view"), habit_plan_path(habit.habit_plan), class: "block py-1 text-xs font-bold text-sage-deep underline" %><% end %>
   </div>
 
+  <%= render "custom_routines/cups", habit: habit, back_to: "home" if habit.cups_tracker.available? %>
+
   <% if checked %>
     <span data-controller="timer-clear" data-timer-clear-activity-key-value="<%= habit.timer_key %>" hidden></span>
     <div class="success w-full justify-center !gap-1.5 <%= "success-fresh" if fresh %>" role="status">
@@ -36,7 +38,7 @@
       <%= render "routines/ring_timer", activity_key: habit.timer_key, label: habit.name, anchor: "today_habit",
                                         url: check_custom_routine_path(habit, back_to: "home"), seconds: seconds, pauseable: true %>
     </div>
-  <% else %>
+  <% elsif !habit.cups_tracker.available? %>
     <%= button_to t("custom_routines.check"), check_custom_routine_path(habit, back_to: "home"), class: "btn btn-primary btn-lg w-full", form: { class: "contents" } %>
   <% end %>
 

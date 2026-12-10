@@ -31,6 +31,8 @@ Rails.application.routes.draw do
       delete :uncheck
       patch :move
       patch :step
+      # 水の習慣: 飲んだ杯数
+      patch :cups
     end
   end
   resources :routines, only: %i[index create] do

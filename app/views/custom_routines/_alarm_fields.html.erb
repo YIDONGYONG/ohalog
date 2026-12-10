@@ -1,0 +1,27 @@
+<%# 水のアラーム: ON/OFF と3つの時刻。locals: routine %>
+<% times = routine.alarm_times.presence || CustomRoutine::DEFAULT_ALARM_TIMES %>
+<fieldset class="space-y-2">
+  <div class="flex items-center justify-between">
+    <p class="text-lg font-bold text-ink"><%= t("custom_routines.alarm.title") %></p>
+    <label class="cursor-pointer">
+      <%= check_box_tag :alarm_on, "1", routine.alarm_times.any?, class: "peer sr-only", aria: { label: t("custom_routines.alarm.title") } %>
+      <span class="grid h-9 w-16 place-items-center rounded-full border-2 border-transparent bg-surface-muted text-sm font-bold text-ink-muted peer-checked:border-brand peer-checked:bg-amber-soft peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">ON</span>
+    </label>
+  </div>
+  <div class="grid grid-cols-3 gap-2">
+    <% CustomRoutine::DEFAULT_ALARM_TIMES.size.times do |index| %>
+      <%= time_field_tag "alarm_times[]", minutes_to_time(times[index]), id: "alarm_time_#{index}", class: "field-input !px-1 text-center", aria: { label: "#{t("custom_routines.alarm.title")} #{index + 1}" } %>
+    <% end %>
+  </div>
+  <%# 通知を受け取るための端末の登録。通知の鍵が設定されている環境だけ表示 %>
+  <% if PushSender.configured? %>
+    <div class="space-y-2" data-controller="push" data-push-public-key-value="<%= PushSender.public_key %>"
+         data-push-on="<%= t("reminders.state.on") %>" data-push-off="<%= t("reminders.state.off") %>"
+         data-push-denied="<%= t("reminders.state.denied") %>" data-push-unsupported="<%= t("reminders.state.unsupported") %>"
+         data-push-error="<%= t("reminders.state.error") %>"
+         data-push-enable-label="<%= t("reminders.enable") %>" data-push-disable-label="<%= t("reminders.disable") %>">
+      <p class="text-xs text-ink-muted" data-push-target="status" role="status"></p>
+      <button type="button" class="btn btn-secondary w-full" data-push-target="button" data-action="push#toggle"><%= t("reminders.enable") %></button>
+    </div>
+  <% end %>
+</fieldset>

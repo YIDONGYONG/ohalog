@@ -7,6 +7,9 @@ module ApplicationHelper
     t("goals.deadline_text.#{key}", date: l(date, format: "%-m月%-d日"), count: days)
   end
 
+  # 0時からの分を、時刻の入力欄の形 "09:00" にする（nil は空欄）
+  def minutes_to_time(minutes) = minutes && format("%02d:%02d", *minutes.divmod(60))
+
   def current_user_name
     return unless current_user
 

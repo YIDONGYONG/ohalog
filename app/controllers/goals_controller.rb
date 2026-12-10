@@ -7,6 +7,8 @@ class GoalsController < ApplicationController
     return redirect_full if full?
 
     @routine = build_routine(@key)
+    # 水の習慣は、アラームを ON にした状態から選んでもらう
+    @routine.alarm_times = CustomRoutine::DEFAULT_ALARM_TIMES if @routine.cups_tracker.available?
     render :deadline
   end
 
@@ -23,6 +25,7 @@ class GoalsController < ApplicationController
 
     @routine = build_routine(@key)
     @routine.step = chosen_step(@routine)
+    @routine.assign_alarm(params[:alarm_on], params[:alarm_times]) if @routine.cups_tracker.available?
     @routine.deadline_on = params[:deadline_on].presence unless params[:skip_deadline]
     if @routine.save
       redirect_to root_path, notice: t("goals.created", name: @routine.name)

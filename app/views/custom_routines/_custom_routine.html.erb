@@ -30,9 +30,12 @@
     <%= render "routines/ring_timer", activity_key: custom_routine.timer_key, label: custom_routine.name, anchor: dom_id(custom_routine),
                                       url: check_custom_routine_path(custom_routine), seconds: timer_seconds, pauseable: true %>
   <% else %>
-  <%= render "routines/progress_ring", percent: checked ? 100 : 0 %>
+  <% cups = custom_routine.cups_tracker %>
+  <% percent = checked ? 100 : (cups.available? ? cups.count * 100 / cups.target : 0) %>
+  <%= render "routines/progress_ring", percent: percent %>
 
-  <div class="col-span-3 col-start-1 row-start-2 mt-3">
+  <div class="col-span-3 col-start-1 row-start-2 mt-3 space-y-2">
+    <%= render "custom_routines/cups", habit: custom_routine, back_to: nil if cups.available? && custom_routine.active_on? %>
     <% if checked %>
       <%# ブラウザに残っているタイマーの状態を片付ける %>
       <span data-controller="timer-clear" data-timer-clear-activity-key-value="<%= custom_routine.timer_key %>" hidden></span>
@@ -45,7 +48,7 @@
     <% elsif !custom_routine.active_on? %>
       <%# やらない曜日: 責めずに「今日はお休み」と見せる（チェックは出さない） %>
       <p class="w-full rounded-2xl bg-surface-muted px-2 py-2 text-center text-xs text-ink-muted" role="status"><%= t("custom_routines.rest_day") %></p>
-    <% else %>
+    <% elsif !cups.available? %>
       <%= button_to t("custom_routines.check"), check_custom_routine_path(custom_routine), method: :post, class: "btn btn-primary w-full !py-2 text-xs", form: { class: "w-full" } %>
     <% end %>
   </div>
