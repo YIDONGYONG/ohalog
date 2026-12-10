@@ -153,7 +153,7 @@ RSpec.describe "自分のルーティンのおすすめ", type: :request do
 
   it "作成画面におすすめの一覧を表示する" do
     get new_custom_routine_path
-    expect(response.body).to include("おすすめから選ぶ").and include("水を1杯飲む").and include("朝の散歩")
+    expect(response.body).to include("おすすめから選ぶ").and include("水を飲む").and include("朝の散歩")
   end
 
   it "おすすめを選ぶと、名前・目安の時間・時間帯が入った状態で開く" do

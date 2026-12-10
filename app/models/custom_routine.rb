@@ -57,6 +57,9 @@ class CustomRoutine < ApplicationRecord
     transaction { list.each_with_index { |routine, index| routine.update_columns(position: index) } }
   end
 
+  # 今日やること。段階がある習慣は、いまの段階の内容
+  def todays_text = steps.available? ? steps.current_text : name
+
   # 段階（ステップ）の進み方は HabitSteps が担当する
   def steps = HabitSteps.new(self)
 

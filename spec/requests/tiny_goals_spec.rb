@@ -33,6 +33,17 @@ RSpec.describe "質問3つの目標設定", type: :request do
     expect(CustomRoutine.count).to eq 0
   end
 
+  it "水は一歩を書かなくても、1日3杯の段階から始まり、2Lまで進める" do
+    post tiny_goal_path, params: { tiny_goal: { habit: "water", step: "", cue: "wake" } }
+    expect(response).to redirect_to(root_path)
+    routine = user.custom_routines.last
+    expect(routine).to have_attributes(name: "水を飲む", preset_key: "water", step: 1)
+    expect(routine.todays_text).to eq "水を1日3杯飲む（750ml）"
+    expect(routine.steps.texts.last).to include("2L")
+    get root_path
+    expect(response.body).to include("水を1日3杯飲む（750ml）")
+  end
+
   it "知らないきっかけは受け付けない" do
     post tiny_goal_path, params: { tiny_goal: answers[:tiny_goal].merge(cue: "xxx") }
     expect(response).to have_http_status(:unprocessable_entity)

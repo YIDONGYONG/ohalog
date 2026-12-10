@@ -141,10 +141,11 @@ ja:
     back_step: ひとつ前に戻る
     preset_steps:
       water:
-        - 枕元か台所に、コップを置いておく
-        - コップに水を注ぐ
-        - ひと口だけ飲む
-        - 水を1杯飲む
+        - 水を1日3杯飲む（750ml）
+        - 水を1日4杯飲む（1L）
+        - 水を1日5杯飲む（1.25L）
+        - 水を1日6杯飲む（1.5L）
+        - 水を1日8杯飲む（2L）
       window:
         - カーテンを開ける
         - 窓の鍵を開ける
@@ -183,7 +184,7 @@ ja:
         - 3行書く
     presets_title: おすすめから選ぶ
     presets:
-      water: 水を1杯飲む
+      water: 水を飲む
       window: 窓を開けて空気を入れ替える
       breakfast: 朝ごはんを食べる
       stretch: ストレッチをする
@@ -546,6 +547,12 @@ ja:
     step_placeholder: 例）スクワットを1回する
     step_hint: 上の例を押すか、自分の言葉で書いてください（20文字まで）。
     sentence: "%{cue}、%{step}"
+    staged_sentence: "1杯目は%{cue}。%{step}"
+    staged_now: 今日から
+    staged_next: 次は
+    staged_goal: いつかは 1日2L。急がなくて大丈夫です。
+    staged_all: この先の道のりを見る
+    staged_note: コップ1杯は約250mlです。水分の量を制限されている方は、医師の指示に合わせてください。
     submit: この一歩をはじめる
     detail: くわしい目標を書く（期限や数値）
     created: 「%{sentence}」をはじめます
@@ -564,7 +571,7 @@ ja:
         steps: [ノートを開く, 日付だけ書く, 1行だけ書く]
       water:
         label: 水を飲む
-        steps: [コップに水を注ぐ, 水をひと口飲む, 水を1杯飲む]
+        steps: []
       other:
         label: その他
         steps: []

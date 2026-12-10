@@ -5,7 +5,7 @@
   <main class="page-body page-body-tight max-w-md space-y-4">
     <p class="px-2 text-sm leading-relaxed text-ink-muted"><%= t("tiny_goals.lead") %></p>
 
-    <%= form_with model: @tiny_goal, url: tiny_goal_path, scope: :tiny_goal, class: "space-y-4", html: { novalidate: true }, data: { controller: "tiny-goal", tiny_goal_template_value: t("tiny_goals.sentence", cue: "%cue", step: "%step") } do |form| %>
+    <%= form_with model: @tiny_goal, url: tiny_goal_path, scope: :tiny_goal, class: "space-y-4", html: { novalidate: true }, data: { controller: "tiny-goal", tiny_goal_template_value: t("tiny_goals.sentence", cue: "%cue", step: "%step"), tiny_goal_staged_template_value: t("tiny_goals.staged_sentence", cue: "%cue", step: "%step") } do |form| %>
       <% if @tiny_goal.errors.any? %>
         <div class="field-error space-y-1" role="alert">
           <% @tiny_goal.errors.full_messages.each do |message| %><p><%= message %></p><% end %>
@@ -28,14 +28,31 @@
       <section class="card space-y-3">
         <label for="tiny_goal_step" class="block font-bold text-ink"><span class="mr-1.5 text-sage-deep" aria-hidden="true">2</span><%= t("tiny_goals.q_step") %></label>
         <% TinyGoal::HABITS.each_key do |key| %>
+          <% if TinyGoal::STAGED[key] %>
+            <%# 段階を全部並べると遠く感じるので、「今日から」と「次」だけを見せる %>
+            <% stages = t("custom_routines.preset_steps.#{TinyGoal::STAGED[key]}") %>
+            <div class="space-y-2 <%= "hidden" unless key == @tiny_goal.habit %>" data-tiny-goal-target="examples" data-habit="<%= key %>" data-fixed-step="<%= stages.first %>">
+              <p class="rounded-2xl border-2 border-brand bg-amber-soft px-4 py-3 text-ink"><span class="block text-xs font-bold text-sage-deep"><%= t("tiny_goals.staged_now") %></span><strong class="text-base"><%= stages.first %></strong></p>
+              <p class="px-4 text-sm text-ink-muted"><span class="mr-2 text-xs"><%= t("tiny_goals.staged_next") %></span><%= stages.second %></p>
+              <p class="px-4 text-sm text-ink-muted"><%= t("tiny_goals.staged_goal") %></p>
+              <details class="px-4 text-sm text-ink-muted">
+                <summary class="cursor-pointer py-1 font-bold"><%= t("tiny_goals.staged_all") %></summary>
+                <ol class="mt-1 list-inside list-decimal space-y-1"><% stages.each do |stage| %><li><%= stage %></li><% end %></ol>
+              </details>
+              <p class="px-4 text-xs leading-relaxed text-ink-muted"><%= t("tiny_goals.staged_note") %></p>
+            </div>
+            <% next %>
+          <% end %>
           <div class="flex flex-wrap gap-2 <%= "hidden" unless key == @tiny_goal.habit %>" data-tiny-goal-target="examples" data-habit="<%= key %>">
             <% t("tiny_goals.habits.#{key}.steps").each do |example| %>
               <button type="button" class="cursor-pointer rounded-full border-0 bg-surface-muted px-3.5 py-2.5 text-sm font-bold text-ink-body active:scale-95" data-action="tiny-goal#useExample"><%= example %></button>
             <% end %>
           </div>
         <% end %>
+        <div class="space-y-3 <%= "hidden" if @tiny_goal.staged? %>" data-tiny-goal-target="free">
         <%= form.text_field :step, maxlength: CustomRoutine::NAME_MAX, placeholder: t("tiny_goals.step_placeholder"), class: "field-input", data: { tiny_goal_target: "step", action: "input->tiny-goal#preview" } %>
         <p class="text-xs leading-relaxed text-ink-muted"><%= t("tiny_goals.step_hint") %></p>
+        </div>
       </section>
 
       <fieldset class="card space-y-3">
