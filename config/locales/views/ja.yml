@@ -1064,7 +1064,6 @@ ja:
     date_range: "%{from} 〜 %{to}"
     retry_send: もう一度送る
     ad: 広告
-    footer: 卒業制作 2026 どんさん
     month_switch: 月の切り替え
     main_menu: メインメニュー
     running_timer: 進行中のタイマー

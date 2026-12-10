@@ -1043,7 +1043,6 @@ en:
     date_range: "%{from} – %{to}"
     retry_send: Send again
     ad: Ad
-    footer: Graduation project 2026 by Don
     month_switch: Switch month
     main_menu: Main menu
     running_timer: Running timer

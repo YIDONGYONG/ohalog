@@ -1,5 +1,5 @@
 <%# ログイン時のモバイルは下部タブと重なるため非表示 %>
 <footer class="py-6 text-center text-xs text-ink-faint <%= 'hidden md:block' if logged_in? %>">
-  <%= t("ui.footer") %><%= t("ui.separator") %><%= link_to t("privacy.link"), privacy_path, class: "underline" %>
+  <%= link_to t("privacy.link"), privacy_path, class: "underline" %>
   <% unless logged_in? %><%= render "shared/language_switch" %><% end %>
 </footer>

@@ -4,7 +4,7 @@
 <%# 「休む」の記録も recorded_today? になるので、達成とは分けて見せる %>
 <% rested = done && !local_assigns[:fresh] && routine.logs.exists?(recorded_on: Date.current, achieved: false) %>
 <section id="<%= dom_id(routine) %>" class="routine-row tone-<%= routine.category %> <%= 'card-celebrate' if local_assigns[:fresh] %>">
-  <span class="routine-row-icon"><%= render "routines/art", category: routine.category %></span>
+  <span class="routine-row-icon"><%= render "routines/icon", category: routine.category, css: "routine-art" %></span>
   <div class="min-w-0">
     <strong class="routine-row-title"><%= routine.category_label %></strong>
     <span class="routine-row-sub"><%= routine.goal %></span>
