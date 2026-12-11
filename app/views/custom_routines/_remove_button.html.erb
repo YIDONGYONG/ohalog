@@ -1,0 +1,9 @@
+<%# 右上の × で削除。押し間違えても消えないよう、一度たずねる。見た目は小さく、押せる範囲は広めにする。locals: habit, url %>
+<%= button_to url, method: :delete,
+              form: { class: "absolute top-1 right-1", data: { turbo_confirm: t("custom_routines.remove_confirm", name: habit.name) } },
+              class: "group grid size-9 cursor-pointer place-items-center border-0 bg-transparent p-0",
+              aria: { label: t("custom_routines.remove", name: habit.name) } do %>
+  <span class="grid size-6 place-items-center rounded-full border border-ink-muted/40 text-ink-muted group-hover:bg-surface-muted group-focus-visible:ring-2 group-focus-visible:ring-brand/40">
+    <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </span>
+<% end %>

@@ -38,7 +38,7 @@ class CustomRoutinesController < ApplicationController
     # 一覧の × から消すときは、画面の位置が上に戻らないように、その行だけを取り除く
     return render turbo_stream: removal_streams if params[:in_place] && request.format.turbo_stream?
 
-    redirect_to routines_path, status: :see_other, notice: t("custom_routines.flash.destroyed")
+    redirect_to params[:back_to] == "home" ? root_path : routines_path, status: :see_other, notice: t("custom_routines.flash.destroyed")
   end
 
   # 並び順を1つ上げる / 下げる（up / down 以外は何もしない）

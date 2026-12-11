@@ -193,8 +193,8 @@ RSpec.describe "習慣の段階（ステップ）", type: :request do
     routine = create_walk
     expect(routine).to have_attributes(preset_key: "walk", step: 1)
     get routines_path
-    # 一覧は文字を少なく: 名前だけで、段階の内容は出さない
-    expect(response.body).not_to include("玄関に、靴を出しておく", "ステップ 1 / 5")
+    # 基本のルーティンの行と同じく、名前の下に今日やることと段階を出す
+    expect(response.body).to include("玄関に、靴を出しておく", "ステップ 1 / 5")
   end
 
   it "決まった回数できるまでは次の段階を勧めず、できたら勧める（勝手には上がらない）" do

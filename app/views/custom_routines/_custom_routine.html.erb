@@ -1,24 +1,20 @@
 <%# 自分のルーティン1件の行。基本の4つと同じ配置: [アイコン] [名前] [輪] の下に、ボタン。
-    文字を少なくするため、アイコンを押すと編集（段階を戻す・削除もそこで）。locals: custom_routine, checked(今日できたか) %>
+    名前の下に、今日やることと段階を出す。アイコンを押すと編集（段階を戻す・削除もそこで）。locals: custom_routine, checked(今日できたか) %>
 <% steps = custom_routine.steps %>
 <%# 今日まだで、タイマーで行う段階なら、輪とボタンをタイマーに置き換える %>
 <% timer_seconds = custom_routine.timer_seconds if !checked && custom_routine.active_on? %>
 <section id="<%= dom_id(custom_routine) %>" class="routine-row tone-planning relative !pt-8">
-  <%# 右上の × で削除。押し間違えても消えないよう、一度たずねる。見た目は小さく、押せる範囲は広めにする %>
-  <%= button_to custom_routine_path(custom_routine, in_place: 1), method: :delete,
-                form: { class: "absolute top-1 right-1", data: { turbo_confirm: t("custom_routines.remove_confirm", name: custom_routine.name) } },
-                class: "group grid size-9 cursor-pointer place-items-center border-0 bg-transparent p-0",
-                aria: { label: t("custom_routines.remove", name: custom_routine.name) } do %>
-    <span class="grid size-6 place-items-center rounded-full border border-ink-muted/40 text-ink-muted group-hover:bg-surface-muted group-focus-visible:ring-2 group-focus-visible:ring-brand/40">
-      <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </span>
-  <% end %>
+  <%= render "custom_routines/remove_button", habit: custom_routine, url: custom_routine_path(custom_routine, in_place: 1) %>
 
   <%= link_to edit_custom_routine_path(custom_routine), class: "routine-row-icon [&>svg]:size-6", aria: { label: "#{custom_routine.name} #{t("custom_routines.edit")}" } do %>
     <%= render "custom_routines/icon", icon: custom_routine.icon %>
   <% end %>
   <div class="min-w-0">
     <strong class="routine-row-title"><%= custom_routine.name %></strong>
+    <% if steps.available? %>
+      <span class="routine-row-sub"><%= custom_routine.todays_text %></span>
+      <span class="block text-[11px] text-ink-muted"><%= t("home.step", step: steps.current, max: steps.max) %></span>
+    <% end %>
     <%# SMART の質問で作った目標は、目標の内容へのリンクを添える（段階がなければ、具体的な行動も） %>
     <% if (plan = custom_routine.habit_plan) %>
       <% if plan.behavior.present? && !steps.available? %><span class="routine-row-sub"><%= plan.behavior %></span><% end %>
