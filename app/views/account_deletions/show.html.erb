@@ -1,0 +1,23 @@
+<%# アカウントの削除方法（ログインしなくても読める） %>
+<div class="page">
+  <%= render "shared/hero", title: t(".title") %>
+
+  <main class="page-body max-w-md space-y-4">
+    <section class="card space-y-3 text-sm leading-relaxed text-ink-body">
+      <p><%= t(".intro") %></p>
+      <ul class="list-disc space-y-2 pl-5">
+        <li><%= t(".in_app") %></li>
+        <%# メールでの依頼は、連絡先（CONTACT_EMAIL）を設定したときだけ案内する %>
+        <% if (email = Rails.configuration.x.contact_email).present? %>
+          <li class="break-words"><%= t(".by_email_html", email: mail_to(email, nil, class: "font-bold text-accent underline")) %></li>
+        <% end %>
+      </ul>
+    </section>
+
+    <section class="card card-amber space-y-2 text-sm leading-relaxed text-ink">
+      <p><%= t(".warning") %></p>
+      <p class="font-bold"><%= t(".subscription") %></p>
+      <%= link_to t("premiums.show.manage"), PremiumPlan::MANAGE_URL, class: "btn btn-outline block", target: "_blank", rel: "noopener" %>
+    </section>
+  </main>
+</div>

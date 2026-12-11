@@ -342,6 +342,14 @@ ja:
       ad_free:
         on_title: 広告なしで利用中
         on_body: ご支援ありがとうございます。広告は表示されません。
+  account_deletions:
+    show:
+      title: "アカウントの削除方法"
+      intro: "おはログ（Ohalog）のアカウントと記録は、次の方法で削除できます。"
+      in_app: "ログインして「プロフィール」→「アカウントを削除する」を押してください。"
+      by_email_html: "ログインできないときは、登録したメールアドレスから %{email} へ「アカウント削除」と送ってください。"
+      warning: "削除すると、目標・ルーティン・毎日の記録はすべて消え、元に戻せません。"
+      subscription: "定期購入は自動では止まりません。先に Google Play で解約してください。"
   accounts:
     confirm_word: 削除
     show:
@@ -962,6 +970,7 @@ ja:
       "yes": あり
       "no": なし
     show:
+      manage: "Google Play で解約・変更する"
       title: プレミアム
       lead: 続けたいことが増えたら。
       active: プレミアムを利用中です

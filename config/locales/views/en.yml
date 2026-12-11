@@ -340,6 +340,14 @@ en:
       ad_free:
         on_title: Ad-free
         on_body: Thank you for your support. No ads will be shown.
+  account_deletions:
+    show:
+      title: "How to delete your account"
+      intro: "You can delete your Ohalog account and records in these ways."
+      in_app: "Log in, then tap Profile → Delete account."
+      by_email_html: "If you can't log in, email \"Delete my account\" to %{email} from your registered address."
+      warning: "Deleting removes all your goals, routines and daily records. This can't be undone."
+      subscription: "Your subscription doesn't stop automatically. Cancel it in Google Play first."
   accounts:
     confirm_word: delete
     show:
@@ -941,6 +949,7 @@ en:
       "yes": "Yes"
       "no": "No"
     show:
+      manage: "Cancel or change in Google Play"
       title: Premium
       lead: For when you want to do more.
       active: You're on Premium

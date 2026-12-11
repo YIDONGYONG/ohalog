@@ -11,5 +11,8 @@ class PremiumPlan
   # 年額を、1か月あたりにならした金額
   YEARLY_PER_MONTH_YEN = ALL["yearly"][:yen] / 12
 
+  # 利用者が定期購入を解約・変更する、Google Play の画面
+  MANAGE_URL = "https://play.google.com/store/account/subscriptions"
+
   def self.key_for(product_id) = ALL.find { |_, plan| plan[:product_id] == product_id }&.first
 end
