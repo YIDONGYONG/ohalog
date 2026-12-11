@@ -1,67 +1,50 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
-  <title>The page you were looking for doesn't exist (404)</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>ページが見つかりません | おはログ</title>
+  <!-- サーバーやネットにつながらなくても表示できるように、ほかのファイルを読み込まない -->
   <style>
-  .rails-default-error-page {
-    background-color: #EFEFEF;
-    color: #2E2F30;
-    text-align: center;
-    font-family: arial, sans-serif;
-    margin: 0;
-  }
-
-  .rails-default-error-page div.dialog {
-    width: 95%;
-    max-width: 33em;
-    margin: 4em auto 0;
-  }
-
-  .rails-default-error-page div.dialog > div {
-    border: 1px solid #CCC;
-    border-right-color: #999;
-    border-left-color: #999;
-    border-bottom-color: #BBB;
-    border-top: #B00100 solid 4px;
-    border-top-left-radius: 9px;
-    border-top-right-radius: 9px;
-    background-color: white;
-    padding: 7px 12% 0;
-    box-shadow: 0 3px 8px rgba(50, 50, 50, 0.17);
-  }
-
-  .rails-default-error-page h1 {
-    font-size: 100%;
-    color: #730E15;
-    line-height: 1.5em;
-  }
-
-  .rails-default-error-page div.dialog > p {
-    margin: 0 0 1em;
-    padding: 1em;
-    background-color: #F7F7F7;
-    border: 1px solid #CCC;
-    border-right-color: #999;
-    border-left-color: #999;
-    border-bottom-color: #999;
-    border-bottom-left-radius: 4px;
-    border-bottom-right-radius: 4px;
-    border-top-color: #DADADA;
-    color: #666;
-    box-shadow: 0 3px 8px rgba(50, 50, 50, 0.17);
-  }
+    :root { --bg: #eef5ec; --card: #fff; --ink: #1f3d31; --muted: #4f6257; --fill: #2f5d4c; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0f1713; --card: #1a251f; --ink: #e6f0e9; --muted: #a8bbaf; --fill: #3f7d66; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+    main { width: 100%; max-width: 22rem; padding: 32px 24px; border-radius: 28px; background: var(--card); text-align: center; }
+    svg { width: 72px; height: 72px; }
+    h1 { margin: 16px 0 8px; font-size: 1.25rem; line-height: 1.6; }
+    p { margin: 0; line-height: 1.7; color: var(--muted); }
+    /* 日本語が言葉の途中で折り返さないようにする（対応していないブラウザでは、ふつうに折り返す） */
+    h1, p { word-break: auto-phrase; text-wrap: balance; }
+    a, button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 24px; border: 0; border-radius: 999px; background: var(--fill); color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+    html[lang="ja"] section[lang="en"], html[lang="en"] section[lang="ja"] { display: none; }
   </style>
 </head>
-
-<body class="rails-default-error-page">
-  <!-- This file lives in public/404.html -->
-  <div class="dialog">
-    <div>
-      <h1>The page you were looking for doesn't exist.</h1>
-      <p>You may have mistyped the address or the page may have moved.</p>
-    </div>
-    <p>If you are the application owner check the logs for more information.</p>
-  </div>
+<body>
+  <main>
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M32 52C32 56 31 59 28 61" fill="none" stroke="#5b9d5b" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M32 52C20 54 9 42 8 30C20 31 31 40 32 52Z" fill="#a6d98f"/>
+      <path d="M32 52C44 54 55 42 56 30C44 31 33 40 32 52Z" fill="#8cc97a"/>
+      <path d="M32 52C21 44 21 23 32 9C43 23 43 44 32 52Z" fill="#62b85f"/>
+    </svg>
+    <section lang="ja">
+      <h1>ページが見つかりません</h1>
+      <a href="/">ホームへ戻る</a>
+    </section>
+    <section lang="en">
+      <h1>Page not found</h1>
+      <a href="/">Back to home</a>
+    </section>
+  </main>
+  <script>
+    // アプリと同じ決め方: 端末の言語の中で、日本語か英語の先に出てくるほう。どちらもなければ英語
+    var found = (navigator.languages || [navigator.language || "ja"]).map(function (l) { return l.slice(0, 2) }).filter(function (l) { return l === "ja" || l === "en" })[0]
+    var lang = found || "en"
+    document.documentElement.lang = lang
+    document.title = lang === "ja" ? "ページが見つかりません | おはログ" : "Page not found | Ohalog"
+  </script>
 </body>
 </html>
