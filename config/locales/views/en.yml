@@ -1008,6 +1008,7 @@ en:
     minutes: "%{m} min"
     both: "%{m} min %{s} sec"
   js:
+    offline: "You're offline. Try again once you're connected."
     app_name: Ohalog
     timer: Timer
     other_timer: Another timer is running

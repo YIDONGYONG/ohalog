@@ -22,7 +22,8 @@ module App
     # 広告枠の表示。広告タグを入れる準備ができるまでは false（枠そのものを出さない）。
     # 開発環境では、レイアウト確認のために仮の枠を表示する（config/environments/development.rb）
     # プライバシーポリシーに載せる連絡先（未設定なら表示しない）
-    config.x.contact_email = ENV["CONTACT_EMAIL"]
+    # 利用者に公開する問い合わせ先。環境変数 CONTACT_EMAIL があれば、そちらを使う
+    config.x.contact_email = ENV["CONTACT_EMAIL"].presence || "dlehddyd535@gmail.com"
     config.x.ad_slots = false
     # 目標一覧で、何件ごとに広告枠を1つ挟むか
     config.x.ad_every_n_visions = 3

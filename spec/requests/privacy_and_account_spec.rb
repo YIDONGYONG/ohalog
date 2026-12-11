@@ -7,7 +7,8 @@ RSpec.describe "プライバシーポリシー", type: :request do
     expect(response.body).to include("プライバシーポリシー").and include("取得する情報").and include("アカウントを削除する")
   end
 
-  it "連絡先は CONTACT_EMAIL を設定したときだけ表示する" do
+  it "連絡先があるときだけ、お問い合わせの欄を出す" do
+    allow(Rails.configuration.x).to receive(:contact_email).and_return(nil)
     get privacy_path
     expect(response.body).not_to include("お問い合わせ")
 

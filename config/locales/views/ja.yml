@@ -1030,6 +1030,7 @@ ja:
     both: "%{m}分%{s}秒"
   js:
     app_name: おはログ
+    offline: インターネットにつながっていません。つながったら、もう一度ためしてください。
     timer: タイマー
     other_timer: 他のタイマーが実行中
     pause: 一時停止

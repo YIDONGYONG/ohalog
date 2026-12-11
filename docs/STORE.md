@@ -82,6 +82,6 @@ Subscriptions renew automatically until cancelled. You can cancel any time in Go
 - Play Console に定期購入（`premium_monthly` / `premium_yearly`）を作り、金額を説明文とそろえる
 - プライバシーポリシーの URL: https://ohalog.onrender.com/privacy
 - アカウント削除の URL（データ セーフティに入力）: https://ohalog.onrender.com/account_deletion
-  - 公開の前に、環境変数 `CONTACT_EMAIL` を設定する（未設定だと、ログインできない人の依頼先が表示されない）
+  - 問い合わせ先は `config/application.rb` の値。変えるときは環境変数 `CONTACT_EMAIL` を設定する
 - 無料の人に広告を出すようにした場合は、説明と「広告を含む」の申告を直す
 - 英語のスクリーンショットは、英語表示にして撮り直す
