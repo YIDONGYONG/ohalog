@@ -11,7 +11,7 @@ RSpec.describe "アカウントの削除方法と、定期購入の解約", type
   it "ログインしていなくても、アプリ名と削除の方法が読める" do
     get account_deletion_path
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("おはログ（Ohalog）", "アカウントを削除する", "元に戻せません", "先に Google Play で解約してください")
+    expect(response.body).to include("コツログ（KotsuLog）", "アカウントを削除する", "元に戻せません", "先に Google Play で解約してください")
     expect(response.body).to include(%(href="#{PremiumPlan::MANAGE_URL}"))
   end
 

@@ -36,7 +36,7 @@ test("インストールで案内のページだけを保存し、古い保存�
   await worker.run("install")
   await worker.run("activate")
   assert.deepEqual([...worker.saved.keys()], ["/offline.html"])
-  assert.deepEqual([...worker.names], ["ohalog-offline-v1"])
+  assert.deepEqual([...worker.names], ["ohalog-offline-v2"])
 })
 
 test("つながっていれば、いつもどおりサーバーの画面を出す", async () => {

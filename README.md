@@ -1,4 +1,4 @@
-# おはログ
+# コツログ
 
 [![CI](https://github.com/YIDONGYONG/ohalog/actions/workflows/ci.yml/badge.svg)](https://github.com/YIDONGYONG/ohalog/actions/workflows/ci.yml)
 

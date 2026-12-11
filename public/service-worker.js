@@ -1,6 +1,6 @@
 // 通知と、インターネットが切れたときの案内だけを受け持つ最小の Service Worker。
 // アプリの画面は保存しない（古い記録を見せないため）。保存するのは案内の1ページだけ。
-const OFFLINE_CACHE = "ohalog-offline-v1" // offline.html を変えたら、番号を上げる
+const OFFLINE_CACHE = "ohalog-offline-v2" // offline.html を変えたら、番号を上げる
 const OFFLINE_URL = "/offline.html"
 
 self.addEventListener("install", (event) => {
@@ -32,7 +32,7 @@ self.addEventListener("fetch", (event) => {
 self.addEventListener("push", (event) => {
   const data = event.data ? event.data.json() : {}
   event.waitUntil(
-    self.registration.showNotification(data.title || "おはログ", {
+    self.registration.showNotification(data.title || "コツログ", {
       body: data.body || "",
       icon: "/icon-192.png",
       data: { path: data.path || "/routines" }

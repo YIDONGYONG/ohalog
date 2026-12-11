@@ -3,7 +3,7 @@
 ## 日本語
 
 ### アプリ名（30文字まで）
-おはログ｜小さく始める習慣アプリ
+コツログ｜小さく始める習慣アプリ
 
 ### 簡単な説明（80文字まで）
 深呼吸1回から始める習慣づくり。休んでも記録は消えず、責めません。
@@ -12,7 +12,7 @@
 ```
 続かなかったのは、意志が弱いからではありません。最初の一歩が大きすぎただけです。
 
-おはログは、深呼吸1回、背伸び1回のような小さな一歩から始める習慣アプリです。
+コツログは、深呼吸1回、背伸び1回のような小さな一歩から始める習慣アプリです。
 
 ■ ひと押しで始められる
 むずかしい設定はありません。選んだその場で、今日の一歩ができます。
@@ -42,7 +42,7 @@
 ## English
 
 ### App name (max 30)
-Ohalog: Tiny Habit Tracker
+KotsuLog: Tiny Habit Tracker
 
 ### Short description (max 80)
 Start with one deep breath. Miss a day and nothing is lost. No guilt.
@@ -51,7 +51,7 @@ Start with one deep breath. Miss a day and nothing is lost. No guilt.
 ```
 You didn't quit because you lack willpower. The first step was just too big.
 
-Ohalog is a habit app that starts tiny: one deep breath, one stretch.
+KotsuLog is a habit app that starts tiny: one deep breath, one stretch.
 
 - Start with one tap. No setup.
 - No guilt. A day off never erases what you've built.

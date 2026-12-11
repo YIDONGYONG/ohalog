@@ -375,7 +375,7 @@ en:
   account_deletions:
     show:
       title: "How to delete your account"
-      intro: "You can delete your Ohalog account and records in these ways."
+      intro: "You can delete your KotsuLog account and records in these ways."
       in_app: "Log in, then tap Profile → Delete account."
       by_email_html: "If you can't log in, email \"Delete my account\" to %{email} from your registered address."
       warning: "Deleting removes all your goals, routines and daily records. This can't be undone."
@@ -395,14 +395,14 @@ en:
       submit: Permanently delete my account
       cancel: Go back
     destroy:
-      success: Your account has been deleted. Thank you for using Ohalog.
+      success: Your account has been deleted. Thank you for using KotsuLog.
       mismatch: Please type "%{word}"
   privacy:
     link: Privacy Policy
     show:
       title: Privacy Policy
       enacted: Effective December 9, 2026
-      intro: Ohalog ("the app") handles your information with care. This page explains what we handle and how we use it.
+      intro: KotsuLog ("the app") handles your information with care. This page explains what we handle and how we use it.
       contact_title: Contact
       sections:
         - title: 1. Information we collect
@@ -623,7 +623,7 @@ en:
     current_streak: Current streak
     longest_streak: Longest streak
     share: Share stats
-    share_text: "Ohalog: %{minutes} minutes and %{active} active days in the last %{days} days."
+    share_text: "KotsuLog: %{minutes} minutes and %{active} active days in the last %{days} days."
     copied: Copied
     month_title: "%{month_name} %{year}"
     prev_month: Previous month
@@ -953,13 +953,13 @@ en:
       one: day
       other: days
     tagline: Keeping up one tiny step
-    brand: "Ohalog"
+    brand: "KotsuLog"
     saved: Image saved. Attach it to your post.
     text:
-      streak: "%{count} days in a row of tiny steps! #Ohalog"
+      streak: "%{count} days in a row of tiny steps! #KotsuLog"
       total:
-        one: "I've done my tiny step on %{count} day #Ohalog"
-        other: "I've done my tiny step on %{count} days #Ohalog"
+        one: "I've done my tiny step on %{count} day #KotsuLog"
+        other: "I've done my tiny step on %{count} days #KotsuLog"
   premiums:
     upsell: "Want to keep more than %{count}? Try Premium"
     streak:
@@ -1042,7 +1042,7 @@ en:
     both: "%{m} min %{s} sec"
   js:
     offline: "You're offline. Try again once you're connected."
-    app_name: Ohalog
+    app_name: KotsuLog
     timer: Timer
     other_timer: Another timer is running
     pause: Pause
@@ -1105,8 +1105,8 @@ en:
     hello: "Hello,"
     celebration_sub: "Beautiful morning, beautiful you."
     guest_name: "Guest"
-    app_name: Ohalog
-    page_title: Ohalog | Start your morning
+    app_name: KotsuLog
+    page_title: KotsuLog | Start your morning
     full_name: "%{first} %{last}"
     show_password: Show password
     separator: " · "
@@ -1253,7 +1253,7 @@ en:
       failed: "We couldn't send it. Please email %{email}."
   inquiry_mailer:
     inquiry:
-      subject: "[Ohalog] Inquiry"
+      subject: "[KotsuLog] Inquiry"
   password_resets:
     invalid: "This link can't be used. Please request a new one."
     new:
@@ -1270,7 +1270,7 @@ en:
       changed: "Your password has been changed. Please log in."
   password_mailer:
     reset:
-      subject: "[Ohalog] Reset your password"
+      subject: "[KotsuLog] Reset your password"
       body: "Use the link below within 15 minutes to set a new password. If you didn't ask for this, you can ignore this email."
   premium_offer:
     body_no_ads: "With Premium you can add more habits."
@@ -1278,7 +1278,7 @@ en:
     body: "With Premium you can add more habits, with no ads."
     later: "Later"
   review_prompt:
-    body: "3 days in a row! If you like Ohalog, a rating on Google Play would really help."
+    body: "3 days in a row! If you like KotsuLog, a rating on Google Play would really help."
     rate: "Rate the app"
     later: "Later"
   diary:
