@@ -1,4 +1,4 @@
-// 水のアラーム: 最初の時刻から1時間ごとに count 回。日付をまたぐ分は鳴らさない（サーバー側の CustomRoutine#hourly_alarm_times と同じルール）
+// 水のアラーム: 最初の時刻から1時間ごとに count 回。日付をまたぐ分は鳴らさない（サーバー側の CustomRoutine#alarm_schedule と同じルール）
 const INTERVAL_MINUTES = 60
 const MINUTES_PER_DAY = 24 * 60
 

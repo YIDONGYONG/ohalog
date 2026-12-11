@@ -784,12 +784,9 @@ en:
       lead: Pick a popular habit. Start small and build up as it gets easier.
       popular: Popular habits
       added: Added
-    deadline:
+    setup:
       start_from: Which step do you want to start from?
       then: Pick one that feels doable. You can move up later.
-      deadline: Target date
-      done: Done
-      skip: No date
       back: Choose another habit
     library:
       title: Popular habits

@@ -63,10 +63,17 @@ class CustomRoutine < ApplicationRecord
   FEATURED_LIBRARY_KEYS = %w[lib_sleep lib_water lib_meal lib_study lib_diary lib_cleaning].freeze
   # 段階を選んで始められる習慣すべて
   STAGED_PRESETS = GOAL_PRESETS.merge(LIBRARY_PRESETS).freeze
-  # 期限の欄にはじめから入れておく日数
-  DEFAULT_DEADLINE_DAYS = 30
-  # 水のアラームは、最初の時刻だけ選ぶ（0時からの分。はじめは9時）。あとは1時間ごとに、杯数の回数だけ鳴る
+  # アラームは1日1回。水の習慣だけは、最初の時刻から1時間ごとに、杯数の回数だけ鳴る。
+  # はじめに入れておく時刻（時, 分）は、その習慣をやりそうな時間。ここにない習慣は9時
   DEFAULT_FIRST_ALARM = 9 * 60
+  DEFAULT_ALARMS = {
+    "muscle_goal" => [ 19, 0 ], "stretch_goal" => [ 7, 0 ], "reading_goal" => [ 22, 0 ],
+    "lib_sleep" => [ 22, 0 ], "lib_early_bed" => [ 21, 30 ], "lib_wake" => [ 7, 0 ], "lib_no_phone" => [ 22, 0 ],
+    "lib_routine" => [ 7, 0 ], "lib_meal" => [ 12, 0 ], "lib_snack" => [ 20, 0 ], "lib_sugar" => [ 12, 0 ],
+    "lib_medicine" => [ 8, 0 ], "lib_alcohol" => [ 18, 0 ], "lib_smoking" => [ 8, 0 ], "lib_screen" => [ 19, 0 ],
+    "lib_delivery" => [ 17, 0 ], "lib_money" => [ 21, 0 ], "lib_saving" => [ 12, 0 ], "lib_diary" => [ 22, 0 ],
+    "lib_gratitude" => [ 22, 0 ], "lib_mood" => [ 21, 0 ], "lib_study" => [ 20, 0 ], "lib_cleaning" => [ 10, 0 ]
+  }.transform_values { |hour, minute| hour * 60 + minute }.freeze
   ALARM_INTERVAL_MINUTES = 60
   MINUTES_PER_DAY = 24 * 60
 
@@ -133,10 +140,14 @@ class CustomRoutine < ApplicationRecord
     self.alarm_times = match ? [ match[1].to_i * 60 + match[2].to_i ] : []
   end
 
-  # 実際に鳴る時刻。いまの段階の杯数の回数だけ、1時間ごと（日付をまたぐ分は鳴らさない）
-  def hourly_alarm_times
+  # アラームの欄にはじめに入れておく時刻
+  def default_alarm = DEFAULT_ALARMS.fetch(preset_key, DEFAULT_FIRST_ALARM)
+
+  # 実際に鳴る時刻。水の習慣はいまの段階の杯数の回数だけ1時間ごと（日付をまたぐ分は鳴らさない）。ほかは1回
+  def alarm_schedule
     first = alarm_times.first
-    return [] unless first && cups_tracker.available?
+    return [] unless first
+    return [ first ] unless cups_tracker.available?
 
     Array.new(cups_tracker.target) { |index| first + index * ALARM_INTERVAL_MINUTES }.select { |minutes| minutes < MINUTES_PER_DAY }
   end

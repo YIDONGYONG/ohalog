@@ -802,12 +802,9 @@ ja:
       lead: 人気の習慣から選んでください。小さく始めて、できたら少しずつ増やします。
       popular: 人気の習慣
       added: 追加済み
-    deadline:
+    setup:
       start_from: どの段階から始めますか？
       then: できそうなところから。できたら、次の段階へ進めます。
-      deadline: 目標期限
-      done: 完了
-      skip: 設定しない
       back: ほかの習慣を選ぶ
     library:
       title: 人気の習慣

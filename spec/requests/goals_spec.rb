@@ -44,45 +44,62 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     expect(I18n.t("custom_routines.preset_steps.lib_medicine").join).not_to match(/週\d日/)
   end
 
-  it "選ぶと、段階と期限の入力が出る" do
-    get new_goal_path(habit: "muscle_goal")
-    expect(response.body).to include("スクワットを1回する", "筋トレ 30分", "目標期限", "完了", "設定しない")
-  end
-
-  it "期限を決めて始める" do
-    start("muscle_goal", deadline_on: Date.current + 10)
-    expect(routine).to have_attributes(name: "筋トレ", step: 1, deadline_on: Date.current + 10)
-    expect(response).to redirect_to(root_path)
-    follow_redirect!
-    expect(response.body).to include("スクワットを1回する", "あと10日")
-  end
-
-  it "期限は決めなくてもよい" do
-    start("muscle_goal", deadline_on: Date.current + 10, skip_deadline: "設定しない")
-    expect(routine.deadline_on).to be_nil
-  end
-
-  it "過ぎた日は期限にできない" do
-    start("muscle_goal", deadline_on: Date.current - 1)
-    expect(response).to have_http_status(:unprocessable_entity)
-    expect(user.custom_routines).to be_empty
-  end
-
-  it "期限が過ぎたあとも、記録や編集はできる" do
-    start("muscle_goal", deadline_on: Date.current + 1)
-    travel 3.days do
-      post login_path, params: { email: user.email, password: "password1" }
-      post check_custom_routine_path(routine)
-      expect(routine.checks.count).to eq 1
-      expect(routine.update(name: "水")).to be true
-      get routines_path
-      expect(response.body).to include("目標期限")
+  it "どの習慣も、期限ではなくアラーム設定が出る" do
+    CustomRoutine::STAGED_PRESETS.each_key do |key|
+      get new_goal_path(habit: key)
+      expect(response.body).to include("アラーム設定", "はじめる", "アラームなしで始める"), key
+      expect(response.body).not_to include("目標期限", "deadline_on"), key
     end
   end
 
-  it "水の習慣には、期限をつけない" do
-    start("water_goal", deadline_on: Date.current + 10)
-    expect(routine.deadline_on).to be_nil
+  it "はじめの時刻は、習慣に合わせてある（食事は12時、勉強は20時）" do
+    { "lib_meal" => "12:00", "lib_study" => "20:00", "lib_water" => "09:00" }.each do |key, time|
+      get new_goal_path(habit: key)
+      expect(Nokogiri::HTML(response.body).at_css("input#alarm_first")["value"]).to eq(time), key
+    end
+  end
+
+  it "決めた時刻に1回鳴るように始める" do
+    start("lib_meal", alarm_on: "1", alarm_first: "12:30")
+    expect(routine).to have_attributes(alarm_times: [ 750 ], alarm_schedule: [ 750 ], deadline_on: nil)
+    expect(response).to redirect_to(root_path)
+  end
+
+  it "アラームなしでも始められる" do
+    start("lib_meal", alarm_on: "1", alarm_first: "12:30", skip_alarm: "1")
+    expect(routine.alarm_times).to eq []
+  end
+
+  it "自分で作る習慣にも、アラームをつけられる" do
+    get new_custom_routine_path
+    expect(response.body).to include("アラーム設定")
+    expect(Nokogiri::HTML(response.body).at_css("#own-habit input[name=deadline_on], input[name='custom_routine[deadline_on]']")).to be_nil
+
+    post custom_routines_path, params: { custom_routine: { name: "植物に水", icon: "leaf" }, alarm_on: "1", alarm_first: "08:15" }
+    expect(routine.alarm_schedule).to eq [ 495 ]
+
+    get edit_custom_routine_path(routine)
+    expect(response.body).to include("アラーム設定", 'value="08:15"')
+    patch custom_routine_path(routine), params: { custom_routine: { name: routine.name }, alarm_first: "08:15" }
+    expect(routine.reload.alarm_times).to eq []
+  end
+
+  it "前に期限を決めた習慣は、編集で期限を直したり消したりできる" do
+    habit = user.custom_routines.create!(name: "本", icon: "pen", deadline_on: Date.current + 5)
+    get edit_custom_routine_path(habit)
+    expect(response.body).to include("目標期限")
+    patch custom_routine_path(habit), params: { custom_routine: { name: "本", deadline_on: "" } }
+    expect(habit.reload.deadline_on).to be_nil
+  end
+
+  it "期限が過ぎたあとも、記録や編集はできる" do
+    habit = user.custom_routines.create!(name: "本", icon: "pen", deadline_on: Date.current + 1)
+    travel 3.days do
+      post login_path, params: { email: user.email, password: "password1" }
+      post check_custom_routine_path(habit)
+      expect(habit.checks.count).to eq 1
+      expect(habit.update(name: "読書")).to be true
+    end
   end
 
   it "同じ目標は二重に作らない。知らない習慣は一覧に戻る" do

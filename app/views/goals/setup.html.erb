@@ -1,4 +1,4 @@
-<%# 選んだ習慣の、始める段階と期限を決める（期限は決めなくてもよい）。水の習慣は期限の代わりにアラーム %>
+<%# 選んだ習慣の、始める段階とアラームを決める（アラームなしでも始められる） %>
 <% steps = t("custom_routines.preset_steps.#{@key}") %>
 <% chosen = @routine.step.between?(1, steps.size) ? @routine.step : 1 %>
 <div class="page">
@@ -8,8 +8,8 @@
       <%= hidden_field_tag :habit, @key %>
 
       <fieldset class="card space-y-2">
-        <legend class="float-left mb-1 w-full text-lg font-bold text-ink"><%= t(".start_from") %></legend>
-        <p class="clear-both text-xs text-ink-muted"><%= t(".then") %></p>
+        <legend class="float-left mb-1 w-full text-lg font-bold text-ink"><%= t("goals.setup.start_from") %></legend>
+        <p class="clear-both text-xs text-ink-muted"><%= t("goals.setup.then") %></p>
         <%# 丸いボタン。先頭の数字が段階 %>
         <div class="flex flex-wrap gap-2 pt-1">
           <% steps.each.with_index(1) do |text, number| %>
@@ -28,20 +28,11 @@
         <% if @routine.errors.any? %>
           <div class="field-error" role="alert"><% @routine.errors.full_messages.each do |message| %><p><%= message %></p><% end %></div>
         <% end %>
-        <% skip_class = "w-full cursor-pointer border-0 bg-transparent py-2 text-sm font-bold text-ink-muted" %>
-        <% if @routine.cups_tracker.available? %>
-          <%# 水の習慣は、期限の代わりにアラームを決める %>
-          <%= render "custom_routines/alarm_fields", routine: @routine %>
-          <%= form.submit t("custom_routines.alarm.start"), class: "btn btn-primary w-full" %>
-          <%= form.submit t("custom_routines.alarm.without"), name: "skip_alarm", class: skip_class %>
-        <% else %>
-          <%= form.label :deadline_on, t(".deadline"), class: "block text-lg font-bold text-ink" %>
-          <%= form.date_field :deadline_on, value: params[:deadline_on].presence || Date.current + CustomRoutine::DEFAULT_DEADLINE_DAYS, min: Date.current, class: "field-input text-center" %>
-          <%= form.submit t(".done"), class: "btn btn-primary w-full" %>
-          <%= form.submit t(".skip"), name: "skip_deadline", class: skip_class %>
-        <% end %>
+        <%= render "custom_routines/alarm_fields", routine: @routine %>
+        <%= form.submit t("custom_routines.alarm.start"), class: "btn btn-primary w-full" %>
+        <%= form.submit t("custom_routines.alarm.without"), name: "skip_alarm", class: "w-full cursor-pointer border-0 bg-transparent py-2 text-sm font-bold text-ink-muted" %>
       </div>
     <% end %>
-    <p class="text-center text-sm"><%= link_to t(".back"), CustomRoutine::LIBRARY_PRESETS.key?(@key) ? new_custom_routine_path : new_goal_path, class: "topnav-link" %></p>
+    <p class="text-center text-sm"><%= link_to t("goals.setup.back"), CustomRoutine::LIBRARY_PRESETS.key?(@key) ? new_custom_routine_path : new_goal_path, class: "topnav-link" %></p>
   </main>
 </div>

@@ -69,16 +69,16 @@ RSpec.describe "水の習慣: コップとアラーム", type: :request do
   it "最初の時刻を決めると、杯数の回数だけ1時間ごとに鳴る。段階が上がれば回数も増える" do
     habit = start(step: 4, alarm_on: "1", alarm_first: "08:30")
     expect(habit.alarm_times).to eq [ 510 ]
-    expect(habit.hourly_alarm_times).to eq [ 510, 570, 630, 690, 750 ]
+    expect(habit.alarm_schedule).to eq [ 510, 570, 630, 690, 750 ]
     expect(habit.deadline_on).to be_nil
 
     habit.update!(step: 6)
-    expect(habit.hourly_alarm_times.size).to eq 8
+    expect(habit.alarm_schedule.size).to eq 8
   end
 
   it "夜遅くに始めると、日付をまたぐ分は鳴らさない" do
     habit = start(step: 6, alarm_on: "1", alarm_first: "20:00")
-    expect(habit.hourly_alarm_times).to eq [ 1200, 1260, 1320, 1380 ]
+    expect(habit.alarm_schedule).to eq [ 1200, 1260, 1320, 1380 ]
     get edit_custom_routine_path(habit)
     expect(response.body).to include("1時間ごとに4回（20:00〜23:00）")
   end
@@ -100,12 +100,7 @@ RSpec.describe "水の習慣: コップとアラーム", type: :request do
     expect(habit.reload.alarm_times).to eq []
   end
 
-  it "水ではない習慣には、アラームを出さない" do
-    get new_goal_path(habit: "lib_sleep")
-    expect(response.body).not_to include("アラーム")
-  end
-
-  describe WaterReminder do
+  describe HabitReminder, "水" do
     let(:sender) { instance_double(PushSender, deliver: true) }
     let!(:habit) { start(alarm_on: "1", alarm_first: "09:00") }
 

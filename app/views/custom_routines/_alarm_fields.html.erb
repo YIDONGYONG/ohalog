@@ -1,10 +1,14 @@
-<%# 水のアラーム: ON/OFF と最初の時刻。あとは1時間ごとに、その段階の杯数の回数だけ鳴る。locals: routine %>
-<% first = routine.alarm_times.first || CustomRoutine::DEFAULT_FIRST_ALARM %>
-<% targets = WaterCups::TARGETS.fetch(routine.preset_key) %>
-<fieldset class="space-y-3" data-controller="water-alarm" data-action="change@document->water-alarm#refresh input@document->water-alarm#refresh"
-          data-water-alarm-targets-value="<%= targets.to_json %>" data-water-alarm-step-value="<%= routine.step %>"
-          data-water-alarm-hourly-value="<%= t("custom_routines.alarm.hourly", count: "{count}", from: "{from}", to: "{to}") %>"
-          data-water-alarm-once-value="<%= t("custom_routines.alarm.once", from: "{from}") %>">
+<%# 習慣のアラーム: ON/OFF と時刻。水の習慣は最初の時刻で、あとは1時間ごとに、その段階の杯数の回数だけ鳴る。locals: routine %>
+<% water = routine.cups_tracker.available? %>
+<% first = routine.alarm_times.first || routine.default_alarm %>
+<% targets = WaterCups::TARGETS.fetch(routine.preset_key) if water %>
+<% water_data = water ? {
+     controller: "water-alarm", action: "change@document->water-alarm#refresh input@document->water-alarm#refresh",
+     water_alarm_targets_value: targets.to_json, water_alarm_step_value: routine.step,
+     water_alarm_hourly_value: t("custom_routines.alarm.hourly", count: "{count}", from: "{from}", to: "{to}"),
+     water_alarm_once_value: t("custom_routines.alarm.once", from: "{from}")
+   } : {} %>
+<%= tag.fieldset class: "space-y-3", data: water_data do %>
   <div class="flex items-center justify-between">
     <p class="text-lg font-bold text-ink"><%= t("custom_routines.alarm.setup_title") %></p>
     <label class="cursor-pointer">
@@ -13,10 +17,12 @@
     </label>
   </div>
   <div class="flex items-center justify-between gap-3">
-    <%= label_tag :alarm_first, t("custom_routines.alarm.first"), class: "text-sm font-bold text-ink" %>
-    <%= time_field_tag :alarm_first, minutes_to_time(first), class: "field-input !w-36 text-center", data: { water_alarm_target: "time" } %>
+    <%= label_tag :alarm_first, t(water ? "custom_routines.alarm.first" : "custom_routines.alarm.title"), class: "text-sm font-bold text-ink" %>
+    <%= time_field_tag :alarm_first, minutes_to_time(first), class: "field-input !w-36 text-center", data: (water ? { water_alarm_target: "time" } : {}) %>
   </div>
-  <p class="text-sm text-ink-muted" data-water-alarm-target="summary" aria-live="polite"><%= water_alarm_summary(first, targets.fetch(routine.step - 1)) %></p>
+  <% if water %>
+    <p class="text-sm text-ink-muted" data-water-alarm-target="summary" aria-live="polite"><%= water_alarm_summary(first, targets.fetch(routine.step - 1)) %></p>
+  <% end %>
   <%# 通知を受け取るための端末の登録。通知の鍵が設定されている環境だけ表示 %>
   <% if PushSender.configured? %>
     <div class="space-y-2" data-controller="push" data-push-public-key-value="<%= PushSender.public_key %>"
@@ -28,4 +34,4 @@
       <button type="button" class="btn btn-secondary w-full" data-push-target="button" data-action="push#toggle"><%= t("reminders.enable") %></button>
     </div>
   <% end %>
-</fieldset>
+<% end %>
