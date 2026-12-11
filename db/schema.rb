@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_235500) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_030000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -224,6 +224,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_235500) do
     t.string "play_purchase_token"
     t.datetime "premium_checked_at"
     t.string "locale"
+    t.datetime "premium_offered_at"
+    t.datetime "review_asked_at"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["google_uid"], name: "index_users_on_google_uid", unique: true
     t.index ["play_purchase_token"], name: "index_users_on_play_purchase_token", unique: true

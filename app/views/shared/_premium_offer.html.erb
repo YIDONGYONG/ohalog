@@ -1,0 +1,13 @@
+<%# はじめての習慣のあとに一度だけ出す、無料体験の案内。「あとで」はそのまま閉じる（JavaScript は要らない）。
+    閉じたら消えるように、並べ方は開いているときだけ指定する（grid を直接つけると、閉じても残る） %>
+<dialog open class="fixed inset-0 z-[60] m-0 hidden open:grid h-full max-h-none w-full max-w-none place-items-center border-0 bg-black/50 p-4" aria-labelledby="premium-offer-title">
+  <div class="card w-full max-w-sm space-y-3 text-center">
+    <h2 id="premium-offer-title" class="text-lg font-bold text-ink"><%= t("premium_offer.title") %></h2>
+    <p class="leading-relaxed text-ink-body"><%= t("premium_offer.body") %></p>
+    <p class="text-xs leading-relaxed text-ink-muted"><%= t("premiums.show.trial_note", days: PremiumPlan::TRIAL_DAYS) %></p>
+    <%= link_to t("premiums.show.trial", days: PremiumPlan::TRIAL_DAYS), premium_path, class: "btn btn-primary block" %>
+    <form method="dialog">
+      <button class="w-full cursor-pointer border-0 bg-transparent py-2 text-sm font-bold text-ink-muted"><%= t("premium_offer.later") %></button>
+    </form>
+  </div>
+</dialog>

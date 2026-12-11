@@ -11,6 +11,12 @@ class StaticPagesController < ApplicationController
     @home = HomePresenter.new(current_user)
     @stats = PersonalStats.new(current_user)
     @month = calendar_month
+    prompt = ReviewPrompt.new(current_user)
+    # 体験の案内と重ねない
+    if !@show_premium_offer && prompt.due?
+      prompt.shown!
+      @ask_review = true
+    end
   end
 
   private

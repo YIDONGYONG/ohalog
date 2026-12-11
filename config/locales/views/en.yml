@@ -1244,3 +1244,11 @@ en:
     reset:
       subject: "[Ohalog] Reset your password"
       body: "Use the link below within 15 minutes to set a new password. If you didn't ask for this, you can ignore this email."
+  premium_offer:
+    title: "You've made your first habit"
+    body: "With Premium you can add more habits, with no ads."
+    later: "Later"
+  review_prompt:
+    body: "3 days in a row! If you like Ohalog, a rating on Google Play would really help."
+    rate: "Rate the app"
+    later: "Later"

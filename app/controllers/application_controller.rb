@@ -5,6 +5,7 @@ class ApplicationController < ActionController::Base
   around_action :switch_locale
   before_action :require_login
   before_action :refresh_premium
+  before_action :prepare_premium_offer
 
   # ログイン中かどうか
   def logged_in?
@@ -34,6 +35,20 @@ class ApplicationController < ActionController::Base
   # 定期購入が自動更新されていれば、期限を延ばす（期限が切れたときだけ問い合わせる）
   def refresh_premium
     PremiumSubscription.new(current_user).refresh_if_lapsed if current_user&.play_purchase_token
+  end
+
+  # はじめての習慣を作ったあと、次に開いた画面で一度だけ体験を案内する。
+  # Turbo の先読みは本人が見ていないので数えない。プレミアムの画面では重ねて出さない
+  def prepare_premium_offer
+    return unless request.get? && request.format.html? && current_user && controller_name != "premiums"
+    return if [ request.headers["X-Sec-Purpose"], request.headers["Sec-Purpose"] ].any? { |value| value.to_s.include?("prefetch") }
+    return if turbo_frame_request?
+
+    offer = PremiumOffer.new(current_user)
+    return unless offer.due?
+
+    offer.shown!
+    @show_premium_offer = true
   end
 
   # 未ログインならログイン画面へ移動する

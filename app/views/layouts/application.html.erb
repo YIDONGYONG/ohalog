@@ -37,6 +37,7 @@
     <%= render "shared/tabbar" if logged_in? %>
     <%= render "shared/footer" %>
     <%= render "shared/confirm_dialog" %>
+    <%= render "shared/premium_offer" if @show_premium_offer %>
     <%= render "routines/celebration" if flash[:fresh_all_done] %>
     <%# JavaScript が出す文言 %>
     <script type="application/json" id="js-i18n"><%= raw t("js").to_json %></script>

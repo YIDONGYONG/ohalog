@@ -1,0 +1,23 @@
+<%# 運営者だけが見る画面なので、文言は韓国語で直接書く（利用者向けの画面ではない） %>
+<% next_day = @metrics.returned_after(1) %>
+<% week = @metrics.returned_after(7) %>
+<% rate = ->(value) { value.percent ? "#{value.percent}%（#{value.returned} / #{value.total}）" : "-" } %>
+<div class="page" lang="ko">
+  <%= render "shared/hero", title: "통계", compact: true %>
+
+  <main class="page-body page-body-tight max-w-md">
+    <dl class="card divide-y divide-line">
+      <% [
+        [ "가입한 사람", @metrics.signups ],
+        [ "다음 날 다시 온 비율", rate.(next_day) ],
+        [ "7일 뒤 다시 온 비율", rate.(week) ],
+        [ "유료 회원", @metrics.premium_members ]
+      ].each do |label, value| %>
+        <div class="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
+          <dt class="text-sm text-ink-muted"><%= label %></dt>
+          <dd class="text-lg font-bold text-ink"><%= value %></dd>
+        </div>
+      <% end %>
+    </dl>
+  </main>
+</div>

@@ -48,6 +48,7 @@
     <% share_card = ShareCard.new(stats: @stats, total_days: current_user.practiced_dates.size) %>
     <%= render "static_pages/share_card", card: share_card if share_card.available? %>
     <%= render "static_pages/premium_prompt" if share_card.week_streak? && !current_user.premium? %>
+    <%= render "static_pages/review_prompt" if @ask_review %>
 
     <%# できた日のカレンダー。「今日の一歩」のすぐ下 %>
     <%= render "static_pages/calendar", stats: @stats, month: @month %>

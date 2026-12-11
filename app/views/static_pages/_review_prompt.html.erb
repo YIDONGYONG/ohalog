@@ -1,0 +1,8 @@
+<%# 3日続いた日に一度だけ出す、評価のお願い。「あとで」はそのまま閉じる %>
+<dialog open class="card static m-0 w-full space-y-3 border-0 text-center text-ink-body">
+  <p class="text-base leading-relaxed font-bold text-ink"><%= t("review_prompt.body") %></p>
+  <%= link_to t("review_prompt.rate"), ReviewPrompt.store_url, class: "btn btn-secondary block", target: "_blank", rel: "noopener" %>
+  <form method="dialog">
+    <button class="w-full cursor-pointer border-0 bg-transparent py-2 text-sm font-bold text-ink-muted"><%= t("review_prompt.later") %></button>
+  </form>
+</dialog>

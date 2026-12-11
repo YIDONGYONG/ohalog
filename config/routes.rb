@@ -74,6 +74,7 @@ Rails.application.routes.draw do
   get "privacy", to: "privacy#show"
   resource :inquiry, only: %i[new create] # お問い合わせ
   resources :password_resets, only: %i[new create edit update], param: :token # パスワードを忘れたとき
+  get "stats", to: "stats#show" # 運営者だけが見る数字（STATS_PASSWORD を設定したときだけ開く）
   get "seller", to: "sellers#show" # 特定商取引法に基づく表記（ログイン不要）
   get "account_deletion", to: "account_deletions#show" # ストアに登録する、ログイン不要の削除方法の案内
   # 月間の振り返り（?month=YYYY-MM）
