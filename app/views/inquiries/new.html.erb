@@ -1,0 +1,22 @@
+<%# お問い合わせ %>
+<% email = Rails.configuration.x.contact_email %>
+<div class="page">
+  <%= render "shared/hero", title: t(".title"), compact: true %>
+
+  <main class="page-body page-body-tight max-w-md space-y-4">
+    <p class="px-1 text-sm leading-relaxed text-ink-body"><%= t(".lead") %></p>
+    <% if current_user.guest? %>
+      <%# ゲストには返信先がないので、メールで直接送ってもらう %>
+      <p class="card break-words text-center"><%= mail_to email, nil, class: "font-bold text-accent underline" %></p>
+    <% else %>
+      <%= form_with url: inquiry_path, class: "card space-y-4" do |form| %>
+        <div>
+          <%= form.label :body, t(".body"), class: "field-label" %>
+          <%= form.text_area :body, value: params[:body], rows: 7, required: true, maxlength: InquiriesController::MAX_LENGTH, class: "field-input" %>
+        </div>
+        <%= form.submit t(".send"), class: "btn btn-primary w-full" %>
+      <% end %>
+    <% end %>
+    <%= link_to t("premiums.show.back"), profile_path, class: "btn btn-secondary block text-center" %>
+  </main>
+</div>

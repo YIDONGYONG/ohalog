@@ -976,6 +976,8 @@ ja:
       "yes": あり
       "no": なし
     show:
+      trial: "%{days}日間無料で試す"
+      trial_note: "はじめての方は%{days}日間無料です。その後は自動で有料になります。無料の間に解約すれば、料金はかかりません。"
       manage: "Google Play で解約・変更する"
       title: プレミアム
       lead: 続けたいことが増えたら。
@@ -1185,3 +1187,33 @@ ja:
       payment_value: "Google Play"
       cancel: "解約方法"
       cancel_value: "Google Play の定期購入からいつでも解約できます"
+  inquiries:
+    new:
+      title: "お問い合わせ"
+      lead: "困ったことやご意見を送ってください。メールでお返事します。"
+      body: "内容"
+      send: "送る"
+    create:
+      sent: "送りました。ありがとうございます。"
+      failed: "送れませんでした。%{email} へメールしてください。"
+  inquiry_mailer:
+    inquiry:
+      subject: "【おはログ】お問い合わせ"
+  password_resets:
+    invalid: "このリンクは使えません。もう一度、案内を送ってください。"
+    new:
+      title: "パスワードを忘れた方"
+      lead: "登録したメールアドレスに、再設定の案内を送ります。"
+      send: "案内を送る"
+    create:
+      sent: "登録がある場合は、メールを送りました。迷惑メールも確認してください。"
+    edit:
+      title: "パスワードを変更する"
+      password: "新しいパスワード"
+      submit: "パスワードを変更する"
+    update:
+      changed: "パスワードを変更しました。ログインしてください。"
+  password_mailer:
+    reset:
+      subject: "【おはログ】パスワードの再設定"
+      body: "下のリンクから、15分以内に新しいパスワードを設定してください。心当たりがない場合は、このメールを無視してください。"

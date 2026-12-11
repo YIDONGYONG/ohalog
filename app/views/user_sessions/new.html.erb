@@ -12,6 +12,7 @@
       <%= f.submit t(".login"), class: "btn btn-primary w-full" %>
       <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs">
         <%= link_to t(".to_register_page"), new_user_path, class: "topnav-link" %>
+        <%= link_to t("password_resets.new.title"), new_password_reset_path, class: "topnav-link" %>
       </div>
     <% end %>
 

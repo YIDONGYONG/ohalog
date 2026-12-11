@@ -84,5 +84,7 @@ Subscriptions renew automatically until cancelled. You can cancel any time in Go
 - アカウント削除の URL（データ セーフティに入力）: https://ohalog.onrender.com/account_deletion
   - 問い合わせ先は `config/application.rb` の値。変えるときは環境変数 `CONTACT_EMAIL` を設定する
   - **有料の販売を始める前に必須**: Render の環境変数 `SELLER_NAME`（氏名）・`SELLER_ADDRESS`（住所）・`SELLER_PHONE`（電話番号）を設定する。`/seller`（特定商取引法に基づく表記）に表示される。このリポジトリは公開なので、コードには書かない
+  - **メール送信**（お問い合わせ・パスワードの再設定）: Render の環境変数 `SMTP_USERNAME`（Gmail アドレス）と `SMTP_PASSWORD`（Google の「アプリ パスワード」）を設定する。Render の無料プランは SMTP の送信を止めているので、有料プランが必要。未設定の間は、画面でメールアドレスを案内する
+  - **7日間の無料体験**: Play Console で、月額と年額の定期購入それぞれに「無料トライアル 7日」の特典（新規ユーザー向け）を作る。**作る前に公開すると、画面は「無料」と言うのにすぐ課金される**
 - 無料の人に広告を出すようにした場合は、説明と「広告を含む」の申告を直す
 - 英語のスクリーンショットは、英語表示にして撮り直す

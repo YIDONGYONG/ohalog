@@ -27,6 +27,23 @@ module App
     # 特定商取引法の表記に載せる、販売者の名前・住所・電話番号。リポジトリは公開なので、コードには書かず環境変数で入れる。
     # 有料の販売を始める前に、必ず設定すること
     config.x.seller = { name: ENV["SELLER_NAME"], address: ENV["SELLER_ADDRESS"], phone: ENV["SELLER_PHONE"] }
+    # メールの送信（問い合わせ・パスワードの再設定）。SMTP_USERNAME と SMTP_PASSWORD を設定したときだけ送る。
+    # 設定がないときは「送った」と言わず、問い合わせ先のメールアドレスを案内する
+    config.x.mail_enabled = ENV["SMTP_USERNAME"].present? && ENV["SMTP_PASSWORD"].present?
+    if config.x.mail_enabled
+      config.action_mailer.delivery_method = :smtp
+      config.action_mailer.raise_delivery_errors = true
+      config.action_mailer.smtp_settings = {
+        address: ENV["SMTP_ADDRESS"].presence || "smtp.gmail.com",
+        port: 587,
+        user_name: ENV["SMTP_USERNAME"],
+        password: ENV["SMTP_PASSWORD"],
+        authentication: :plain,
+        enable_starttls_auto: true,
+        open_timeout: 5,
+        read_timeout: 10
+      }
+    end
     config.x.ad_slots = false
     # 目標一覧で、何件ごとに広告枠を1つ挟むか
     config.x.ad_every_n_visions = 3

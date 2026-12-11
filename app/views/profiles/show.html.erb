@@ -83,6 +83,9 @@
 
     <%# 規約・アカウント: 押し間違いを避けるため、ログアウトとは分けて最下部に置く %>
     <section class="card !py-2">
+      <%= link_to new_inquiry_path, class: "menu-row" do %>
+        <span class="flex-1"><%= t("inquiries.new.title") %></span><span class="text-ink-muted" aria-hidden="true">›</span>
+      <% end %>
       <%= link_to privacy_path, class: "menu-row" do %>
         <span class="flex-1"><%= t(".privacy") %></span><span class="text-ink-muted" aria-hidden="true">›</span>
       <% end %>

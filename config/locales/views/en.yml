@@ -955,6 +955,8 @@ en:
       "yes": "Yes"
       "no": "No"
     show:
+      trial: "Try free for %{days} days"
+      trial_note: "Free for %{days} days for new members. After that, it renews as a paid subscription. Cancel during the free period and you won't be charged."
       manage: "Cancel or change in Google Play"
       title: Premium
       lead: For when you want to do more.
@@ -1212,3 +1214,33 @@ en:
       payment_value: "Google Play"
       cancel: "How to cancel"
       cancel_value: "You can cancel anytime from your Google Play subscriptions."
+  inquiries:
+    new:
+      title: "Contact us"
+      lead: "Send us your questions or feedback. We'll reply by email."
+      body: "Message"
+      send: "Send"
+    create:
+      sent: "Sent. Thank you."
+      failed: "We couldn't send it. Please email %{email}."
+  inquiry_mailer:
+    inquiry:
+      subject: "[Ohalog] Inquiry"
+  password_resets:
+    invalid: "This link can't be used. Please request a new one."
+    new:
+      title: "Forgot your password?"
+      lead: "We'll send reset instructions to your registered email."
+      send: "Send instructions"
+    create:
+      sent: "If that address is registered, we've sent an email. Please check your spam folder too."
+    edit:
+      title: "Change password"
+      password: "New password"
+      submit: "Change password"
+    update:
+      changed: "Your password has been changed. Please log in."
+  password_mailer:
+    reset:
+      subject: "[Ohalog] Reset your password"
+      body: "Use the link below within 15 minutes to set a new password. If you didn't ask for this, you can ignore this email."

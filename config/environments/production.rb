@@ -81,6 +81,8 @@ Rails.application.configure do
   # Disable caching for Action Mailer templates even if Action Controller
   # caching is enabled.
   config.action_mailer.perform_caching = false
+  # メールに書くリンクのドメイン。独自ドメインを使うときは APP_HOST を設定する（Render では自動で入る値を使う）
+  config.action_mailer.default_url_options = { host: ENV["APP_HOST"].presence || ENV["RENDER_EXTERNAL_HOSTNAME"], protocol: "https" }
 
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.

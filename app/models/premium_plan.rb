@@ -11,6 +11,9 @@ class PremiumPlan
   # 年額を、1か月あたりにならした金額
   YEARLY_PER_MONTH_YEN = ALL["yearly"][:yen] / 12
 
+  # はじめての人の無料期間（日）。実際の無料期間は、Play Console で各定期購入に同じ日数の「無料トライアル」の特典を作って決まる
+  TRIAL_DAYS = 7
+
   # 利用者が定期購入を解約・変更する、Google Play の画面
   MANAGE_URL = "https://play.google.com/store/account/subscriptions"
 
