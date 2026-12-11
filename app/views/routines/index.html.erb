@@ -17,6 +17,8 @@
 
     <%= render "routines/summary", summary: TodaySummary.new(current_user) %>
 
+    <div class="mb-3 empty:hidden"><%= render "diary_entries/prompt" %></div>
+
     <div class="space-y-3">
       <% @routines.each do |routine| %>
         <%= render "routines/routine", routine: routine, today_log: @today_logs[routine.category] %>

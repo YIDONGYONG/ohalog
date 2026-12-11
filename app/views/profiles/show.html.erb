@@ -19,6 +19,13 @@
       <span class="text-ink-muted" aria-hidden="true">›</span>
     <% end %>
 
+    <%# ひとこと日記への入口 %>
+    <%= link_to diary_entries_path, class: "card menu-row !py-4" do %>
+      <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h4"/></svg></span>
+      <span class="flex-1"><%= t("diary.title") %></span>
+      <span class="text-ink-muted" aria-hidden="true">›</span>
+    <% end %>
+
     <%# カテゴリ別の回数バッジ: はじめての1回と、5回ごとに100回まで %>
     <section class="card space-y-1" aria-labelledby="category-badges-title">
       <h2 id="category-badges-title" class="eyebrow"><%= t("category_badges.title") %></h2>

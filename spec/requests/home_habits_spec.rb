@@ -7,7 +7,7 @@ RSpec.describe "ホームは自分で選んだ習慣が主役", type: :request d
 
   def start(habit, extra = {}) = post(goal_path, params: { habit: habit }.merge(extra))
   def page = Nokogiri::HTML(response.body)
-  def focus_title = page.at_css("#today-habit-title")&.text&.strip
+  def focus_title = page.at_css("#today_habit .routine-row-sub")&.text&.strip
   def habit(key) = user.custom_routines.find_by!(preset_key: key)
 
   it "習慣と段階を選ぶと、ホームに今日の習慣が出る（いつやるかは聞かない）" do
@@ -108,5 +108,33 @@ RSpec.describe "ホームは自分で選んだ習慣が主役", type: :request d
     start("lib_sleep")
     get root_path
     expect(response.body.index('id="today_habit"')).to be < response.body.index("今日の一歩")
+  end
+
+  it "ルーティンの行と同じ配置で、できたあとも「取り消す」は出さず、右上の × がある" do
+    start("lib_sleep")
+    post check_custom_routine_path(habit("lib_sleep"), back_to: "home")
+    follow_redirect!
+    card = page.at_css("#today_habit")
+    expect(card["class"]).to include("routine-row")
+    expect(card.text).not_to include("取り消す")
+    form = card.at_css("form[data-turbo-confirm]")
+    expect(form["action"]).to eq custom_routine_path(habit("lib_sleep"), back_to: "home")
+    expect(form.at_css('input[name="_method"]')["value"]).to eq "delete"
+  end
+
+  it "ホームの × で削除すると、ホームに戻って次の習慣が出る" do
+    start("lib_sleep")
+    start("lib_early_bed")
+    expect { delete custom_routine_path(habit("lib_sleep"), back_to: "home") }.to change { user.custom_routines.count }.by(-1)
+    expect(response).to redirect_to(root_path)
+    follow_redirect!
+    expect(focus_title).to eq "寝る時間のアラームを設定する"
+  end
+
+  it "ルーティンの画面の行にも、今日やることと段階が出る" do
+    start("lib_sleep", step: "2")
+    get routines_path
+    row = page.at_css("#custom_routine_#{habit('lib_sleep').id}")
+    expect(row.text).to include("お風呂のあと、すぐ横になる", "ステップ 2 / 6")
   end
 end

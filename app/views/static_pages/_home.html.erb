@@ -44,6 +44,12 @@
     </section>
     <% end %>
 
+    <%# 今日できたら、ひとこと日記。過去の同じ日のひとことがあれば、思い出として見せる %>
+    <%= render "diary_entries/prompt" %>
+    <% if (memory = DiaryEntry.memory_for(current_user)) %>
+      <%= render "diary_entries/memory", memory: memory %>
+    <% end %>
+
     <%# 今日できた日は、記録を画像にして共有できる %>
     <% share_card = ShareCard.new(stats: @stats, total_days: current_user.practiced_dates.size) %>
     <%= render "static_pages/share_card", card: share_card if share_card.available? %>

@@ -24,6 +24,10 @@ Rails.application.routes.draw do
       post :decline
     end
   end
+  # ひとこと日記
+  resources :diary_entries, only: %i[index create edit update destroy] do
+    post :skip, on: :collection
+  end
   # 自分のルーティン（基本の4つとは別）
   resources :custom_routines, except: %i[index show] do
     member do

@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 // 「できた！」の画像を端末の中で描いて、共有メニューを開く。画像を共有できない端末では保存する。
 const SIZE = 1080
-const FILE_NAME = "ohalog.png"
+const FILE_NAME = "kotsulog.png"
 const REVOKE_AFTER_MS = 10000 // すぐに消すと、保存が始まる前に失敗するブラウザがある
 const FONT = '"Hiragino Sans", "Noto Sans JP", system-ui, sans-serif'
 const COLORS = { top: "#dcefe3", bottom: "#f4f6ee", sun: "#f3c77a", ink: "#1f3d31", brand: "#2f5d4c", card: "#ffffff" }

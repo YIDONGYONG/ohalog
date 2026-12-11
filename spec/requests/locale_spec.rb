@@ -114,9 +114,9 @@ RSpec.describe "英語の画面", type: :request do
 
   it "ホーム画面に追加するときの名前と説明も、ブラウザの言語になる" do
     get pwa_manifest_path, headers: ENGLISH
-    expect(JSON.parse(response.body)).to include("name" => "Ohalog", "lang" => "en")
+    expect(JSON.parse(response.body)).to include("name" => "KotsuLog", "lang" => "en")
     get pwa_manifest_path
-    expect(JSON.parse(response.body)).to include("name" => "おはログ", "lang" => "ja")
+    expect(JSON.parse(response.body)).to include("name" => "コツログ", "lang" => "ja")
   end
 
   it "知らない言語は受け付けない" do

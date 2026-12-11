@@ -1,0 +1,23 @@
+<%# ひとこと日記の一覧（新しい順） %>
+<div class="page">
+  <%= render "shared/hero", title: t("diary.title"), compact: true %>
+  <main class="page-body page-body-tight max-w-md space-y-3">
+    <% if @entries.empty? %>
+      <p class="card text-sm leading-relaxed text-ink-muted"><%= t("diary.empty") %></p>
+    <% end %>
+
+    <% @entries.each do |entry| %>
+      <article id="<%= dom_id(entry) %>" class="card space-y-2">
+        <p class="eyebrow"><time datetime="<%= entry.written_on.iso8601 %>"><%= l(entry.written_on, format: :long_date) %></time></p>
+        <p class="leading-relaxed text-ink [overflow-wrap:anywhere]"><%= entry.body %></p>
+        <% action_class = "inline-flex min-h-11 cursor-pointer items-center border-0 bg-transparent px-3 text-sm font-bold text-ink-muted no-underline" %>
+        <div class="flex items-center justify-end gap-1">
+          <%= link_to t("diary.edit"), edit_diary_entry_path(entry), class: action_class %>
+          <%= button_to t("diary.delete"), diary_entry_path(entry), method: :delete, class: action_class, form: { class: "contents", data: { turbo_confirm: t("diary.delete_confirm") } } %>
+        </div>
+      </article>
+    <% end %>
+
+    <p class="text-center text-sm"><%= link_to t("nav.profile"), profile_path, class: "topnav-link" %></p>
+  </main>
+</div>

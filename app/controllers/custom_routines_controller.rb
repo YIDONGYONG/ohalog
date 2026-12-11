@@ -15,6 +15,7 @@ class CustomRoutinesController < ApplicationController
     @custom_routine = current_user.custom_routines.build(custom_routine_params)
     @custom_routine.assign_alarm(params[:alarm_on], params[:alarm_first]) if params.key?(:alarm_first)
     if @custom_routine.save
+      flash[:fresh_new_habit] = true
       redirect_to routines_path, notice: t("custom_routines.flash.created")
     else
       render :new, status: :unprocessable_entity
@@ -37,7 +38,7 @@ class CustomRoutinesController < ApplicationController
     # 一覧の × から消すときは、画面の位置が上に戻らないように、その行だけを取り除く
     return render turbo_stream: removal_streams if params[:in_place] && request.format.turbo_stream?
 
-    redirect_to routines_path, status: :see_other, notice: t("custom_routines.flash.destroyed")
+    redirect_to params[:back_to] == "home" ? root_path : routines_path, status: :see_other, notice: t("custom_routines.flash.destroyed")
   end
 
   # 並び順を1つ上げる / 下げる（up / down 以外は何もしない）
@@ -105,6 +106,7 @@ class CustomRoutinesController < ApplicationController
                                                 locals: { custom_routine: @custom_routine, checked: @custom_routine.checked_on? }),
           turbo_stream.replace("routine_summary", partial: "routines/summary", locals: { summary: TodaySummary.new(current_user) }) ]
       end
+    streams << turbo_stream.replace("diary_prompt", partial: "diary_entries/prompt") if @custom_routine.checked_on?
     streams << turbo_stream.append_all("body", partial: "routines/celebration") if all_done
     streams
   end
