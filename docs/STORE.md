@@ -83,5 +83,6 @@ Subscriptions renew automatically until cancelled. You can cancel any time in Go
 - プライバシーポリシーの URL: https://ohalog.onrender.com/privacy
 - アカウント削除の URL（データ セーフティに入力）: https://ohalog.onrender.com/account_deletion
   - 問い合わせ先は `config/application.rb` の値。変えるときは環境変数 `CONTACT_EMAIL` を設定する
+  - **有料の販売を始める前に必須**: Render の環境変数 `SELLER_NAME`（氏名）・`SELLER_ADDRESS`（住所）・`SELLER_PHONE`（電話番号）を設定する。`/seller`（特定商取引法に基づく表記）に表示される。このリポジトリは公開なので、コードには書かない
 - 無料の人に広告を出すようにした場合は、説明と「広告を含む」の申告を直す
 - 英語のスクリーンショットは、英語表示にして撮り直す

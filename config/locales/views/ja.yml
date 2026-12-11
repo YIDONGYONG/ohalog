@@ -1172,3 +1172,16 @@ ja:
       lighter_body: "先週は、すべてできた日がありませんでした。レベル%{level}に下げて、小さな一歩からまた始められます。このままでも大丈夫です。"
       accept: 一段階軽くする
       decline: このままでいい
+  sellers:
+    show:
+      title: "特定商取引法に基づく表記"
+      name: "販売事業者"
+      address: "所在地"
+      phone: "電話番号"
+      email: "メールアドレス"
+      price: "販売価格"
+      price_value: "月額%{monthly}円・年額%{yearly}円"
+      payment: "お支払い方法"
+      payment_value: "Google Play"
+      cancel: "解約方法"
+      cancel_value: "Google Play の定期購入からいつでも解約できます"

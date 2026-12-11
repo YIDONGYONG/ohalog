@@ -1,0 +1,27 @@
+<%# 特定商取引法に基づく表記。名前・住所・電話番号は、環境変数を設定するまで空欄 %>
+<% seller = Rails.configuration.x.seller %>
+<% email = Rails.configuration.x.contact_email %>
+<% yen = PremiumPlan::ALL.transform_values { |plan| number_with_delimiter(plan[:yen]) } %>
+<div class="page">
+  <%= render "shared/hero", title: t(".title"), compact: true %>
+
+  <main class="page-body page-body-tight max-w-md space-y-4">
+    <dl class="card divide-y divide-line text-sm">
+      <% [
+        [ t(".name"), seller[:name] ],
+        [ t(".address"), seller[:address] ],
+        [ t(".phone"), seller[:phone] ],
+        [ t(".email"), (mail_to(email, nil, class: "font-bold text-accent underline") if email.present?) ],
+        [ t(".price"), t(".price_value", monthly: yen["monthly"], yearly: yen["yearly"]) ],
+        [ t(".payment"), t(".payment_value") ],
+        [ t(".cancel"), t(".cancel_value") ]
+      ].each do |label, value| %>
+        <div class="space-y-1 py-3 first:pt-0 last:pb-0">
+          <dt class="font-bold text-ink"><%= label %></dt>
+          <dd class="min-h-5 break-words text-ink-body"><%= value %></dd>
+        </div>
+      <% end %>
+    </dl>
+    <%= link_to t("premiums.show.manage"), PremiumPlan::MANAGE_URL, class: "btn btn-outline block", target: "_blank", rel: "noopener" %>
+  </main>
+</div>

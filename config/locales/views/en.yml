@@ -1199,3 +1199,16 @@ en:
         - { label: Outline your whole day }
         - { label: Plan a detailed time schedule }
         - { label: "Finish your day's schedule (%{value})" }
+  sellers:
+    show:
+      title: "Seller information"
+      name: "Seller"
+      address: "Address"
+      phone: "Phone"
+      email: "Email"
+      price: "Price"
+      price_value: "¥%{monthly} per month / ¥%{yearly} per year"
+      payment: "Payment"
+      payment_value: "Google Play"
+      cancel: "How to cancel"
+      cancel_value: "You can cancel anytime from your Google Play subscriptions."

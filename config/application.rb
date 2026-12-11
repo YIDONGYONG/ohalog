@@ -24,6 +24,9 @@ module App
     # プライバシーポリシーに載せる連絡先（未設定なら表示しない）
     # 利用者に公開する問い合わせ先。環境変数 CONTACT_EMAIL があれば、そちらを使う
     config.x.contact_email = ENV["CONTACT_EMAIL"].presence || "dlehddyd535@gmail.com"
+    # 特定商取引法の表記に載せる、販売者の名前・住所・電話番号。リポジトリは公開なので、コードには書かず環境変数で入れる。
+    # 有料の販売を始める前に、必ず設定すること
+    config.x.seller = { name: ENV["SELLER_NAME"], address: ENV["SELLER_ADDRESS"], phone: ENV["SELLER_PHONE"] }
     config.x.ad_slots = false
     # 目標一覧で、何件ごとに広告枠を1つ挟むか
     config.x.ad_every_n_visions = 3

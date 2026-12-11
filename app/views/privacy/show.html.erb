@@ -22,6 +22,7 @@
     <% end %>
 
     <%= link_to t("account_deletions.show.title"), account_deletion_path, class: "btn btn-secondary block" %>
+    <%= link_to t("sellers.show.title"), seller_path, class: "btn btn-secondary block" %>
 
     <%# 連絡先は環境変数 CONTACT_EMAIL を設定したときだけ表示（未設定の連絡先を勝手に書かない） %>
     <% if Rails.configuration.x.contact_email.present? %>

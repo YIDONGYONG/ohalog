@@ -53,6 +53,7 @@
     <%# 解約は Google Play で行う。ストアの要件として、そこへ直接行けるリンクを置く %>
     <%= link_to t(".manage"), PremiumPlan::MANAGE_URL, class: "btn btn-outline block", target: "_blank", rel: "noopener" %>
     <%= link_to t("privacy.link"), privacy_path, class: "block px-2 text-center text-xs text-ink-muted underline" %>
+    <%= link_to t("sellers.show.title"), seller_path, class: "block px-2 text-center text-xs text-ink-muted underline" %>
     <%= link_to t(".back"), profile_path, class: "btn btn-secondary block text-center" %>
   </main>
 </div>

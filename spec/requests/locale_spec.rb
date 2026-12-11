@@ -17,7 +17,7 @@ RSpec.describe "英語の画面", type: :request do
   end
 
   it "ブラウザが英語なら、ログイン前の画面を英語で出す" do
-    [ root_path, login_path, new_user_path, privacy_path, account_deletion_path ].each do |path|
+    [ root_path, login_path, new_user_path, privacy_path, account_deletion_path, seller_path ].each do |path|
       get path, headers: ENGLISH
       expect_english
     end

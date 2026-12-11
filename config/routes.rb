@@ -72,6 +72,7 @@ Rails.application.routes.draw do
   resource :account, only: %i[show destroy]
   # プライバシーポリシー（ログイン不要）
   get "privacy", to: "privacy#show"
+  get "seller", to: "sellers#show" # 特定商取引法に基づく表記（ログイン不要）
   get "account_deletion", to: "account_deletions#show" # ストアに登録する、ログイン不要の削除方法の案内
   # 月間の振り返り（?month=YYYY-MM）
   resource :monthly_report, only: :show
