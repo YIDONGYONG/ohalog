@@ -54,7 +54,9 @@
   </div>
   <% end %>
   <%# 十分できたら、次の一歩をそっと勧める（押すかどうかは本人しだい。勝手には上がらない） %>
-  <% if steps.ready_for_next? %>
+  <% if !checked && steps.struggling? %>
+    <div class="col-span-3 mt-2"><%= render "custom_routines/easier", habit: custom_routine, steps: steps, back_to: nil %></div>
+  <% elsif steps.ready_for_next? %>
     <div class="col-span-3 mt-2 space-y-1 text-center">
       <p class="text-[11px] leading-snug text-sage-deep"><%= custom_routine.goal_preset? ? t("goals.ready", step: steps.texts[steps.current]) : t("custom_routines.ready_note", count: steps.checks_count) %></p>
       <%= button_to t("custom_routines.next_step"), step_custom_routine_path(custom_routine, direction: "next", from: steps.current), method: :patch, class: "btn btn-secondary w-full !py-2 text-xs", form: { class: "w-full" } %>

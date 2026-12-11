@@ -1,0 +1,6 @@
+<%# できない日が続いたら、一段階軽くすることをそっと勧める（責めない。押すかどうかは本人しだい）。locals: habit, steps, back_to %>
+<div class="space-y-1 text-center">
+  <p class="text-xs leading-snug text-ink-muted"><%= t("ui.review.lighter_title") %></p>
+  <%= button_to t("ui.review.accept"), step_custom_routine_path(habit, direction: "back", from: steps.current, back_to: back_to),
+                method: :patch, class: "btn btn-secondary w-full !py-2 text-xs", form: { class: "contents" } %>
+</div>

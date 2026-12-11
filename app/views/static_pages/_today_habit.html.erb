@@ -42,6 +42,8 @@
     <%= button_to t("custom_routines.check"), check_custom_routine_path(habit, back_to: "home"), class: "btn btn-primary btn-lg w-full", form: { class: "contents" } %>
   <% end %>
 
+  <%= render "custom_routines/easier", habit: habit, steps: steps, back_to: "home" if !checked && steps.struggling? %>
+
   <% unless checked %>
     <%# 忙しい日の逃げ道。これも「できた」になる。SMART の目標は、自分で書いた最小の行動を添える %>
     <div class="space-y-1 text-center">
