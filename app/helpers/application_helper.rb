@@ -10,6 +10,14 @@ module ApplicationHelper
   # 0時からの分を、時刻の入力欄の形 "09:00" にする（nil は空欄）
   def minutes_to_time(minutes) = minutes && format("%02d:%02d", *minutes.divmod(60))
 
+  # 水のアラームがいつ鳴るかの説明。例: 1時間ごとに8回（9:00〜16:00）
+  def water_alarm_summary(first, count)
+    times = [ count, (CustomRoutine::MINUTES_PER_DAY - 1 - first) / CustomRoutine::ALARM_INTERVAL_MINUTES + 1 ].min
+    last = first + (times - 1) * CustomRoutine::ALARM_INTERVAL_MINUTES
+    clock = ->(minutes) { format("%d:%02d", *minutes.divmod(60)) }
+    t("custom_routines.alarm.#{times == 1 ? "once" : "hourly"}", count: times, from: clock.(first), to: clock.(last))
+  end
+
   def current_user_name
     return unless current_user
 

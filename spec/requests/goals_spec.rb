@@ -41,18 +41,18 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
   end
 
   it "期限は決めなくてもよい" do
-    start("water_goal", deadline_on: Date.current + 10, skip_deadline: "設定しない")
+    start("muscle_goal", deadline_on: Date.current + 10, skip_deadline: "設定しない")
     expect(routine.deadline_on).to be_nil
   end
 
   it "過ぎた日は期限にできない" do
-    start("water_goal", deadline_on: Date.current - 1)
+    start("muscle_goal", deadline_on: Date.current - 1)
     expect(response).to have_http_status(:unprocessable_entity)
     expect(user.custom_routines).to be_empty
   end
 
   it "期限が過ぎたあとも、記録や編集はできる" do
-    start("water_goal", deadline_on: Date.current + 1)
+    start("muscle_goal", deadline_on: Date.current + 1)
     travel 3.days do
       post login_path, params: { email: user.email, password: "password1" }
       post check_custom_routine_path(routine)
@@ -61,6 +61,11 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
       get routines_path
       expect(response.body).to include("目標期限")
     end
+  end
+
+  it "水の習慣には、期限をつけない" do
+    start("water_goal", deadline_on: Date.current + 10)
+    expect(routine.deadline_on).to be_nil
   end
 
   it "同じ目標は二重に作らない。知らない習慣は一覧に戻る" do

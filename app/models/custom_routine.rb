@@ -64,8 +64,10 @@ class CustomRoutine < ApplicationRecord
   STAGED_PRESETS = GOAL_PRESETS.merge(LIBRARY_PRESETS).freeze
   # 期限の欄にはじめから入れておく日数
   DEFAULT_DEADLINE_DAYS = 30
-  # アラームにはじめから入れておく時刻（0時からの分）: 9時・13時・18時
-  DEFAULT_ALARM_TIMES = [ 9 * 60, 13 * 60, 18 * 60 ].freeze
+  # 水のアラームは、最初の時刻だけ選ぶ（0時からの分。はじめは9時）。あとは1時間ごとに、杯数の回数だけ鳴る
+  DEFAULT_FIRST_ALARM = 9 * 60
+  ALARM_INTERVAL_MINUTES = 60
+  MINUTES_PER_DAY = 24 * 60
 
   belongs_to :user
   has_many :checks, class_name: "CustomRoutineCheck", dependent: :destroy
@@ -121,13 +123,18 @@ class CustomRoutine < ApplicationRecord
   # 水の習慣の杯数は WaterCups が担当する（cups は今日の杯数のカラム）
   def cups_tracker = WaterCups.new(self)
 
-  # フォームの ON/OFF と時刻（"09:00"）からアラームを設定する。OFF なら空。読めない時刻は除く
-  def assign_alarm(on, times)
-    minutes = Array(times).filter_map do |text|
-      match = text.to_s.match(/\A([01]\d|2[0-3]):([0-5]\d)\z/)
-      match && (match[1].to_i * 60 + match[2].to_i)
-    end
-    self.alarm_times = on.present? ? minutes.uniq.sort.first(DEFAULT_ALARM_TIMES.size) : []
+  # フォームの ON/OFF と最初の時刻（"09:00"）からアラームを設定する。OFF や読めない時刻なら空
+  def assign_alarm(on, first_time)
+    match = on.present? && first_time.to_s.match(/\A([01]\d|2[0-3]):([0-5]\d)\z/)
+    self.alarm_times = match ? [ match[1].to_i * 60 + match[2].to_i ] : []
+  end
+
+  # 実際に鳴る時刻。いまの段階の杯数の回数だけ、1時間ごと（日付をまたぐ分は鳴らさない）
+  def hourly_alarm_times
+    first = alarm_times.first
+    return [] unless first && cups_tracker.available?
+
+    Array.new(cups_tracker.target) { |index| first + index * ALARM_INTERVAL_MINUTES }.select { |minutes| minutes < MINUTES_PER_DAY }
   end
 
   # 段階（ステップ）の進み方は HabitSteps が担当する

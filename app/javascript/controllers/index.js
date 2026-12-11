@@ -22,6 +22,9 @@ application.register("timer-clear", TimerClearController)
 import MenuController from "./menu_controller"
 application.register("menu", MenuController)
 
+import WaterAlarmController from "./water_alarm_controller"
+application.register("water-alarm", WaterAlarmController)
+
 import PushController from "./push_controller"
 application.register("push", PushController)
 

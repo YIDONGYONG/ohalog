@@ -30,7 +30,7 @@ class WaterReminder
 
   # いまがアラームの時間帯で、その時刻の分をまだ送っていない
   def due?(routine)
-    routine.alarm_times.any? do |minutes|
+    routine.hourly_alarm_times.any? do |minutes|
       start = @now.beginning_of_day + minutes.minutes
       @now >= start && @now < start + MorningReminder::WINDOW_MINUTES.minutes &&
         (routine.alarmed_at.nil? || routine.alarmed_at < start)

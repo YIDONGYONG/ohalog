@@ -23,7 +23,7 @@ class CustomRoutinesController < ApplicationController
   def edit; end
 
   def update
-    @custom_routine.assign_alarm(params[:alarm_on], params[:alarm_times]) if params.key?(:alarm_times)
+    @custom_routine.assign_alarm(params[:alarm_on], params[:alarm_first]) if params.key?(:alarm_first)
     if @custom_routine.update(custom_routine_params)
       redirect_to routines_path, notice: t("custom_routines.flash.updated")
     else

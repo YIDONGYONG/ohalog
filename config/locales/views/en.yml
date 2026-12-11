@@ -173,6 +173,12 @@ en:
     cups:
       count: "%{count_cups} / %{target} glasses"
     alarm:
+      setup_title: "Reminder settings"
+      first: "First reminder"
+      hourly: "%{count} times, every hour (%{from}–%{to})"
+      once: "Once (%{from})"
+      start: "Start"
+      without: "Start without reminders"
       title: Reminders
       drink: "Time for some water? (%{count_cups} / %{target} glasses)"
       left: "%{left} to go (%{count_cups} / %{target} glasses)"
