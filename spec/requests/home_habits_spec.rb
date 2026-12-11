@@ -18,7 +18,7 @@ RSpec.describe "ホームは自分で選んだ習慣が主役", type: :request d
     start("lib_sleep", step: "2")
     expect(habit("lib_sleep")).to have_attributes(step: 2, cue: nil)
     follow_redirect!
-    expect(focus_title).to eq "いつもより30分長く寝る"
+    expect(focus_title).to eq "お風呂のあと、すぐ横になる"
     expect(page.at_css("#today_habit").text).to include("今日の習慣", "ステップ 2 / 6", "Start")
     expect(response.body).not_to include("はじめての方へ")
   end
@@ -57,7 +57,7 @@ RSpec.describe "ホームは自分で選んだ習慣が主役", type: :request d
   it "どの習慣にも「最小だけできた」がある。押すとできたになり、あとで全部に直せる" do
     start("lib_sleep")
     get root_path
-    expect(page.at_css("#today_habit").text).to include("最小だけできた", "少しだけでも大丈夫")
+    expect(page.at_css("#today_habit").text).to include("最小だけできた", "忙しい日は「15分だけ長く寝る」だけで大丈夫")
 
     post check_custom_routine_path(habit("lib_sleep"), kind: "minimum", back_to: "home")
     follow_redirect!
@@ -88,7 +88,7 @@ RSpec.describe "ホームは自分で選んだ習慣が主役", type: :request d
     start("lib_study", step: "2")
     get root_path
     timer = page.at_css('#today_habit [data-controller="ring-timer"]')
-    expect(timer["data-ring-timer-seconds-value"]).to eq "600"
+    expect(timer["data-ring-timer-seconds-value"]).to eq "300"
     expect(timer.at_css("form")["action"]).to eq check_custom_routine_path(habit("lib_study"), back_to: "home")
   end
 

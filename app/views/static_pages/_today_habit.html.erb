@@ -48,7 +48,7 @@
     <%# 忙しい日の逃げ道。これも「できた」になる。SMART の目標は、自分で書いた最小の行動を添える %>
     <div class="space-y-1 text-center">
       <%= button_to t("habit_records.minimum"), check_custom_routine_path(habit, kind: "minimum", back_to: "home"), class: "btn btn-secondary w-full", form: { class: "contents" } %>
-      <p class="text-xs text-ink-muted [overflow-wrap:anywhere]"><%= steps.own_levels? ? t("habit_levels.minimum", action: habit.levels[steps.current - 1].minimum_action) : t("home.minimum_hint") %></p>
+      <p class="text-xs text-ink-muted [overflow-wrap:anywhere]"><%= steps.own_levels? ? t("habit_levels.minimum", action: habit.levels[steps.current - 1].minimum_action) : (habit.backup_action ? t("home.backup_hint", action: habit.backup_action) : t("home.minimum_hint")) %></p>
     </div>
   <% end %>
 </section>

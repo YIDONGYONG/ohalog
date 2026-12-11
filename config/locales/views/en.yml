@@ -183,31 +183,31 @@ en:
       drink: "Time for some water? (%{count_cups} / %{target} glasses)"
       left: "%{left} to go (%{count_cups} / %{target} glasses)"
     preset_steps:
-      lib_sleep: ["Sleep 15 minutes longer", "Sleep 30 minutes longer", "Sleep 45 minutes longer", "Sleep 1 hour longer", "Sleep at least 6.5 hours", "Sleep 7–8 hours every night"]
-      lib_early_bed: ["Set a bedtime alarm", "Go to bed 15 minutes earlier", "Go to bed 30 minutes earlier", "Go to bed 45 minutes earlier", "Go to bed 1 hour earlier", "Hit your bedtime 6 days a week"]
-      lib_wake: ["Get up as soon as the alarm rings", "Get up and drink a glass of water", "Get up at the same time on weekdays", "Stay within 1 hour on weekends", "Get up 15 minutes earlier", "Get up within 30 minutes of your target daily"]
-      lib_no_phone: ["Put your phone down 5 minutes before bed", "Put your phone down 15 minutes before bed", "Put your phone down 30 minutes before bed", "Charge your phone outside the bedroom", "Put your phone down 1 hour before bed", "No phone for 1 hour before bed, 6 days a week"]
-      lib_routine: ["Do 1 morning thing (make your bed)", "Do 2 morning things", "Do 3 morning things", "Do 1 evening thing (prep for tomorrow)", "Do 3 evening things", "Keep 3 morning + 3 evening things"]
-      lib_meal: ["Add one bite of vegetables to a meal", "Add a vegetable side to a meal", "Eat vegetables at 2 meals", "Don't skip breakfast", "Make 2 of 3 meals balanced", "Eat 3 regular, balanced meals"]
-      lib_water: ["Drink 1 glass of water", "Drink 2 glasses of water", "Drink 4 glasses of water", "Drink 5 glasses of water", "Drink 6 glasses of water", "Drink 2L (8 glasses) of water"]
-      lib_snack: ["Skip a late-night snack once a week", "Skip it twice a week", "Skip it 3–4 times a week", "No late-night snacks on weekdays", "Swap snacks for fruit or nuts", "Late snacks once a week at most"]
-      lib_sugar: ["Check the nutrition label", "Drink one less sugary drink a day", "No sugary drinks on weekdays", "Halve sweets and instant noodles", "No processed food 5 days a week", "No sugary drinks, processed food twice a week at most"]
-      lib_medicine: ["Put it where you can see it", "Set an alarm for it", "Take it 3 days a week", "Take it 5 days a week", "Take it with a meal", "Take it every day"]
-      lib_alcohol: ["Write down what you drink", "Drink one day less per week", "Drink twice a week at most", "Halve the amount each time", "Drink once a week at most", "Stick to your goal (cut down or quit)"]
-      lib_smoking: ["Write down how many you smoke", "Smoke 25% less", "Smoke 50% less", "Smoke 75% less", "Only 1–2 a day", "Stay smoke-free"]
-      lib_screen: ["Check your current screen time", "Use 15 minutes less", "Use 30 minutes less", "Use 1 hour less", "Set app time limits", "Stay within your target (e.g. 3 hours a day)"]
-      lib_delivery: ["Write down how often you order", "Order one time less per week", "Order two times less per week", "Cook or make something simple instead", "Order once a week at most", "Stay within your monthly target"]
-      lib_money: ["Record one expense today", "Record 3 a day", "Record everything once a day", "Sort expenses into categories", "Review once a week", "Record daily and check your monthly budget"]
-      lib_saving: ["Save ¥100", "Save ¥500", "Save ¥1,000 a week", "Set up auto-saving on payday", "Save 5–10% of your income", "Auto-save 10–20% of your income"]
-      lib_diary: ["Write 1 line", "Write 3 lines", "Write for 5 minutes", "Write what happened and how you felt", "Write 5 days a week", "Write 5–10 minutes every day"]
-      lib_gratitude: ["Think of one thing you're grateful for", "Write 1 thing", "Write 2 things", "Write 3 things", "Add one line on why", "Write 3 things and why, every day"]
-      lib_mood: ["Pick one mood emoji", "Rate your mood once a day", "Record it morning and night", "Add a few words about why", "Leave a one-line note", "Record daily and look at weekly trends"]
-      lib_study: ["Study 5 min", "Study 10 min", "Study 15 min", "Study 20 min", "Study 30 min", "Study 30–60 min (5 days a week)"]
-      lib_cleaning: ["Put one thing away", "Put five things away", "Clear your desk", "Clean for just 5 minutes", "Clean for 10 minutes", "Clean for 15 minutes"]
-      muscle_goal: [Strength training 5 min, Strength training 10 min, Strength training 15 min, Strength training 20 min, Strength training 25 min, Strength training 30 min]
-      stretch_goal: [Stretch 5 min, Stretch 10 min, Stretch 15 min, Stretch 20 min, Stretch 25 min, Stretch 30 min]
-      reading_goal: [Read 1 page, Read 3 min, Read 5 min, Read 8 min, Read 10 min, Read 13 min, Read 16 min, Read 20 min]
-      water_goal: [Drink 1 glass of water, Drink 2 glasses of water, Drink 3 glasses of water, Drink 4 glasses of water, Drink 5 glasses of water]
+      lib_sleep: ["Sleep 15 min longer than usual", "Lie down right after your bath", "Sleep 30 min longer than usual", "Sleep 1 hour longer than usual", "Sleep 1 hour longer (busy day: 15 min)", "Sleep 7–8 hours every night"]
+      lib_early_bed: ["Set a bedtime alarm", "When the alarm rings, take your bath", "Go to bed 15 min earlier", "Go to bed 45 min earlier", "45 min earlier (busy day: 15 min)", "Go to bed at your target time"]
+      lib_wake: ["Get up as soon as the alarm rings", "Drink a glass of water when you get up", "Wake at the same time on weekdays", "Stay within 1 hour on weekends too", "Within 1 hour on weekends (hard day: just get up)", "Wake within 30 min of your time every day"]
+      lib_no_phone: ["Put your phone away 5 min before bed", "Plug in your phone, then lie down", "Put your phone away 15 min before bed", "Put your phone away 30 min before bed", "30 min before bed (busy day: 5 min)", "Put your phone away 1 hour before bed"]
+      lib_routine: ["Make your bed", "Right after waking, do 1 morning task", "Do 2 morning tasks", "Do 3 morning tasks", "Do 3 morning tasks (busy day: 1)", "Do 3 in the morning and 3 at night"]
+      lib_meal: ["Eat one bite of vegetables", "Add a vegetable dish to lunch", "Eat vegetables at 2 meals a day", "Don't skip breakfast", "Don't skip breakfast (eating out: add 1 veg dish)", "Eat 3 balanced meals"]
+      lib_water: ["Drink 1 glass of water", "After brushing your teeth, drink 2 glasses", "With meals, drink 4 glasses", "Drink 5 glasses", "Carry a bottle and drink 6 glasses", "Drink 2 L (8 glasses)"]
+      lib_snack: ["Mark the days you had a late snack", "Brush your teeth right after dinner", "No late snacks 2 days a week", "No late snacks 4 days a week", "No late snacks 4 days (if hungry, drink water)", "Late snacks once a week at most"]
+      lib_sugar: ["Check the food label", "Drink water with lunch", "Have one less sweet drink a day", "No sweet drinks on weekdays", "No sweet drinks on weekdays (hard day: small size)", "Zero sweet drinks"]
+      lib_medicine: ["Put it where you'll see it", "Take it with a meal", "Set an alarm for it", "Record it when you take it", "Record it (going out: take it with you)", "Keep never missing a dose"]
+      lib_alcohol: ["Record how much you drank", "Drink water first when you get home", "Drink one day less a week", "Drink twice a week at most", "Twice a week (hard day: first drink alcohol-free)", "Stick to your goal (less or none)"]
+      lib_smoking: ["Record how many you smoked", "Delay your first cigarette", "Smoke 25% less", "Smoke 50% less", "50% less (craving: drink water, wait 5 min)", "Stay smoke-free"]
+      lib_screen: ["Check your current screen time", "Turn your phone over at meals", "Use your phone 15 min less", "Use your phone 30 min less", "30 min less (busy day: just no phone at meals)", "Stay within your target time"]
+      lib_delivery: ["Note how often you order delivery", "On the weekend, plan what to eat", "Order delivery once less a week", "Order delivery twice less a week", "Twice less a week (busy day: ready meal)", "Delivery once a week at most"]
+      lib_money: ["Record 1 expense", "Record it right after you pay", "Record 3 expenses a day", "Record all of today's expenses", "Record everything (busy day: big ones only)", "Record daily and check your monthly budget"]
+      lib_saving: ["Save ¥100", "Save on payday", "Save ¥500 a week", "Save ¥1,000 a week", "Save ¥1,000 a week (tight week: ¥100)", "Save 10% of your income"]
+      lib_diary: ["Write one word", "Write 1 line before bed", "Write 2 lines in your usual spot", "Write 3 lines", "Write 3 lines (busy day: one word)", "Write for 5 min every day"]
+      lib_gratitude: ["Think of 1 thing you're thankful for", "Before bed, write 1 thing", "Write 1 thing every day", "Write 3 things", "Write 3 things (busy day: just think of one)", "Write 3 things and why"]
+      lib_mood: ["Pick one mood emoji", "Log your mood after breakfast", "Log your mood once a day", "Log it morning and night", "Morning and night (busy day: emoji only)", "Log it and look at your week"]
+      lib_study: ["Open your study book", "After dinner, study for 5 min", "At your usual desk, study for 10 min", "Study for 20 min", "Study for 20 min (busy day: 3 words)", "Study for 30 min"]
+      lib_cleaning: ["Put 1 thing away", "Before going out, put 3 things away", "Put 5 things away every day", "Clean for 5 min", "Clean for 5 min (busy day: 1 thing)", "Clean for 15 min"]
+      muscle_goal: ["Do 1 squat", "After washing your face, work out for 5 min", "At your usual time, work out for 10 min", "Work out for 20 min", "Work out for 20 min (busy day: 5 squats)", "Work out for 30 min"]
+      stretch_goal: ["Stretch your arms up once", "After waking up, stretch for 3 min", "At your usual time, stretch for 5 min", "Stretch for 10 min", "Stretch for 10 min (busy day: 1 min)", "Stretch for 15 min"]
+      reading_goal: ["Read 1 page", "Before bed, read for 3 min", "In your usual spot, read for 5 min", "Read for 10 min", "Read for 10 min (busy day: 1 page)", "Read for 20 min"]
+      water_goal: ["Drink 1 glass of water", "After brushing your teeth, drink 2 glasses", "With meals, drink 4 glasses", "Drink 5 glasses", "Carry a bottle and drink 6 glasses", "Drink 2 L (8 glasses)"]
       water:
         - Drink 3 glasses of water a day (750ml)
         - Drink 4 glasses of water a day (1L)
@@ -291,6 +291,32 @@ en:
       checked: Today's step is done
       step_changed: Step changed
       limit: You can have up to %{count} habits of your own. Delete one on the edit screen to add another
+    preset_backup:
+      muscle_goal: "Do 5 squats"
+      stretch_goal: "Stretch for 1 minute"
+      reading_goal: "Read 1 page"
+      water_goal: "Drink 1 glass of water"
+      lib_study: "Learn 3 words"
+      lib_meal: "Eat one vegetable dish"
+      lib_snack: "Drink water before a late snack"
+      lib_sugar: "Choose a small size"
+      lib_delivery: "Have a ready meal instead"
+      lib_sleep: "Sleep just 15 min longer"
+      lib_early_bed: "Go to bed just 15 min earlier"
+      lib_wake: "Get up with the alarm"
+      lib_no_phone: "Put your phone away 5 min before bed"
+      lib_screen: "No phone at meals"
+      lib_routine: "Do just one"
+      lib_cleaning: "Put 1 thing away"
+      lib_diary: "Write one word"
+      lib_gratitude: "Think of 1 thing you're thankful for"
+      lib_mood: "Pick one mood emoji"
+      lib_money: "Record 1 big expense"
+      lib_saving: "Save ¥100"
+      lib_medicine: "Remember to take it with you"
+      lib_alcohol: "Make the first drink alcohol-free"
+      lib_smoking: "Drink water and wait 5 minutes"
+      lib_water: "Drink 1 glass of water"
   badges:
     first_morning: { name: First morning, hint: Complete something for the first time }
     mornings_10: { name: 10th morning, hint: Reach 10 mornings }
@@ -615,6 +641,7 @@ en:
     slogan_big: a small goal
     button: Set a goal
   home:
+    backup_hint: "Busy day? Just this is fine: %{action}"
     today_habit: Today's habit
     step: "Step %{step} / %{max}"
     timer: "Timer %{duration}"

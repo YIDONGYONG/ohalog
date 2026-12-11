@@ -21,15 +21,32 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     end
   end
 
-  it "筋トレは5分から30分まで、読書は1ページから、水は1杯から5杯まで" do
-    expect(I18n.t("custom_routines.preset_steps.muscle_goal")).to eq [ 5, 10, 15, 20, 25, 30 ].map { |m| "筋トレ #{m}分" }
-    expect(I18n.t("custom_routines.preset_steps.reading_goal").first).to eq "本を1ページ読む"
-    expect(I18n.t("custom_routines.preset_steps.water_goal").size).to eq 5
+  it "どの習慣も6段階で、忙しい日の行動がある（日本語と英語）" do
+    %i[ja en].each do |locale|
+      CustomRoutine::STAGED_PRESETS.each_key do |key|
+        expect(I18n.t("custom_routines.preset_steps.#{key}", locale: locale).size).to eq(6), "#{locale} #{key}"
+        expect(I18n.t("custom_routines.preset_backup.#{key}", locale: locale, default: "")).to be_present, "#{locale} #{key}"
+      end
+    end
+  end
+
+  it "分を書いた段階は、その分数のタイマーになる" do
+    CustomRoutine::STAGED_PRESETS.each do |key, preset|
+      I18n.t("custom_routines.preset_steps.#{key}").zip(preset[:minutes]).each do |text, minutes|
+        next unless minutes
+
+        expect(text).to include("#{minutes}分"), "#{key}: #{text}"
+      end
+    end
+  end
+
+  it "薬は、飲む回数を段階にしない（はじめから指示どおりに飲むもの）" do
+    expect(I18n.t("custom_routines.preset_steps.lib_medicine").join).not_to match(/週\d日/)
   end
 
   it "選ぶと、段階と期限の入力が出る" do
     get new_goal_path(habit: "muscle_goal")
-    expect(response.body).to include("筋トレ 5分", "筋トレ 30分", "目標期限", "完了", "設定しない")
+    expect(response.body).to include("スクワットを1回する", "筋トレ 30分", "目標期限", "完了", "設定しない")
   end
 
   it "期限を決めて始める" do
@@ -37,7 +54,7 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     expect(routine).to have_attributes(name: "筋トレ", step: 1, deadline_on: Date.current + 10)
     expect(response).to redirect_to(root_path)
     follow_redirect!
-    expect(response.body).to include("筋トレ 5分", "あと10日")
+    expect(response.body).to include("スクワットを1回する", "あと10日")
   end
 
   it "期限は決めなくてもよい" do
@@ -76,7 +93,7 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
   end
 
   it "分の段階はタイマーになり、そうでない段階はボタンになる" do
-    start("muscle_goal")
+    start("muscle_goal", step: "2")
     expect(routine.timer_seconds).to eq 300
     get routines_path
     expect(response.body).to include(%(data-ring-timer-activity-key-value="custom-#{routine.id}"), %(data-ring-timer-seconds-value="300"))
@@ -89,9 +106,9 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
   end
 
   it "タイマーが終わって送られると、今日できたになる" do
-    start("stretch_goal")
+    start("stretch_goal", step: "3")
     post check_custom_routine_path(routine), params: { activity_log: { activity_key: routine.timer_key, started_at: 5.minutes.ago.iso8601, actual_seconds: 300 } }
-    expect(routine.checks.sole.level_number).to eq 1
+    expect(routine.checks.sole.level_number).to eq 3
     follow_redirect!
     expect(response.body).to include("Success!", %(data-timer-clear-activity-key-value="custom-#{routine.id}"))
   end
@@ -114,15 +131,15 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     expect(response.body).not_to include("次の一歩へ進む", "回できたら")
   end
 
-  it "5回できたら次の段階を勧める。押すと10分になり、回数は数え直し" do
+  it "5回できたら次の段階を勧める。押すと次の段階になり、回数は数え直し" do
     start("muscle_goal")
     done_days(5)
     get routines_path
-    expect(response.body).to include("次は「筋トレ 10分」に挑戦できます")
+    expect(response.body).to include("次は「顔を洗ったあと、筋トレ 5分」に挑戦できます")
     expect(response.body).not_to include("回できたら、次の段階")
 
     patch step_custom_routine_path(routine, direction: "next", from: 1)
-    expect(routine.reload.timer_seconds).to eq 600
+    expect(routine.reload.timer_seconds).to eq 300
     expect(routine.steps.remaining_for_next).to eq 5
   end
 
@@ -167,7 +184,7 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     it "選んだ段階から始める" do
       start("lib_sleep", step: "3")
       expect(routine).to have_attributes(name: "睡眠をしっかりとる", step: 3)
-      expect(routine.todays_text).to eq "いつもより45分長く寝る"
+      expect(routine.todays_text).to eq "いつもより30分長く寝る"
     end
 
     it "ない段階の番号は、最初の段階にする" do
@@ -181,11 +198,12 @@ RSpec.describe "目標設定（人気の習慣）", type: :request do
     it "勉強は、選んだ段階の分数のタイマーになる" do
       start("lib_study", step: "4")
       expect(routine.timer_seconds).to eq 20 * 60
+      expect(routine.todays_text).to eq "勉強 20分"
     end
 
     it "目標タブの人気の習慣も、段階を選んで始められる" do
       start("muscle_goal", step: "3")
-      expect(routine.timer_seconds).to eq 15 * 60
+      expect(routine.timer_seconds).to eq 10 * 60
     end
   end
 

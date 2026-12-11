@@ -27,12 +27,13 @@ class CustomRoutine < ApplicationRecord
   }.freeze
 
   # 目標設定で選ぶ人気の習慣（並び順 = 画面の順）。minutes は段階ごとのタイマーの分数（nil はタイマーなし）。
-  # 段階の文言は locale の custom_routines.preset_steps.<key> で、数は minutes とそろえる。読書は基本の8段階と同じ内容
+  # 段階の文言は locale の custom_routines.preset_steps.<key> で、数は minutes とそろえる。
+  # どの習慣も同じ6段階: 1 ごく小さく / 2 いつやるかを決める / 3 くり返す / 4 少し増やす / 5 忙しい日の備え / 6 目標の量を続ける
   GOAL_PRESETS = {
-    "muscle_goal"  => { icon: "walk",  minutes: [ 5, 10, 15, 20, 25, 30 ] },
-    "stretch_goal" => { icon: "leaf",  minutes: [ 5, 10, 15, 20, 25, 30 ] },
-    "reading_goal" => { icon: "pen",   minutes: [ nil, 3, 5, 8, 10, 13, 16, 20 ] },
-    "water_goal"   => { icon: "water", minutes: [ nil, nil, nil, nil, nil ] }
+    "muscle_goal"  => { icon: "walk",  minutes: [ nil, 5, 10, 20, 20, 30 ] },
+    "stretch_goal" => { icon: "leaf",  minutes: [ nil, 3, 5, 10, 10, 15 ] },
+    "reading_goal" => { icon: "pen",   minutes: [ nil, 3, 5, 10, 10, 20 ] },
+    "water_goal"   => { icon: "water", minutes: [ nil, nil, nil, nil, nil, nil ] }
   }.freeze
   # 「自分で決めて作る」の上に並べる人気の習慣21個（並び順 = 順位）。どれも6段階で、形は GOAL_PRESETS と同じ
   LIBRARY_PRESETS = {
@@ -52,11 +53,11 @@ class CustomRoutine < ApplicationRecord
     "lib_delivery" => { icon: "heart", minutes: [ nil, nil, nil, nil, nil, nil ] },
     "lib_money" => { icon: "pen", minutes: [ nil, nil, nil, nil, nil, nil ] },
     "lib_saving" => { icon: "money_bag", minutes: [ nil, nil, nil, nil, nil, nil ] },
-    "lib_diary" => { icon: "diary", minutes: [ nil, nil, 5, nil, nil, 5 ] },
+    "lib_diary" => { icon: "diary", minutes: [ nil, nil, nil, nil, nil, 5 ] },
     "lib_gratitude" => { icon: "heart", minutes: [ nil, nil, nil, nil, nil, nil ] },
     "lib_mood" => { icon: "heart", minutes: [ nil, nil, nil, nil, nil, nil ] },
-    "lib_study" => { icon: "pen", minutes: [ 5, 10, 15, 20, 30, 30 ] },
-    "lib_cleaning" => { icon: "cleaner", minutes: [ nil, nil, nil, 5, 10, 15 ] }
+    "lib_study" => { icon: "pen", minutes: [ nil, 5, 10, 20, 20, 30 ] },
+    "lib_cleaning" => { icon: "cleaner", minutes: [ nil, nil, nil, 5, 5, 15 ] }
   }.freeze
   # 新しい習慣の画面で最初に見せる6つ。選びやすいように、分野（睡眠・水・食事・勉強・日記・掃除）を散らす。残りは「＋」の画面の一覧から選ぶ
   FEATURED_LIBRARY_KEYS = %w[lib_sleep lib_water lib_meal lib_study lib_diary lib_cleaning].freeze
@@ -110,6 +111,9 @@ class CustomRoutine < ApplicationRecord
 
   # 目標設定の画面で選んだ習慣か
   def goal_preset? = STAGED_PRESETS.key?(preset_key)
+
+  # 忙しい日に「これだけでいい」行動（locale: custom_routines.preset_backup.<key>）。おすすめの習慣でなければ nil
+  def backup_action = (I18n.t("custom_routines.preset_backup.#{preset_key}") if goal_preset?)
 
   # いまの段階をタイマーで行うときの秒数。タイマーがない段階は nil
   def timer_seconds

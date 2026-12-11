@@ -4,7 +4,7 @@ class WaterCups
   # 習慣の種類ごとの、段階ごとの杯数（locale の custom_routines.preset_steps.<key> の文言とそろえる）
   TARGETS = {
     "lib_water"  => [ 1, 2, 4, 5, 6, 8 ],
-    "water_goal" => [ 1, 2, 3, 4, 5 ],
+    "water_goal" => [ 1, 2, 4, 5, 6, 8 ],
     "water"      => [ 3, 4, 5, 6, 8 ]
   }.freeze
 
