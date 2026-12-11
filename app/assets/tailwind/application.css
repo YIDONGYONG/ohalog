@@ -152,9 +152,6 @@
   /* 画像ヘッダー。画像が読み込めなくてもグラデーションで高さを保つ */
   .cover { @apply max-h-52 min-h-32 h-[22vh] overflow-hidden rounded-b-hero bg-linear-to-b from-dawn-peach via-dawn-yellow to-dawn-lavender md:h-[26vh]; }
 
-  /* 枠線のボタン。主役ではないが、押せることがはっきり分かるように */
-  .btn-outline { @apply border-2 border-brand bg-card text-accent; }
-
   /* ---------- カード ---------- */
   .card { @apply rounded-card bg-card p-5 shadow-card md:p-6; }
   /* ルーティンカード: カテゴリ色のごく淡い面（ミント・サンド・ラベンダー）で、一覧にリズムを出す */
@@ -179,6 +176,8 @@
   /* ホームのヒーローなど、画面で唯一の主役ボタン */
   .btn-lg { @apply flex h-15 w-full items-center justify-center text-lg; }
   .btn-secondary { @apply bg-surface-muted text-ink-muted; }
+  /* 枠線のボタン。主役ではないが、押せることがはっきり分かるように。.btn の border-0 より後に書く */
+  .btn-outline { @apply border-2 border-brand bg-card text-accent; }
   .btn-danger { @apply bg-danger-soft text-danger; }
   .btn-tone { background: var(--tone-soft); @apply border-2 border-(--tone) text-ink; }
 

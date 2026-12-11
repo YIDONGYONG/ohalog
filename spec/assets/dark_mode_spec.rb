@@ -52,6 +52,10 @@ RSpec.describe "暗い画面の色" do
     end
   end
 
+  it "枠線のボタンの枠は、.btn の「枠なし」より後に書いてある（先に書くと枠が消える）" do
+    expect(STYLESHEET.index(".btn-outline {")).to be > STYLESHEET.index(".btn { ")
+  end
+
   it "色を足したら、暗い画面の色も決めてある" do
     changed = DARK.reject { |key, value| LIGHT[key] == value }.keys
     expect(LIGHT.keys - changed - SAME_IN_DARK).to eq([])
