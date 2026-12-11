@@ -8,11 +8,19 @@
      water_alarm_hourly_value: t("custom_routines.alarm.hourly", count: "{count}", from: "{from}", to: "{to}"),
      water_alarm_once_value: t("custom_routines.alarm.once", from: "{from}")
    } : {} %>
+<%# 通知を送れる環境では、アラーム ON で保存するときに通知の許可をもらう（もらえなければ、理由を知らせる） %>
+<% permission_data = PushSender.configured? ? {
+     controller: "alarm-permission", alarm_permission_public_key_value: PushSender.public_key,
+     alarm_permission_denied_value: t("reminders.state.denied"),
+     alarm_permission_unsupported_value: t("reminders.state.unsupported"),
+     alarm_permission_error_value: t("reminders.state.error")
+   } : {} %>
+<%= tag.div class: "space-y-3", data: permission_data do %>
 <%= tag.fieldset class: "space-y-3", data: water_data do %>
   <div class="flex items-center justify-between">
     <p class="text-lg font-bold text-ink"><%= t("custom_routines.alarm.setup_title") %></p>
     <label class="cursor-pointer">
-      <%= check_box_tag :alarm_on, "1", routine.alarm_times.any?, class: "peer sr-only", aria: { label: t("custom_routines.alarm.setup_title") } %>
+      <%= check_box_tag :alarm_on, "1", routine.alarm_times.any?, class: "peer sr-only", data: { alarm_permission_target: "toggle" }, aria: { label: t("custom_routines.alarm.setup_title") } %>
       <span class="grid h-9 w-16 place-items-center rounded-full border-2 border-transparent bg-surface-muted text-sm font-bold text-ink-muted peer-checked:border-brand peer-checked:bg-amber-soft peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">ON</span>
     </label>
   </div>
@@ -34,4 +42,6 @@
       <button type="button" class="btn btn-secondary w-full" data-push-target="button" data-action="push#toggle"><%= t("reminders.enable") %></button>
     </div>
   <% end %>
+<% end %>
+  <p class="hidden rounded-2xl bg-amber-soft px-4 py-3 text-sm text-ink" role="alert" data-alarm-permission-target="message"></p>
 <% end %>

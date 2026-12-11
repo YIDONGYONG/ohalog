@@ -15,6 +15,7 @@ RSpec.describe "はじめての習慣のあとの体験の案内", type: :reques
   def offered? = response.body.include?("習慣がひとつ、できました")
 
   it "はじめての習慣を作ると、次の画面で一度だけ出る" do
+    allow(Rails.configuration.x).to receive(:ad_slots).and_return(true)
     create_habit
     follow_redirect!
     expect(response.body).to include("習慣がひとつ、できました", "プレミアムなら、習慣を増やせて、広告も出ません。", "7日間無料で試す", "あとで", "その後は自動で有料になります")
@@ -29,6 +30,14 @@ RSpec.describe "はじめての習慣のあとの体験の案内", type: :reques
     classes = Nokogiri::HTML(response.body).at_css("dialog[aria-labelledby=premium-offer-title]")["class"].split
     expect(classes).to include("hidden", "open:grid")
     expect(classes).not_to include("grid", "flex", "block")
+  end
+
+  it "広告を出していない間は、「広告も出ません」と言わない" do
+    allow(Rails.configuration.x).to receive(:ad_slots).and_return(false)
+    create_habit
+    follow_redirect!
+    expect(response.body).to include("プレミアムなら、習慣を増やせます。")
+    expect(response.body).not_to include("広告も出ません")
   end
 
   it "習慣がまだない人と、2つ目からは出ない" do

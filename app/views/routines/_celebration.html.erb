@@ -14,7 +14,7 @@
     <% end %>
   </div>
   <p class="celebrate-title">All Clear!</p>
-  <p class="celebrate-sub">Beautiful morning, beautiful you.</p>
+  <p class="celebrate-sub"><%= t("ui.celebration_sub") %></p>
   <%# ?show=share を付けるのは、ホームにいるままでも読み込み直して、共有のカードを出すため %>
   <%= link_to t("share_card.from_celebration"), root_path(show: "share", anchor: "share-card"), class: "btn btn-secondary relative z-10 mt-4 px-6" %>
 </div>

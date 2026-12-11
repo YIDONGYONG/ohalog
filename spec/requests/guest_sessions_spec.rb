@@ -6,7 +6,7 @@ RSpec.describe "GuestSessions", type: :request do
     expect(response).to redirect_to(root_path)
 
     follow_redirect!
-    expect(response.body).to include("ゲスト ユーザー")
+    expect(response.body).to include("ゲストさん")
     get routines_path
     expect(response).to have_http_status(:ok)
   end

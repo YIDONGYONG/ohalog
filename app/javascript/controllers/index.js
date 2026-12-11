@@ -25,6 +25,9 @@ application.register("menu", MenuController)
 import WaterAlarmController from "./water_alarm_controller"
 application.register("water-alarm", WaterAlarmController)
 
+import AlarmPermissionController from "./alarm_permission_controller"
+application.register("alarm-permission", AlarmPermissionController)
+
 import PushController from "./push_controller"
 application.register("push", PushController)
 

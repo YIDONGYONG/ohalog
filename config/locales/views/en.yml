@@ -495,8 +495,8 @@ en:
     first: Good morning. Start today's step, as much as you can.
     follow_up: There's still time for today's step. Even a little counts.
     state:
-      on: Notifications are on for this device
-      off: Notifications are off for this device
+      "on": Notifications are on for this device
+      "off": Notifications are off for this device
       denied: Notifications are blocked. Please allow them in your browser settings
       unsupported: This device or browser doesn't support notifications
       error: Couldn't turn on notifications. Please try again
@@ -1101,6 +1101,9 @@ en:
       returning: "Rest days never erase the mornings you've built: %{number}."
       keep: Proof that small steps add up. Gently add today's on top.
   ui:
+    hello: "Hello,"
+    celebration_sub: "Beautiful morning, beautiful you."
+    guest_name: "Guest"
     app_name: Ohalog
     page_title: Ohalog | Start your morning
     full_name: "%{first} %{last}"
@@ -1269,6 +1272,7 @@ en:
       subject: "[Ohalog] Reset your password"
       body: "Use the link below within 15 minutes to set a new password. If you didn't ask for this, you can ignore this email."
   premium_offer:
+    body_no_ads: "With Premium you can add more habits."
     title: "You've made your first habit"
     body: "With Premium you can add more habits, with no ads."
     later: "Later"

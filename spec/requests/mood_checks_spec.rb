@@ -7,7 +7,7 @@ RSpec.describe "今日の気分", type: :request do
 
   it "ホームに5つの顔を表示する" do
     get root_path
-    expect(response.body).to include("How do you feel today?")
+    expect(response.body).to include("今日の気分は？")
     expect(response.body.scan('name="feeling"').size).to eq 5
   end
 
@@ -15,13 +15,13 @@ RSpec.describe "今日の気分", type: :request do
     post mood_check_path, params: { feeling: "good" }, as: :turbo_stream
     expect(response.body).to include('action="remove"', 'target="mood_check"')
     get root_path
-    expect(response.body).not_to include("How do you feel today?")
+    expect(response.body).not_to include("今日の気分は？")
   end
 
   it "次の日は、また表示する" do
     MoodCheck.record(user, "good", date: Date.current - 1)
     get root_path
-    expect(response.body).to include("How do you feel today?")
+    expect(response.body).to include("今日の気分は？")
   end
 
   it "同じ日にもう一度送られたら、上書きする" do
