@@ -105,6 +105,7 @@ class CustomRoutinesController < ApplicationController
                                                 locals: { custom_routine: @custom_routine, checked: @custom_routine.checked_on? }),
           turbo_stream.replace("routine_summary", partial: "routines/summary", locals: { summary: TodaySummary.new(current_user) }) ]
       end
+    streams << turbo_stream.replace("diary_prompt", partial: "diary_entries/prompt") if @custom_routine.checked_on?
     streams << turbo_stream.append_all("body", partial: "routines/celebration") if all_done
     streams
   end

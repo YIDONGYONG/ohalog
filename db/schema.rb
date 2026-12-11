@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_050000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_070000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -94,6 +94,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_050000) do
     t.integer "alarm_times", default: [], null: false, array: true
     t.datetime "alarmed_at"
     t.index ["user_id"], name: "index_custom_routines_on_user_id"
+  end
+
+  create_table "diary_entries", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.date "written_on", null: false
+    t.string "body", limit: 100, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "written_on"], name: "index_diary_entries_on_user_id_and_written_on", unique: true
   end
 
   create_table "habit_plans", force: :cascade do |t|
@@ -226,6 +235,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_050000) do
     t.string "locale"
     t.datetime "premium_offered_at"
     t.datetime "review_asked_at"
+    t.date "diary_skipped_on"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["google_uid"], name: "index_users_on_google_uid", unique: true
     t.index ["play_purchase_token"], name: "index_users_on_play_purchase_token", unique: true
@@ -279,6 +289,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_050000) do
   add_foreign_key "coach_messages", "users"
   add_foreign_key "custom_routine_checks", "custom_routines"
   add_foreign_key "custom_routines", "users"
+  add_foreign_key "diary_entries", "users"
   add_foreign_key "habit_plans", "custom_routines"
   add_foreign_key "level_changes", "custom_routines"
   add_foreign_key "mood_checks", "users"

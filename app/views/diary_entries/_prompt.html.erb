@@ -1,0 +1,19 @@
+<%# 今日できたあとの、ひとこと日記の入力欄。出さないときも、あとから差し替えられるように場所だけ置く。locals: saved（任意） %>
+<% if local_assigns[:saved] %>
+  <section id="diary_prompt" class="card">
+    <p class="text-center text-sm font-bold text-sage-deep" role="status"><%= t("diary.saved") %></p>
+  </section>
+<% elsif DiaryEntry.prompt_due?(current_user) %>
+  <section id="diary_prompt" class="card space-y-3" aria-labelledby="diary-prompt-title">
+    <h2 id="diary-prompt-title" class="eyebrow"><%= t("diary.prompt_title") %></h2>
+    <%# 例の文が切れないように、入力欄は横いっぱいにして、ボタンは下に置く %>
+    <%= form_with model: DiaryEntry.new, class: "space-y-2" do |form| %>
+      <%= form.text_field :body, id: "diary_prompt_body", required: true, maxlength: DiaryEntry::MAX_LENGTH, placeholder: t("diary.placeholder"),
+                                 autocomplete: "off", class: "field-input w-full", aria: { labelledby: "diary-prompt-title" } %>
+      <%= form.submit t("diary.save"), class: "btn btn-primary w-full" %>
+    <% end %>
+    <%= button_to t("diary.skip"), skip_diary_entries_path, class: "routine-row-link mx-auto block", form: { class: "contents" } %>
+  </section>
+<% else %>
+  <div id="diary_prompt" class="hidden"></div>
+<% end %>

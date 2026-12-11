@@ -2,6 +2,10 @@
       locals: { routine: @routine, today_log: @today_logs[@routine.category], notice: @notice, fresh: @fresh } %>
 <%= turbo_stream.replace "routine_summary", partial: "routines/summary", locals: { summary: TodaySummary.new(current_user) } %>
 <%= turbo_stream.update "mornings_count", current_user.mornings_count %>
+<%# できた瞬間に、ひとこと日記の欄を出す %>
+<% if @fresh %>
+  <%= turbo_stream.replace "diary_prompt", partial: "diary_entries/prompt" %>
+<% end %>
 <%# 4つすべて達成した瞬間だけ、画面中央にお祝いの演出を出す %>
 <% if @all_cleared %>
   <%= turbo_stream.update "celebration", partial: "routines/celebration" %>

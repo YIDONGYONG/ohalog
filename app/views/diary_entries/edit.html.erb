@@ -1,0 +1,11 @@
+<div class="page">
+  <%= render "shared/hero", title: t("diary.title"), compact: true %>
+  <main class="page-body page-body-tight max-w-md space-y-3">
+    <%= form_with model: @entry, class: "card space-y-3" do |form| %>
+      <%= form.label :body, l(@entry.written_on, format: :long_date), class: "field-label" %>
+      <%= form.text_field :body, required: true, maxlength: DiaryEntry::MAX_LENGTH, autocomplete: "off", class: "field-input" %>
+      <%= form.submit t("diary.save"), class: "btn btn-primary w-full" %>
+    <% end %>
+    <p class="text-center text-sm"><%= link_to t("confirm_dialog.cancel"), diary_entries_path, class: "topnav-link" %></p>
+  </main>
+</div>

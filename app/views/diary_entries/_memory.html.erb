@@ -1,0 +1,5 @@
+<%# 1年前（なければ1か月前）の同じ日に書いたひとこと。locals: memory %>
+<section class="card card-lavender space-y-2">
+  <p class="eyebrow !text-lavender-deep"><%= t("diary.memory.#{memory.key}") %></p>
+  <p class="text-lg leading-relaxed font-bold text-ink [overflow-wrap:anywhere]"><%= memory.entry.body %></p>
+</section>

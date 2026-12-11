@@ -417,6 +417,7 @@ en:
         - title: 2. How we use it
           body:
             - We use this information only to provide the app's features (login, showing records, reviews and badges).
+            - Diary entries are stored only so we can show them back to you.
         - title: 3. Information stored on your device
           items:
             - A cookie that keeps you logged in (session)
@@ -1280,3 +1281,17 @@ en:
     body: "3 days in a row! If you like Ohalog, a rating on Google Play would really help."
     rate: "Rate the app"
     later: "Later"
+  diary:
+    title: "My one-line diary"
+    prompt_title: "One line for today"
+    placeholder: "e.g. The fresh air felt good"
+    save: "Save"
+    skip: "Not today"
+    saved: "Saved."
+    empty: "No entries yet. Write only when you feel like it."
+    edit: "Edit"
+    delete: "Delete"
+    delete_confirm: "Delete this entry?"
+    memory:
+      one_year: "One year ago today"
+      one_month: "One month ago today"

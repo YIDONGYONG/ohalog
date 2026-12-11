@@ -16,6 +16,7 @@ class User < ApplicationRecord
   has_many :attendances, dependent: :destroy
   has_many :ai_requests, dependent: :delete_all
   has_many :weekly_insights, dependent: :delete_all
+  has_many :diary_entries, dependent: :delete_all
   validates :level, inclusion: { in: 1..Routine::MAX_LEVEL }
   validates :rest_tickets, numericality: { greater_than_or_equal_to: 0 }
 
@@ -55,6 +56,12 @@ class User < ApplicationRecord
     basic = routine_logs.where(achieved: true).distinct.pluck(:recorded_on)
     own = CustomRoutineCheck.joins(:custom_routine).where(custom_routines: { user_id: id }).distinct.pluck(:checked_on)
     (basic | own).sort
+  end
+
+  # その日に、何かひとつでもできたか
+  def practiced_on?(date)
+    routine_logs.exists?(achieved: true, recorded_on: date) ||
+      CustomRoutineCheck.joins(:custom_routine).exists?(custom_routines: { user_id: id }, checked_on: date)
   end
 
   # 4つのルーティンを、今日すべて達成したか（お祝いの演出に使う）
