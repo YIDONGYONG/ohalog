@@ -1,0 +1,36 @@
+<%= form_with model: goal, class: "card space-y-4", html: { novalidate: true } do |form| %>
+  <% if goal.errors.any? %>
+    <div class="field-error space-y-1" role="alert">
+      <% goal.errors.full_messages.each do |message| %><p><%= message %></p><% end %>
+    </div>
+  <% end %>
+  <div>
+    <%= form.label :title, class: "field-label" %>
+    <%= form.text_field :title, placeholder: t("smart_goals.placeholders.title"), maxlength: SmartGoal::TITLE_MAX, class: "field-input" %>
+  </div>
+  <div class="grid grid-cols-3 gap-2">
+    <div>
+      <%= form.label :start_value, class: "field-label" %>
+      <%= form.number_field :start_value, step: "any", inputmode: "decimal", class: "field-input" %>
+    </div>
+    <div>
+      <%= form.label :target_value, class: "field-label" %>
+      <%= form.number_field :target_value, step: "any", inputmode: "decimal", placeholder: "20", class: "field-input" %>
+    </div>
+    <div>
+      <%= form.label :unit, class: "field-label" %>
+      <%= form.text_field :unit, placeholder: t("smart_goals.placeholders.unit"), maxlength: SmartGoal::UNIT_MAX, class: "field-input" %>
+    </div>
+  </div>
+  <div class="grid grid-cols-2 gap-2">
+    <div>
+      <%= form.label :start_date, class: "field-label" %>
+      <%= form.date_field :start_date, class: "field-input" %>
+    </div>
+    <div>
+      <%= form.label :deadline, class: "field-label" %>
+      <%= form.date_field :deadline, class: "field-input" %>
+    </div>
+  </div>
+  <%= form.submit t("smart_goals.save"), class: "btn btn-primary w-full" %>
+<% end %>

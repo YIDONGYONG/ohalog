@@ -1,29 +1,23 @@
-<%# ホームの最初のカード: いちばん大事な目標。locals: home(HomePresenter)。主役のボタンは「今日の一歩」だけなので、ここはリンクにとどめる %>
-<% vision = home.top_vision %>
-<% if vision %>
-  <section id="top_vision" class="card card-amber rise space-y-2">
-    <p class="eyebrow"><%= vision.top_priority? ? "★ 最優先の目標" : "いちばん近い目標" %></p>
-    <h2 class="text-xl leading-relaxed font-bold text-ink [overflow-wrap:anywhere]"><%= vision.title %></h2>
-    <p class="line-clamp-2 text-sm leading-relaxed text-ink-body [overflow-wrap:anywhere]"><%= vision.content %></p>
-    <p class="text-sm text-ink-muted">
-      <% if (days = home.top_vision_days_left) %>
-        達成予定日 <%= vision.target_date.strftime("%Y年%-m月%-d日") %>（<%= days.zero? ? "今日" : "あと#{days}日" %>）
-      <% else %>
-        達成予定日 <%= vision.target_date.strftime("%Y年%-m月%-d日") %>
-      <% end %>
-    </p>
-    <p class="text-sm"><%= link_to "目標を見る・チェックする", visions_path, class: "topnav-link" %></p>
-  </section>
-<% elsif home.visions_any? %>
-  <section id="top_vision" class="card card-amber rise space-y-1">
-    <p class="eyebrow">目標</p>
-    <h2 class="text-lg leading-relaxed font-bold text-ink">すべての目標を達成しました。</h2>
-    <p class="text-sm"><%= link_to "次の目標を決める", new_vision_path, class: "topnav-link" %></p>
-  </section>
-<% else %>
-  <section id="top_vision" class="card card-amber rise space-y-1">
-    <p class="eyebrow">目標</p>
-    <p class="leading-relaxed text-ink-body">叶えたいことを、ひとつ決めてみませんか。</p>
-    <p class="text-sm"><%= link_to "目標を決める", new_vision_path, class: "topnav-link" %></p>
-  </section>
-<% end %>
+<%# ホームのいちばん上: 画面の左右いっぱいの朝焼けの写真に、挨拶・出席・顔アイコンと、目標設定への丸いボタンを重ねる %>
+<section id="top_vision" class="relative flex min-h-[max(42svh,20rem)] w-full flex-col overflow-hidden text-white">
+  <%= image_tag "top_goal.jpg", alt: "", class: "absolute inset-0 size-full object-cover" %>
+  <span class="absolute inset-0 bg-linear-to-b from-black/35 via-transparent to-black/45" aria-hidden="true"></span>
+
+  <header class="relative mx-auto flex w-full max-w-md items-center gap-2.5 px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
+    <h1 class="min-w-0 flex-1 [text-shadow:0_1px_6px_rgb(0_0_0/0.5)]">
+      <span class="block text-sm font-normal text-white/90"><%= t("ui.hello") %></span>
+      <span class="block truncate text-xl leading-tight font-extrabold tracking-tight text-white"><%= current_user_name %></span>
+    </h1>
+    <%= render "attendances/button", user: current_user %>
+    <%= render "static_pages/face" %>
+  </header>
+
+  <div class="relative flex flex-1 flex-col items-center justify-center gap-6 px-5 py-6 text-center">
+    <%# 2行とも同じ大きさ・同じ色 %>
+    <h2 class="text-2xl leading-snug font-extrabold tracking-tight text-white [text-shadow:0_1px_6px_rgb(0_0_0/0.5)]">
+      <span class="block"><%= t("top_vision.slogan_small") %></span>
+      <span class="block"><%= t("top_vision.slogan_big") %></span>
+    </h2>
+    <%= link_to t("top_vision.button"), new_goal_path, class: "flex min-h-9 items-center rounded-full bg-white px-6.5 text-[13px] font-bold text-on-light no-underline shadow-card transition active:scale-95" %>
+  </div>
+</section>

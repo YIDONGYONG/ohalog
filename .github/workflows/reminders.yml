@@ -1,0 +1,27 @@
+name: Reminders
+
+# 10分おきにアプリを呼び、時間になった人へ通知を送る（Render の無料サーバーは眠るので、外から起こす）。
+# GitHub の Settings → Secrets and variables → Actions に REMINDER_TOKEN を登録するまでは、何もしない。
+# 定期実行は main ブランチにマージされてから動き、混み合う時間は数分遅れることがある。
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  send:
+    name: Send reminders
+    runs-on: ubuntu-24.04
+    env:
+      REMINDER_TOKEN: ${{ secrets.REMINDER_TOKEN }}
+      APP_URL: ${{ vars.APP_URL || 'https://ohalog.onrender.com' }}
+    steps:
+      - name: Call the app
+        run: |
+          if [ -z "$REMINDER_TOKEN" ]; then
+            echo "REMINDER_TOKEN is not set. Skipping."
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 120 --retry 2 -X POST -H "X-Reminder-Token: $REMINDER_TOKEN" "$APP_URL/reminder"

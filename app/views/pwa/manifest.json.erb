@@ -1,0 +1,25 @@
+<% I18n.with_locale(LocaleChoice.resolve(saved: cookies[:locale], accept_language: request.headers["Accept-Language"])) do %>
+{
+  "name": <%== t("ui.app_name").to_json %>,
+  "short_name": <%== t("ui.app_name").to_json %>,
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": <%== I18n.locale.to_s.to_json %>,
+  "description": <%== t("manifest.description").to_json %>,
+  "background_color": "#fbf6ec",
+  "theme_color": "#fbf6ec",
+  "shortcuts": [
+    { "name": <%== t("manifest.today").to_json %>, "short_name": <%== t("manifest.today_short").to_json %>, "url": "/routines", "icons": [ { "src": "/icon-192.png", "sizes": "192x192" } ] },
+    { "name": <%== t("manifest.goals").to_json %>, "short_name": <%== t("manifest.goals_short").to_json %>, "url": "/visions", "icons": [ { "src": "/icon-192.png", "sizes": "192x192" } ] },
+    { "name": <%== t("manifest.settings").to_json %>, "short_name": <%== t("manifest.settings_short").to_json %>, "url": "/profile", "icons": [ { "src": "/icon-192.png", "sizes": "192x192" } ] }
+  ],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
+<% end %>

@@ -7,7 +7,7 @@ class ActivityLogsController < ApplicationController
     # 連打・同時リクエストでも1日1回しか記録されないよう、ルーティンの行をロックして確認から保存までを直列にする
     @routine.with_lock do
       if @routine.recorded_today?
-        @notice = "今日はすでに記録済みです"
+        @notice = t("notices.already_recorded")
       else
         @log = ActivityLog.build_for(@routine, started_at: log_params[:started_at], actual_seconds: log_params[:actual_seconds])
         if @log.save
@@ -15,13 +15,13 @@ class ActivityLogsController < ApplicationController
           @notice = @log.message
           @fresh = true
         else
-          @notice = "うまく記録できませんでした。もう一度ためしてください"
+          @notice = t("notices.record_failed")
           status = :unprocessable_content
         end
       end
     end
 
-    @all_cleared = @fresh && current_user.cleared_all_today?
+    @all_cleared = @fresh && TodaySummary.new(current_user).all_done?
     render_streams(status: status)
   end
 

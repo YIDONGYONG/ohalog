@@ -1,6 +1,8 @@
 // 完了通知。ページが開いている間(別タブ・バックグラウンドを含む)に出せる通知だけを扱う。
 // ブラウザを完全に閉じている間の通知は、Web Push(サーバーからの送信)が必要で、ここでは対応しない。
 
+import { t } from "../i18n.js"
+
 // 許可のお願いは、必ずユーザーのタップの中(「はじめる」を押した直後)で行う
 export function ensurePermission() {
   try {
@@ -12,9 +14,9 @@ export function ensurePermission() {
 export async function notifyFinished(state) {
   try {
     if (!("Notification" in window) || Notification.permission !== "granted") return
-    const title = "おはログ"
+    const title = t("app_name")
     const options = {
-      body: `${state.label || "タイマー"}、できました。おつかれさまでした。`,
+      body: t("timer_finished", { label: state.label || t("timer") }),
       tag: "ohalog-timer", icon: "/icon.png", data: { path: "/routines" }
     }
     // 登録済みの Service Worker があればそちらで通知する(スマホのブラウザはこちらが必要)。

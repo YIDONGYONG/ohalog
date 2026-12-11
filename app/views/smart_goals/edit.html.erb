@@ -1,0 +1,8 @@
+<div class="page">
+  <%= render "shared/hero", title: t("smart_goals.edit") %>
+  <main class="page-body max-w-md space-y-4">
+    <%= render "form", goal: @goal %>
+    <%= link_to t("smart_goals.cancel"), @goal, class: "btn btn-secondary block" %>
+    <%= button_to t("smart_goals.delete"), @goal, method: :delete, class: "w-full cursor-pointer border-0 bg-transparent py-3 text-sm font-bold text-danger", form: { data: { turbo_confirm: t("smart_goals.delete_confirm") } } %>
+  </main>
+</div>

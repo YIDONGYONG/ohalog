@@ -1,0 +1,97 @@
+<%# プロフィール: 月を選ぶカード → 統計・月間レポート・バッジ → ログアウト。ログアウトを下部タブに置かず、ここに入れて押し間違いを防ぐ %>
+<div class="page">
+  <main class="mx-auto max-w-md space-y-4 px-4 pt-6">
+    <h1 class="sr-only"><%= t(".title") %></h1>
+    <%# 月を押すと、その月の月間レポートを開く %>
+    <% this_month = Date.current.beginning_of_month %>
+    <%= render "shared/month_strip", selected: this_month, from: this_month.beginning_of_year %>
+
+    <% if current_user.guest? %>
+      <p class="px-2 text-sm leading-relaxed text-ink-muted"><%= t(".guest_note") %></p>
+    <% end %>
+
+    <%= render "profiles/stats", stats: @stats %>
+
+    <%# 月間レポートへの入口 %>
+    <%= link_to monthly_report_path, class: "card menu-row !py-4" do %>
+      <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+      <span class="flex-1"><%= t(".monthly_report") %></span>
+      <span class="text-ink-muted" aria-hidden="true">›</span>
+    <% end %>
+
+    <%# カテゴリ別の回数バッジ: はじめての1回と、5回ごとに100回まで %>
+    <section class="card space-y-1" aria-labelledby="category-badges-title">
+      <h2 id="category-badges-title" class="eyebrow"><%= t("category_badges.title") %></h2>
+      <ul class="divide-y divide-line">
+        <% CategoryBadge.for(current_user).each do |progress| %>
+          <%= render "profiles/category_badge", progress: progress %>
+        <% end %>
+      </ul>
+      <p class="text-xs text-ink-muted"><%= t("category_badges.note") %></p>
+    </section>
+
+    <%# 朝の通知: 起きる時間に「今日の一歩」を知らせる。通知の鍵が設定されている環境だけ表示 %>
+    <% if PushSender.configured? %>
+      <section class="card space-y-3" data-controller="push" data-push-public-key-value="<%= PushSender.public_key %>"
+               data-push-on="<%= t("reminders.state.on") %>" data-push-off="<%= t("reminders.state.off") %>"
+               data-push-denied="<%= t("reminders.state.denied") %>" data-push-unsupported="<%= t("reminders.state.unsupported") %>"
+               data-push-error="<%= t("reminders.state.error") %>"
+               data-push-enable-label="<%= t("reminders.enable") %>" data-push-disable-label="<%= t("reminders.disable") %>">
+        <p class="eyebrow"><%= t("reminders.title") %></p>
+        <p class="text-sm leading-relaxed text-ink-muted"><%= t("reminders.body") %></p>
+        <%= form_with url: reminder_path, method: :patch, class: "flex items-end gap-2" do |form| %>
+          <div class="flex-1">
+            <%= form.label :wake_time, t("reminders.wake_time"), class: "field-label" %>
+            <%= form.time_field :wake_time, value: current_user.wake_time, class: "input" %>
+          </div>
+          <%= form.submit t("reminders.save"), class: "btn btn-primary" %>
+        <% end %>
+        <p class="text-xs text-ink-muted" data-push-target="status" role="status"></p>
+        <button type="button" class="btn btn-secondary w-full" data-push-target="button" data-action="push#toggle"><%= t("reminders.enable") %></button>
+        <p class="text-xs text-ink-muted"><%= t("reminders.note") %></p>
+      </section>
+    <% end %>
+
+    <%# プレミアムへの入口。以前の「広告なし」を持っている人には、利用中と表示する %>
+    <% if current_user.ad_free? && !current_user.premium? %>
+      <section class="card space-y-3">
+        <p class="eyebrow"><%= t(".ad_free.on_title") %></p>
+        <p class="text-sm leading-relaxed text-ink-muted"><%= t(".ad_free.on_body") %></p>
+      </section>
+    <% end %>
+    <%= link_to premium_path, class: "card menu-row !py-4" do %>
+      <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></span>
+      <span class="flex-1"><%= t(current_user.premium? ? ".premium_on" : ".premium") %></span>
+      <span class="text-ink-muted" aria-hidden="true">›</span>
+    <% end %>
+
+    <%# Google の連携: メールで登録した人が、Google でも入れるようにする %>
+    <% unless current_user.guest? %>
+      <% if current_user.google_uid? %>
+        <p class="text-center text-xs text-ink-muted"><%= t("google_sessions.connected") %></p>
+      <% else %>
+        <%= render "shared/google_login", label: t("google_sessions.connect") %>
+      <% end %>
+    <% end %>
+
+    <%= render "shared/language_switch" %>
+
+    <section class="space-y-3">
+      <%= button_to t(".logout"), logout_path, method: :delete, class: "btn btn-secondary w-full", form: { class: "contents" } %>
+      <p class="text-center text-xs text-ink-muted"><%= t(".logout_note") %></p>
+    </section>
+
+    <%# 規約・アカウント: 押し間違いを避けるため、ログアウトとは分けて最下部に置く %>
+    <section class="card !py-2">
+      <%= link_to new_inquiry_path, class: "menu-row" do %>
+        <span class="flex-1"><%= t("inquiries.new.title") %></span><span class="text-ink-muted" aria-hidden="true">›</span>
+      <% end %>
+      <%= link_to privacy_path, class: "menu-row" do %>
+        <span class="flex-1"><%= t(".privacy") %></span><span class="text-ink-muted" aria-hidden="true">›</span>
+      <% end %>
+      <%= link_to account_path, class: "menu-row" do %>
+        <span class="flex-1 text-danger"><%= t(".delete_account") %></span><span class="text-ink-muted" aria-hidden="true">›</span>
+      <% end %>
+    </section>
+  </main>
+</div>

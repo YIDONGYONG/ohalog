@@ -1,0 +1,1282 @@
+en:
+  activerecord:
+    attributes:
+      user:
+        first_name: Nickname
+        last_name: Last name
+        email: Email
+        password: Password
+        password_confirmation: Password confirmation
+      habit_plan:
+        behavior: Specific action
+        measure: What counts as done
+        minimum_action: Smallest action
+        daily_minutes: Time per day
+        reason: Why it matters
+        place: Place
+        starts_on: Start date
+        review_on: Review date
+      routine_level:
+        level_number: Step
+        action_title: What to do
+        minimum_action: Smallest action
+        completion_condition: What counts as done
+        target_value: Target number
+        estimated_minutes: Estimated time
+      custom_routine:
+        name: Name
+        icon: Icon
+        minutes: Estimated time
+        weekdays: Days
+        time_of_day: Time of day
+        deadline_on: Target date
+      smart_goal:
+        title: Goal name
+        start_value: Start value
+        target_value: Target value
+        unit: Unit
+        start_date: Start date
+        deadline: Deadline
+      progress_log:
+        value: Value
+        recorded_at: Date
+      vision:
+        title: Title
+        content: Details
+        target_date: Target date
+        measure: How you'll know
+        first_step: First step
+        reason: Why it matters
+    errors:
+      models:
+        habit_plan:
+          attributes:
+            review_on:
+              before_start: must be after the start date
+        smart_goal:
+          attributes:
+            target_value:
+              same_as_start: must differ from the start value
+            deadline:
+              before_start: must be after the start date
+              too_far: must be within %{count} years of the start date
+            base:
+              limit_reached: You can create up to %{count} number goals
+        progress_log:
+          attributes:
+            recorded_at:
+              before_start: must be on or after the start date
+              in_future: can't be in the future
+        custom_routine:
+          attributes:
+            deadline_on:
+              past: must be after today
+            base:
+              limit_reached: You can create up to %{count} habits of your own
+        user:
+          attributes:
+            email:
+              taken: has already been taken
+              invalid: is invalid
+            password:
+              too_short: must be at least %{count} characters
+            password_confirmation:
+              confirmation: doesn't match the password
+  errors:
+    messages:
+      under_one_second: must be at least 1 second
+      over_target: is longer than the target time
+      invalid_time: is invalid
+      mismatch_elapsed: doesn't match the elapsed time
+      bad_date: must be a valid date
+      past_date: must be today or later
+      too_far: must be within %{count} years
+      blank: can't be blank
+      too_long: must be %{count} characters or fewer
+      not_a_number: must be a number
+      inclusion: is not included in the list
+      required: is required
+  helpers:
+    submit:
+      create: Sign up
+      submit: Save
+      update: Update
+    label:
+      email: Email
+      password: Password
+  home_stats:
+    title: Your journey so far
+    mornings: Mornings
+    clear_days: Full days this week
+    level: Level
+    badges: Badges
+    unit_times: " times"
+    unit_days: " days"
+  activity_log:
+    success_messages:
+      - Well done
+      - Nicely done
+      - One more brick today
+      - A lovely step
+      - You did it
+    partial: "You did %{duration}. That's already a step to be proud of"
+  welcome:
+    quick_title: Start one right now
+    eyebrow: New here?
+    title: Start tiny and make it a habit
+    steps:
+      - title: Pick one habit
+        body: Just one thing you want to build. Start at a step that feels easy.
+      - title: Resting is fine
+        body: Days off never erase what you've built. No blame here.
+      - title: When it's easy, add a little
+        body: You decide when to move to the next step.
+  garden:
+    title: Morning garden
+    next: "%{count} more mornings until \"%{name}\"."
+    last: Fully grown. This tree stays, even when you rest.
+    stages:
+      seed:
+        name: Seed
+        body: Your first morning will make it sprout.
+      sprout:
+        name: Sprout
+        body: It grows a little with every morning.
+      leaf:
+        name: Young leaves
+        body: More leaves now. Rest days won't wilt them.
+      flower:
+        name: Flower
+        body: It bloomed, thanks to all your mornings.
+      tree:
+        name: Tree
+        body: It's a sturdy tree now.
+  routines:
+    level_short: "Level %{level} / %{max}"
+    done_today: Success!
+    rested_today: Rest day
+    check: Start
+  custom_routines:
+    add_label: Add a habit
+    move_up: Move up
+    move_down: Move down
+    times_of_day:
+      anytime: Anytime
+      morning: Morning
+      afternoon: Afternoon
+      evening: Evening
+    presets_note: Start with a tiny step, then move up when it feels easy.
+    step_label: Step %{step} / %{max}
+    ready_note: "You've done this step %{count} times"
+    next_step: Go to the next step
+    back_step: Go back one step
+    cups:
+      count: "%{count_cups} / %{target} glasses"
+    alarm:
+      setup_title: "Reminder settings"
+      first: "First reminder"
+      hourly: "%{count} times, every hour (%{from}–%{to})"
+      once: "Once (%{from})"
+      start: "Start"
+      without: "Start without reminders"
+      title: Reminders
+      drink: "Time for some water? (%{count_cups} / %{target} glasses)"
+      left: "%{left} to go (%{count_cups} / %{target} glasses)"
+    preset_steps:
+      lib_sleep: ["Sleep 15 min longer than usual", "Lie down right after your bath", "Sleep 30 min longer than usual", "Sleep 1 hour longer than usual", "Sleep 1 hour longer (busy day: 15 min)", "Sleep 7–8 hours every night"]
+      lib_early_bed: ["Set a bedtime alarm", "When the alarm rings, take your bath", "Go to bed 15 min earlier", "Go to bed 45 min earlier", "45 min earlier (busy day: 15 min)", "Go to bed at your target time"]
+      lib_wake: ["Get up as soon as the alarm rings", "Drink a glass of water when you get up", "Wake at the same time on weekdays", "Stay within 1 hour on weekends too", "Within 1 hour on weekends (hard day: just get up)", "Wake within 30 min of your time every day"]
+      lib_no_phone: ["Put your phone away 5 min before bed", "Plug in your phone, then lie down", "Put your phone away 15 min before bed", "Put your phone away 30 min before bed", "30 min before bed (busy day: 5 min)", "Put your phone away 1 hour before bed"]
+      lib_routine: ["Make your bed", "Right after waking, do 1 morning task", "Do 2 morning tasks", "Do 3 morning tasks", "Do 3 morning tasks (busy day: 1)", "Do 3 in the morning and 3 at night"]
+      lib_meal: ["Eat one bite of vegetables", "Add a vegetable dish to lunch", "Eat vegetables at 2 meals a day", "Don't skip breakfast", "Don't skip breakfast (eating out: add 1 veg dish)", "Eat 3 balanced meals"]
+      lib_water: ["Drink 1 glass of water", "After brushing your teeth, drink 2 glasses", "With meals, drink 4 glasses", "Drink 5 glasses", "Carry a bottle and drink 6 glasses", "Drink 2 L (8 glasses)"]
+      lib_snack: ["Mark the days you had a late snack", "Brush your teeth right after dinner", "No late snacks 2 days a week", "No late snacks 4 days a week", "No late snacks 4 days (if hungry, drink water)", "Late snacks once a week at most"]
+      lib_sugar: ["Check the food label", "Drink water with lunch", "Have one less sweet drink a day", "No sweet drinks on weekdays", "No sweet drinks on weekdays (hard day: small size)", "Zero sweet drinks"]
+      lib_medicine: ["Put it where you'll see it", "Take it with a meal", "Set an alarm for it", "Record it when you take it", "Record it (going out: take it with you)", "Keep never missing a dose"]
+      lib_alcohol: ["Record how much you drank", "Drink water first when you get home", "Drink one day less a week", "Drink twice a week at most", "Twice a week (hard day: first drink alcohol-free)", "Stick to your goal (less or none)"]
+      lib_smoking: ["Record how many you smoked", "Delay your first cigarette", "Smoke 25% less", "Smoke 50% less", "50% less (craving: drink water, wait 5 min)", "Stay smoke-free"]
+      lib_screen: ["Check your current screen time", "Turn your phone over at meals", "Use your phone 15 min less", "Use your phone 30 min less", "30 min less (busy day: just no phone at meals)", "Stay within your target time"]
+      lib_delivery: ["Note how often you order delivery", "On the weekend, plan what to eat", "Order delivery once less a week", "Order delivery twice less a week", "Twice less a week (busy day: ready meal)", "Delivery once a week at most"]
+      lib_money: ["Record 1 expense", "Record it right after you pay", "Record 3 expenses a day", "Record all of today's expenses", "Record everything (busy day: big ones only)", "Record daily and check your monthly budget"]
+      lib_saving: ["Save ¥100", "Save on payday", "Save ¥500 a week", "Save ¥1,000 a week", "Save ¥1,000 a week (tight week: ¥100)", "Save 10% of your income"]
+      lib_diary: ["Write one word", "Write 1 line before bed", "Write 2 lines in your usual spot", "Write 3 lines", "Write 3 lines (busy day: one word)", "Write for 5 min every day"]
+      lib_gratitude: ["Think of 1 thing you're thankful for", "Before bed, write 1 thing", "Write 1 thing every day", "Write 3 things", "Write 3 things (busy day: just think of one)", "Write 3 things and why"]
+      lib_mood: ["Pick one mood emoji", "Log your mood after breakfast", "Log your mood once a day", "Log it morning and night", "Morning and night (busy day: emoji only)", "Log it and look at your week"]
+      lib_study: ["Open your study book", "After dinner, study for 5 min", "At your usual desk, study for 10 min", "Study for 20 min", "Study for 20 min (busy day: 3 words)", "Study for 30 min"]
+      lib_cleaning: ["Put 1 thing away", "Before going out, put 3 things away", "Put 5 things away every day", "Clean for 5 min", "Clean for 5 min (busy day: 1 thing)", "Clean for 15 min"]
+      muscle_goal: ["Do 1 squat", "After washing your face, work out for 5 min", "At your usual time, work out for 10 min", "Work out for 20 min", "Work out for 20 min (busy day: 5 squats)", "Work out for 30 min"]
+      stretch_goal: ["Stretch your arms up once", "After waking up, stretch for 3 min", "At your usual time, stretch for 5 min", "Stretch for 10 min", "Stretch for 10 min (busy day: 1 min)", "Stretch for 15 min"]
+      reading_goal: ["Read 1 page", "Before bed, read for 3 min", "In your usual spot, read for 5 min", "Read for 10 min", "Read for 10 min (busy day: 1 page)", "Read for 20 min"]
+      water_goal: ["Drink 1 glass of water", "After brushing your teeth, drink 2 glasses", "With meals, drink 4 glasses", "Drink 5 glasses", "Carry a bottle and drink 6 glasses", "Drink 2 L (8 glasses)"]
+      water:
+        - Drink 3 glasses of water a day (750ml)
+        - Drink 4 glasses of water a day (1L)
+        - Drink 5 glasses of water a day (1.25L)
+        - Drink 6 glasses of water a day (1.5L)
+        - Drink 8 glasses of water a day (2L)
+      window:
+        - Open the curtains
+        - Unlock the window
+        - Open the window and take one deep breath
+        - Open the window and air the room for 1 minute
+      breakfast:
+        - Set out one thing to eat where you'll see it
+        - Eat just one bite
+        - Eat something light, like fruit or yogurt
+        - Enjoy breakfast slowly for 10 minutes
+      stretch:
+        - Stretch once while still in bed
+        - Stand up and reach high for 10 seconds
+        - Slowly roll your neck and shoulders (1 min)
+        - Stretch your whole body (5 min)
+      walk:
+        - Set your shoes out by the door
+        - Step outside the door
+        - Walk in front of your home for 1 minute
+        - Walk for 5 minutes
+        - Walk for 15 minutes
+      sunlight:
+        - Open the curtains
+        - Stand by the window
+        - Soak up the sun by the window for 1 minute
+        - Go outside and enjoy the sun for 5 minutes
+      gratitude:
+        - Think of one thing you're grateful for
+        - Write down one thing you're grateful for
+        - Write down two things you're grateful for
+        - Write three, then read them back
+      journal:
+        - Open your notebook
+        - Write just the date
+        - Write just one line
+        - Write three lines
+    presets_title: Pick a suggestion
+    presets:
+      water: Drink water
+      window: Air out the room
+      breakfast: Eat breakfast
+      stretch: Do some stretches
+      walk: Morning walk
+      sunlight: Get morning sun
+      gratitude: Write one thank-you
+      journal: Write a diary line
+    weekday_names: [Sun, Mon, Tue, Wed, Thu, Fri, Sat]
+    rest_day: Today is a day off
+    title: My habits
+    add: ＋ Add my own habit
+    new_title: Add a habit
+    edit_title: Edit habit
+    back: Back to routines
+    edit: Edit
+    check: Start
+    done: Success!
+    undo: Undo
+    remove: "Delete \"%{name}\""
+    remove_confirm: "Delete \"%{name}\"?\nIts records will be deleted too."
+    minutes_label: About %{count} min
+    form:
+      weekdays: Days
+      time_of_day: Time of day
+      errors: "Couldn't save. Errors: %{count}"
+      name: Name
+      name_placeholder: e.g. Drink water
+      icon: Icon
+      minutes: Time in minutes (optional)
+      minutes_placeholder: e.g. 5
+      save: Save
+    flash:
+      created: Habit added
+      updated: Updated
+      destroyed: Deleted
+      checked: Today's step is done
+      step_changed: Step changed
+      limit: You can have up to %{count} habits of your own. Delete one on the edit screen to add another
+    preset_backup:
+      muscle_goal: "Do 5 squats"
+      stretch_goal: "Stretch for 1 minute"
+      reading_goal: "Read 1 page"
+      water_goal: "Drink 1 glass of water"
+      lib_study: "Learn 3 words"
+      lib_meal: "Eat one vegetable dish"
+      lib_snack: "Drink water before a late snack"
+      lib_sugar: "Choose a small size"
+      lib_delivery: "Have a ready meal instead"
+      lib_sleep: "Sleep just 15 min longer"
+      lib_early_bed: "Go to bed just 15 min earlier"
+      lib_wake: "Get up with the alarm"
+      lib_no_phone: "Put your phone away 5 min before bed"
+      lib_screen: "No phone at meals"
+      lib_routine: "Do just one"
+      lib_cleaning: "Put 1 thing away"
+      lib_diary: "Write one word"
+      lib_gratitude: "Think of 1 thing you're thankful for"
+      lib_mood: "Pick one mood emoji"
+      lib_money: "Record 1 big expense"
+      lib_saving: "Save ¥100"
+      lib_medicine: "Remember to take it with you"
+      lib_alcohol: "Make the first drink alcohol-free"
+      lib_smoking: "Drink water and wait 5 minutes"
+      lib_water: "Drink 1 glass of water"
+  badges:
+    first_morning: { name: First morning, hint: Complete something for the first time }
+    mornings_10: { name: 10th morning, hint: Reach 10 mornings }
+    mornings_30: { name: 30th morning, hint: Reach 30 mornings }
+    mornings_100: { name: 100th morning, hint: Reach 100 mornings }
+    all_four: { name: All four, hint: Complete all four in one day }
+    comeback: { name: Back again, hint: Complete something after a few days off }
+    level_2: { name: Reached level 2, hint: Move up to level 2 }
+    level_5: { name: Reached level 5, hint: Move up to level 5 }
+    vision_achieved: { name: A goal come true, hint: Mark a goal as achieved }
+  monthly_reports:
+    show:
+      title: Monthly report
+      month_format: "%B %Y"
+      empty: No records for this month yet. Start again with one small step.
+      mornings: Mornings
+      mornings_unit: " days"
+      runs: Times completed
+      runs_unit: " times"
+      clear_days: Days with all four done
+      by_category: Times per routine
+      custom: My habits (days done)
+      top_category: You kept up "%{name}" the most.
+      hardest_weekday: Your quietest weekday
+      hardest_weekday_body: "%{day} was a bit quieter. It's fine to start that day with an easy step."
+      change: Compared with last month
+      change_more: "More days than the same period last month: +%{count}."
+      change_less: "Fewer days than the same period last month: %{count}. Rest days never erase your mornings."
+      change_same: Same number of days as the same period last month.
+      average: Average time per session
+      average_value: About %{minutes} min
+      level_ups: Level-ups
+      level_ups_value: "%{count}"
+      next: A tip for next month
+      hint_weekday: Try an easier step on %{day}.
+      hint_restart: Start with just one of the smallest steps.
+      hint_keep: Keep your current pace. No need to push.
+      note: These numbers only count what you recorded. They don't measure results.
+      weekdays: [Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday]
+  profiles:
+    show:
+      title: Profile
+      guest_note: You're trying the app as a guest. Records are deleted after about a day.
+      logout: Log out
+      logout_note: Logging out takes you back to the login screen.
+      privacy: Privacy Policy
+      delete_account: Delete account
+      monthly_report: Monthly report
+      badges_title: Badges
+      badges_note: Badges you've earned stay, even when you rest.
+      premium: See Premium
+      premium_on: You're on Premium
+      ad_free:
+        on_title: Ad-free
+        on_body: Thank you for your support. No ads will be shown.
+  account_deletions:
+    show:
+      title: "How to delete your account"
+      intro: "You can delete your Ohalog account and records in these ways."
+      in_app: "Log in, then tap Profile → Delete account."
+      by_email_html: "If you can't log in, email \"Delete my account\" to %{email} from your registered address."
+      warning: "Deleting removes all your goals, routines and daily records. This can't be undone."
+      subscription: "Your subscription doesn't stop automatically. Cancel it in Google Play first."
+  accounts:
+    confirm_word: delete
+    show:
+      title: Delete account
+      body: Deleting your account removes all of the following.
+      items:
+        - Your name, email and password
+        - Your goals and achievements
+        - Routines, your own habits and daily records
+        - Weekly reviews, badges and your morning garden
+      irreversible: Deleted data can't be recovered.
+      label: Type "%{word}" to delete your account
+      submit: Permanently delete my account
+      cancel: Go back
+    destroy:
+      success: Your account has been deleted. Thank you for using Ohalog.
+      mismatch: Please type "%{word}"
+  privacy:
+    link: Privacy Policy
+    show:
+      title: Privacy Policy
+      enacted: Effective December 9, 2026
+      intro: Ohalog ("the app") handles your information with care. This page explains what we handle and how we use it.
+      contact_title: Contact
+      sections:
+        - title: 1. Information we collect
+          body:
+            - The app collects the following information.
+          items:
+            - Your name and email address (if you sign up)
+            - Your Google account ID, name and email (if you log in with Google). We never receive your Google password
+            - Your password (stored encrypted; the operator cannot see the original)
+            - Goals, routines, daily records, check-in days, moods and weekly reviews you enter
+            - If you try the app as a guest, a temporary account and its records (deleted automatically after about a day)
+        - title: 2. How we use it
+          body:
+            - We use this information only to provide the app's features (login, showing records, reviews and badges).
+        - title: 3. Information stored on your device
+          items:
+            - A cookie that keeps you logged in (session)
+            - Timer progress (stored in your browser on this device and not sent to the server)
+        - title: 4. Third parties and external services
+          body:
+            - We don't give your information to third parties without your consent, except where required by law.
+            - To run the app, data is stored with our server and database providers (hosting and database services).
+            - To write the "message of the day", we may send only numbers, such as recent days completed, to an AI service (Claude by Anthropic). We don't send your name, email, goals or notes. It isn't used for guests.
+            - When you press "Split into steps with AI", the name of that habit is sent to the AI service. We don't send your name, email or records.
+            - To write the Premium "last week in review", habit names and the weekdays you completed them are sent to the AI service. We don't send your name or email.
+            - Premium subscriptions are purchased through Google Play. The app never receives payment details such as card numbers; it stores only a purchase ID and expiry date to confirm your purchase.
+            - If you turn on morning notifications, we store the delivery address issued by your browser and send through the browser's notification service (Google, Apple, etc.). It's deleted when you turn them off.
+            - We don't use external analytics services that track you.
+        - title: 5. Advertising
+          body:
+            - The app may show ads in the future. Ad providers may then use device identifiers to show and measure ads. We'll update this policy when we introduce them.
+        - title: 6. Deleting your information
+          body:
+            - You can delete your account and all records at any time from "Delete account" on the profile screen. Deleted data can't be recovered.
+        - title: 7. Changes to this policy
+          body:
+            - We'll announce any changes on this page.
+  nav:
+    home: Home
+    goals: New habit
+    routines: Routines
+    profile: Profile
+    login: Log in
+    register: Sign up
+    logout: Log out
+  user_sessions:
+    new:
+      title: Log in
+      login: Log in
+      to_register_page: Create an account
+    create:
+      success: You're logged in
+      failure: Login failed
+      throttled: Too many attempts. Please try again later
+    destroy:
+      success: You're logged out
+  google_sessions:
+    fallback_name: User
+    honorific: Dear
+    button: Log in with Google
+    connect: Connect Google account
+    connected: Google account connected
+    linked: Google account connected
+    used_by_other: This Google account is used by another account
+    email_taken: This email is already registered. Log in with your password, then connect Google from your profile
+    failure: Couldn't log in with Google. Please try again
+    not_configured: Google login isn't set up yet
+  guest_sessions:
+    create:
+      success: You're logged in as a guest. Look around freely
+      throttled: Too many guest logins. Please try again later
+  users:
+    new:
+      password_hint: At least 8 characters
+      keep_records: Habits and records you made as a guest stay with your account. (The sample data is removed.)
+      title: Sign up
+      to_login_page: Go to login
+    create:
+      success: Your account has been created
+      failure: Couldn't create your account
+  reminders:
+    title: Morning reminder
+    body: A gentle nudge for today's step when you wake up.
+    wake_time: Wake-up time
+    save: Save
+    saved: Wake-up time saved (leave it empty to turn reminders off)
+    enable: Turn on notifications
+    disable: Turn off notifications
+    note: Twice a day at most. No blame if you rest.
+    first: Good morning. Start today's step, as much as you can.
+    follow_up: There's still time for today's step. Even a little counts.
+    state:
+      "on": Notifications are on for this device
+      "off": Notifications are off for this device
+      denied: Notifications are blocked. Please allow them in your browser settings
+      unsupported: This device or browser doesn't support notifications
+      error: Couldn't turn on notifications. Please try again
+  coach:
+    title: Message of the day
+    ai_badge: AI coach
+    loading: Thinking of today's message…
+    fallback:
+      new:
+        - The first step can be tiny. Doing what you can today is enough.
+        - Try just one thing today. That alone means you've started.
+      returning:
+        - Welcome back. A break is fine. Let's restart with the smallest step.
+        - Rest days never erase your mornings. How about a gentle restart today?
+      steady:
+        - You've found a good rhythm. Enjoy your usual small step today.
+        - Your mornings are adding up. Keep it comfortable today too.
+      building:
+        - Doing what you can is enough. Small steps make tomorrow morning.
+        - If it feels a bit easier than yesterday, that's plenty. Pick today's step.
+  visions:
+    smart:
+      intro: Answer five questions (SMART) and your goal gets closer to something you can do today. You can skip some.
+      optional: (optional)
+      questions:
+        S: Specific｜What do you want to do?
+        M: Measurable｜How will you know you did it?
+        A: Achievable｜What's an easy first step?
+        R: Relevant｜Why does it matter to you?
+        T: Time-bound｜By when?
+      placeholders:
+        measure: e.g. Run 30 minutes, 3 times a week
+        first_step: e.g. Put on my shoes and step outside
+        reason: e.g. I want more energy in the morning
+      short:
+        measure: How you'll know
+        first_step: First step
+        reason: Why it matters
+  smart_goals:
+    title: Pace goals
+    lead: See the road to your deadline as a line.
+    entry: Goals you track with numbers (pace line)
+    new: Create a pace goal
+    edit: Edit goal
+    save: Save
+    cancel: Cancel
+    back: Back to pace goals
+    to_visions: Back to goals
+    delete: Delete this goal
+    delete_confirm: Its records will be deleted too. Are you sure?
+    empty: Set a number and a date, like "10 books by December", and see your pace as a line.
+    placeholders:
+      title: e.g. Read books
+      unit: e.g. books
+    status:
+      ahead: On track
+      behind: A bit behind
+      achieved: Achieved
+      upcoming: Starting soon
+      overdue: Past the deadline
+    summary:
+      percent: Progress
+      difference: Vs. pace
+      daily: Per day
+    difference:
+      ahead: "%{amount} ahead of pace"
+      behind: "%{amount} to catch up"
+    message:
+      achieved: Congratulations. You reached your goal.
+      upcoming: "Starts on %{date}."
+      overdue: "%{amount} to go. You can always move the deadline."
+      days_left: "Days left: %{count}"
+    chart:
+      label: Pace chart. Now %{current}, expected today %{expected}
+      pace: Target pace
+      actual: Your record
+    input:
+      title: Today's entry
+      value: Amount (%{unit})
+      date: Date
+      add: Add
+      set: Set as total
+      note: '"Add" adds to your total. "Set as total" overwrites the total for that day.'
+      delete: Delete
+    flash:
+      created: Pace goal created
+      updated: Goal updated
+      destroyed: Goal deleted
+  monthly_challenge:
+    title: Monthly challenge
+    month: "Month %{month}"
+    year_month: "%{month}/%{year}"
+    earned: Earned
+    earned_label: "Badge for month %{month} (earned)"
+    progress_label: "Challenge for month %{month}: %{days} of %{required}"
+    remaining_note: "%{count} more to earn the badge for month %{month}."
+    done_note: "You earned the badge for month %{month}. Congratulations."
+    note: Complete %{required} times in a month (once a day) to earn it. They don't need to be in a row.
+  category_badges:
+    title: Habit badges
+    count: "%{count}×"
+    next: "%{count} more for the %{milestone}× badge"
+    complete: You've earned every badge
+    earned_label: "%{number}× badge (earned)"
+    locked_label: "%{number}× badge (not yet)"
+    note: One for your first time, then every 5 up to 100. Tap to see them all.
+  today_summary:
+    label: Today at a glance
+    count: "%{done} of %{total} done"
+    next: Next step
+    message:
+      start: Start with just one today.
+      going: Nice going. Take the next step, just a little.
+      almost: Almost there for today.
+      complete: All done for today. Great work.
+      rested: That's it for today. Resting is a step too.
+  personal_stats:
+    title: Your stats
+    period: Last %{count} days
+    minutes: "%{count} min"
+    total_minutes: Total minutes
+    active_days: Active days
+    current_streak: Current streak
+    longest_streak: Longest streak
+    share: Share stats
+    share_text: "Ohalog: %{minutes} minutes and %{active} active days in the last %{days} days."
+    copied: Copied
+    month_title: "%{month_name} %{year}"
+    prev_month: Previous month
+    next_month: Next month
+    done_day: " (done)"
+  mood_check:
+    title: How do you feel today?
+    feelings:
+      very_bad: Very low
+      bad: Uneasy
+      okay: Okay
+      good: Good
+      great: Great
+  top_vision:
+    slogan_small: Set yourself
+    slogan_big: a small goal
+    button: Set a goal
+  home:
+    backup_hint: "Busy day? Just this is fine: %{action}"
+    today_habit: Today's habit
+    step: "Step %{step} / %{max}"
+    timer: "Timer %{duration}"
+    others: Other habits
+    done: Success!
+    proverbs:
+      - Little by little goes a long way
+      - A journey of a thousand miles begins with a single step
+      - Many drops make an ocean
+    rest_day: Today is a day off
+    rest_day_note: Take it easy.
+    remaining:
+      one: "Do it %{count} more time to try the next step"
+      other: "Do it %{count} more times to try the next step"
+    minimum_hint: On busy days, even a little is fine
+  confirm_dialog:
+    cancel: Cancel
+    ok: OK
+  attendance:
+    check_in: "Check in today (days so far: %{count})"
+    done: "Checked in today (days so far: %{count})"
+  tiny_goals:
+    title: Make a tiny goal
+    lead: Just three questions. Make it small enough for your most tired day.
+    q_habit: What habit do you want to build?
+    q_step: What's the smallest step?
+    q_cue: When will you do it?
+    step_placeholder: e.g. Do one squat
+    step_hint: Tap an example or write your own (up to 20 characters).
+    sentence: "%{cue}: %{step}"
+    staged_sentence: "First glass: %{cue}. %{step}"
+    staged_now: Starting today
+    staged_next: Next
+    staged_goal: Someday, 2L a day. No rush.
+    staged_all: See the whole path
+    staged_note: One glass is about 250ml. If your fluid intake is restricted, follow your doctor's advice.
+    submit: Start this step
+    detail: Write a detailed goal (deadline or numbers)
+    created: "Starting \"%{sentence}\""
+    habits:
+      exercise:
+        label: Exercise
+        steps: [Do one squat, Stretch up once, Set shoes by door]
+      reading:
+        label: Reading
+        steps: [Open a book, Read just one page, Book by my pillow]
+      meditation:
+        label: Meditation
+        steps: [Take one deep breath, Close eyes 10 sec, Sit still 1 minute]
+      writing:
+        label: Diary
+        steps: [Open my notebook, Write just the date, Write just one line]
+      water:
+        label: Drink water
+        steps: []
+      other:
+        label: Other
+        steps: []
+    cues:
+      wake: Right after waking
+      teeth: After brushing teeth
+      coffee: After coffee
+      lunch: After lunch
+      home: When I get home
+      bed: Before bed
+  habit_plans:
+    new_title: Make a goal
+    edit_title: Edit goal
+    next: Next
+    back: Back
+    skip: Review now
+    confirm_title: Does this look right?
+    submit: Start this goal
+    fix: Edit
+    empty: (not filled in yet)
+    every_day: Every day
+    minutes: "%{count} min"
+    title_required: Please write your goal
+    quick: Quick start with 3 questions
+    view: View goal
+    edit: Edit details
+    cancel: Cancel
+    to_routine: See all routines
+    flash:
+      created: Goal created. Start with a small step
+      updated: Goal updated
+    letters:
+      S: Specific
+      M: Measurable
+      A: Achievable
+      R: Why it matters
+      T: Deadline
+    labels:
+      title: Goal
+      behavior: Specific action
+      measure: What counts as done
+      daily_minutes: Time per day
+      minimum_action: Smallest action for busy days
+      reason: Why it matters
+      weekdays: Days
+      time_of_day: Time of day
+      place: Place
+      starts_on: Start date
+      review_on: Review date
+    questions:
+      title:
+        label: What's your goal?
+        placeholder: e.g. Read every day
+        hint: This is the only required one. You can skip the rest.
+      behavior:
+        label: What exactly will you do?
+        placeholder: e.g. Read a book before bed
+      measure:
+        label: When does it count as done?
+        placeholder: e.g. Read 10 pages
+        hint: Something you can count, like times, minutes or pages, works best.
+      daily_minutes:
+        label: How much time can you spend per day?
+        hint: Pick a length that fits your life right now.
+      minimum_action:
+        label: What can you do even on your busiest day?
+        placeholder: e.g. Read one sentence
+      reason:
+        label: Why does this habit matter to you?
+        placeholder: e.g. I love learning new things
+      weekdays:
+        label: Which days will you do it?
+      time_of_day:
+        label: Around what time?
+      place:
+        label: Where will you do it?
+        placeholder: e.g. The desk in my bedroom
+      starts_on:
+        label: When will you start?
+      review_on:
+        label: When will you review it?
+  goals:
+    new:
+      title: Set a goal
+      lead: Pick a popular habit. Start small and build up as it gets easier.
+      popular: Popular habits
+      added: Added
+    setup:
+      start_from: Which step do you want to start from?
+      then: Pick one that feels doable. You can move up later.
+      back: Choose another habit
+    library:
+      title: Popular habits
+      lead: After choosing, you can decide which step to start from.
+      goal: "Goal: %{step}"
+      own: Write my own
+    habits:
+      lib_sleep: Get enough sleep
+      lib_early_bed: Go to bed early
+      lib_wake: Wake up on time
+      lib_no_phone: No phone before bed
+      lib_routine: Morning & night
+      lib_meal: Eat healthy meals
+      lib_water: Drink 2L of water
+      lib_snack: Cut late snacks
+      lib_sugar: Cut down on sugar
+      lib_medicine: Take my vitamins
+      lib_alcohol: Drink less alcohol
+      lib_smoking: Quit smoking
+      lib_screen: Less screen time
+      lib_delivery: Order out less
+      lib_money: Track my spending
+      lib_saving: Save money
+      lib_diary: Keep a diary
+      lib_gratitude: Gratitude journal
+      lib_mood: Track my mood
+      lib_study: Study every day
+      lib_cleaning: Clean my room
+      muscle_goal: Strength training
+      stretch_goal: Stretching
+      reading_goal: Reading
+      water_goal: Drink water
+    ranges:
+      muscle_goal: From 5 to 30 minutes (%{count} steps)
+      stretch_goal: From 5 to 30 minutes (%{count} steps)
+      reading_goal: From 1 page to 20 minutes (%{count} steps)
+      water_goal: From 1 to 5 glasses (%{count} steps)
+    created: You started "%{name}"
+    ready: Nice! You can now try "%{step}"
+    deadline_text:
+      left: "Due %{date} (days left: %{count})"
+      today: "Due today"
+      past: "Target date %{date}"
+  habit_records:
+    full: Did it all
+    minimum: Did the minimum
+    minimum_short: Minimum
+    upgrade: Did it all too
+    done:
+      full: You did it all today
+      minimum: You did the smallest action today. That counts too
+    week: "This week: %{total} (full %{full} · minimum %{minimum})"
+  habit_levels:
+    step: Step %{number}
+    now: Current step · Step %{number}
+    next: Next
+    up: Move to the next step
+    stay: Staying here is fine too. Move up when you feel ready.
+    top: You've reached your goal step
+    busy_day: On busy days, just this is OK
+    about: About %{count} min
+    all: See all 8 steps
+    minimum: "Busy day: %{action}"
+    fix_label: Edit step %{number}
+    none: This goal has no steps yet. Split it into 8 steps, from tiny to your goal.
+    create: Create 8 steps
+    recreate: Recreate the 8 steps
+    recreate_confirm: Your edits will be lost. Recreate? (Records are kept)
+    edit_title: Edit step %{number}
+    save: Save
+    condition: "When you've done \"%{action}\""
+    minute_unit: " min"
+    flash:
+      created: 8 steps created
+      updated: Step updated
+    fields:
+      action_title: What to do
+      minimum_action: Smallest action for busy days
+      completion_condition: What counts as done
+      estimated_minutes: Time (minutes)
+    descriptions:
+      - First, set up a cue to get started
+      - Move just a little
+      - Try the action once
+      - Keep going for a short while
+      - Make it part of your routine
+      - Try it a bit longer
+      - Get close to your goal
+      - The goal you chose
+    types:
+      exercise:
+        - { action: "Set out workout clothes where you'll see them", minimum: "Picture your workout clothes" }
+        - { action: "Stand up and stretch once", minimum: "Stretch while sitting" }
+        - { action: "Do 3 squats", minimum: "Do 1 squat" }
+        - { action: "Stretch for 3 minutes", minimum: "Roll your neck once" }
+        - { action: "Go outside and walk for 5 minutes", minimum: "Step outside the door" }
+        - { action: "Move gently for 10 minutes", minimum: "Do 1 squat" }
+        - { action: "Do half of your goal workout", minimum: "Move for just 1 minute" }
+      reading:
+        - { action: "Put your book where you'll see it", minimum: "Look at the title" }
+        - { action: "Open the book", minimum: "Touch the book" }
+        - { action: "Read 1 page", minimum: "Read 1 sentence" }
+        - { action: "Read for 3 minutes", minimum: "Read 1 sentence" }
+        - { action: "Read for 5 minutes and add a bookmark", minimum: "Read just 1 page" }
+        - { action: "Read for 10 minutes", minimum: "Read just 1 page" }
+        - { action: "Read, then note a sentence you liked", minimum: "Read just 1 page" }
+      prayer:
+        - { action: "Decide when and where to pray", minimum: "Put your hands together" }
+        - { action: "Put your hands together and breathe once", minimum: "Put your hands together" }
+        - { action: "Say a short prayer of thanks", minimum: "Say \"thank you\"" }
+        - { action: "Pray quietly for 1 minute", minimum: "Say a few words" }
+        - { action: "Pray one thanks and one wish", minimum: "Say a few words" }
+        - { action: "Pray calmly for 5 minutes", minimum: "Say a few words" }
+        - { action: "Pray, then write down a few words", minimum: "Say a few words" }
+      meditation:
+        - { action: "Choose a place to sit", minimum: "Look at that place" }
+        - { action: "Take one deep breath", minimum: "Breathe out once" }
+        - { action: "Close your eyes and count 3 breaths", minimum: "Take one deep breath" }
+        - { action: "Sit quietly for 1 minute", minimum: "Take one deep breath" }
+        - { action: "Focus on your breath for 3 minutes", minimum: "Take 3 deep breaths" }
+        - { action: "Meditate for 5 minutes", minimum: "Sit for just 1 minute" }
+        - { action: "Meditate for 10 minutes", minimum: "Sit for just 1 minute" }
+      study:
+        - { action: "Put your materials on the desk", minimum: "Look at the cover" }
+        - { action: "Open your materials", minimum: "Touch your materials" }
+        - { action: "Learn one word or term", minimum: "Look at one word" }
+        - { action: "Study for just 3 minutes", minimum: "Look at one word" }
+        - { action: "Study 5 minutes and write one line about it", minimum: "Learn one word" }
+        - { action: "Study for 10 minutes", minimum: "Solve one question" }
+        - { action: "Study, then decide what's next", minimum: "Solve one question" }
+      writing:
+        - { action: "Set out your notebook and pen", minimum: "Touch the notebook" }
+        - { action: "Open your notebook", minimum: "Touch the notebook" }
+        - { action: "Write just the date", minimum: "Write just the date" }
+        - { action: "Write 1 line", minimum: "Write one word" }
+        - { action: "Write 3 lines", minimum: "Write just 1 line" }
+        - { action: "Write freely for 5 minutes", minimum: "Write just 1 line" }
+        - { action: "Write, then read it back", minimum: "Write just 1 line" }
+      other:
+        - { action: "Prepare one thing for \"%{goal}\"", minimum: "Think of what you need" }
+        - { action: "Decide when and where to do \"%{goal}\"", minimum: "Recall the time" }
+        - { action: "Try \"%{goal}\" for just 1 minute", minimum: "Touch what you need" }
+        - { action: "Do \"%{goal}\" for 3 minutes", minimum: "Do it for 10 seconds" }
+        - { action: "Do \"%{goal}\" for 5 minutes", minimum: "Do it for 1 minute" }
+        - { action: "Do \"%{goal}\" for 10 minutes", minimum: "Do it for 1 minute" }
+        - { action: "Do \"%{goal}\" close to your goal", minimum: "Do it for 1 minute" }
+  activemodel:
+    attributes:
+      habit_plan_form:
+        title: Goal
+      tiny_goal:
+        habit: Habit
+        step: Tiny step
+        cue: When
+  share_card:
+    from_celebration: Share this win
+    button: Share as an image
+    streak: "%{count} days in a row!"
+    total:
+      one: "%{count} day done so far!"
+      other: "%{count} days done so far!"
+    unit:
+      one: day
+      other: days
+    tagline: Keeping up one tiny step
+    brand: "Ohalog"
+    saved: Image saved. Attach it to your post.
+    text:
+      streak: "%{count} days in a row of tiny steps! #Ohalog"
+      total:
+        one: "I've done my tiny step on %{count} day #Ohalog"
+        other: "I've done my tiny step on %{count} days #Ohalog"
+  premiums:
+    upsell: "Want to keep more than %{count}? Try Premium"
+    streak:
+      body: 7 days in a row! Is there anything else you'd like to keep up?
+      button: See Premium
+    compare:
+      title: Free vs. Premium
+      free: Free
+      premium: Premium
+      habits: Habits
+      habits_free: "%{count}"
+      habits_premium: "%{count}"
+      ai_steps: AI step splitting
+      ai_steps_free: "%{count} times"
+      ai_steps_premium: "%{count} a month"
+      insight: AI weekly review
+      ads: Ads
+      "yes": "Yes"
+      "no": "No"
+    show:
+      trial: "Try free for %{days} days"
+      trial_note: "Free for %{days} days for new members. After that, it renews as a paid subscription. Cancel during the free period and you won't be charged."
+      manage: "Cancel or change in Google Play"
+      title: Premium
+      lead: For when you want to do more.
+      active: You're on Premium
+      until: "Until %{date}"
+      recommended: Recommended
+      plans:
+        monthly:
+          name: Monthly
+          price: "¥%{yen} / month"
+        yearly:
+          name: Yearly
+          price: "¥%{yen} / year"
+          note: "Save ¥%{saving} a year vs. monthly"
+          per_month: "¥%{yen} per month"
+      buy: Choose this plan
+      restore: Restore purchase
+      preparing: Purchases aren't open yet.
+      play_only: You can buy this in the Google Play version of the app.
+      guest: Create an account to buy. Guest records are deleted after about a day.
+      failed: Couldn't confirm your purchase. Please try "Restore purchase" later.
+      terms: Subscriptions renew automatically until cancelled. Cancel any time in Google Play under "Subscriptions". Deleting your account doesn't cancel the subscription.
+      back: Back to profile
+  ai_steps:
+    title: Split into small steps with AI
+    note: "Only the habit name is sent to the AI (Claude), which creates %{count} steps."
+    create: Create steps
+    again: Recreate steps
+    creating: Creating…
+    confirm: Replace your current steps?
+    left_free: "Free uses left: %{count}"
+    left_month: "Uses left this month: %{count}"
+    upgrade: Get more with Premium
+    guest: Create an account to let AI make your steps.
+    created: Your small steps are ready.
+    failed: That didn't work. Please try again later.
+    limit: You've reached the limit. Please try again later.
+    unavailable: Not available right now.
+  weekly_insight:
+    title: Last week in review
+    ai_badge: AI coach
+    loading: Writing your review…
+    teaser: With Premium, AI gently reviews your week every week.
+    upgrade: See Premium
+    empty: Nothing recorded last week yet. Do one thing and a review will arrive next week.
+    fallback: "Days with a small step last week: %{count}. Just one this week is fine."
+    fallback_with_habit: "Days with a small step last week: %{count}. \"%{name}\" got done on %{done}. Just one this week is fine."
+  date:
+    formats:
+      long: "%b %-d, %Y"
+      long_date: "%b %-d, %Y"
+      month_day: "%b %-d"
+      month_abbr: "%b"
+      month_name: "%B"
+  duration:
+    seconds: "%{s} sec"
+    minutes: "%{m} min"
+    both: "%{m} min %{s} sec"
+  js:
+    offline: "You're offline. Try again once you're connected."
+    app_name: Ohalog
+    timer: Timer
+    other_timer: Another timer is running
+    pause: Pause
+    resume: Resume
+    timer_complete: You did it. Today's step is done
+    timer_partial: "You did %{duration}. That's already a step to be proud of"
+    timer_record: Done. Tap to record
+    timer_saved: Recorded
+    paused_clock: "%{clock} (paused)"
+    timer_finished: "%{label} is done. Great work."
+    seconds: "%{s} sec"
+    minutes: "%{m} min"
+    minutes_seconds: "%{m} min %{s} sec"
+    date: "%{month}/%{day}/%{year}"
+    list_separator: ", "
+  manifest:
+    description: A gentle habit app that never blames you for resting
+    today: Start today's step
+    today_short: Today
+    goals: See goals
+    goals_short: Goals
+    settings: Profile and notifications
+    settings_short: Settings
+  notices:
+    already_recorded: Already recorded today
+    record_failed: Couldn't record that. Please try again
+    started: You started at level 1. Small steps are fine
+    step_done: You did today's step
+    rested: Resting today. That's fine, see you tomorrow
+    vision_created: Goal added
+    vision_updated: Goal updated
+    vision_destroyed: Goal deleted
+    vision_achieved: Goal achieved. Congratulations
+    vision_reopened: Goal reopened
+    prioritized: Set as your top goal
+    unprioritized: Removed from top goal
+    review_accepted: One step lighter. Let's start again from here
+    review_declined: Staying as you are is fine. Start again with today's step
+  guest_sample:
+    last_name: User
+    first_name: Guest
+    vision_title: Spend my first hour on learning
+    vision_content: Make time to read and plan, one small step at a time.
+    done_title: Get some fresh morning air
+    done_content: Step outside the door after waking up.
+  presenter:
+    greeting:
+      morning: [Good morning., "Let's try just one thing today."]
+      day: [Hello., "There's still time for today's step."]
+      evening: [Well done today., "Let's get ready for tomorrow morning."]
+    hope:
+      more: "More mornings than last week: +%{number}."
+      total: "Mornings so far: %{number}."
+      first: This is your first step.
+    hope_body:
+      first: Days that didn't go well aren't recorded here. Start with a small step today.
+      returning: "Rest days never erase the mornings you've built: %{number}."
+      keep: Proof that small steps add up. Gently add today's on top.
+  ui:
+    hello: "Hello,"
+    celebration_sub: "Beautiful morning, beautiful you."
+    guest_name: "Guest"
+    app_name: Ohalog
+    page_title: Ohalog | Start your morning
+    full_name: "%{first} %{last}"
+    show_password: Show password
+    separator: " · "
+    list_separator: ", "
+    date_range: "%{from} – %{to}"
+    retry_send: Send again
+    ad: Ad
+    month_switch: Switch month
+    main_menu: Main menu
+    running_timer: Running timer
+    delete: Delete
+    delete_confirm: Are you sure you want to delete this?
+    back_to_list: Back to list
+    routines:
+      start_small: Start with a very small goal.
+      start_level_one: Start at level 1
+    guest:
+      try: Try as a guest
+      preparing: Getting ready… (a few seconds)
+      note: No sign-up needed. You get sample records to explore (deleted after about a day).
+    garden:
+      grown: "%{date}: a morning you showed up"
+      rested: "%{date}: rest day"
+      today: Today
+    today:
+      title: Today's step
+      done: Today's step is done.
+      rest: Take it easy today. That's an important day too.
+      encourage: Even a little is fine. Whatever you do counts.
+    returning:
+      title: You took a few days off. That's okay.
+      body: You opened the app again today. That's already a start.
+    tomorrow:
+      eyebrow: To tomorrow's me
+      title: Tomorrow's first step
+      body: See you for a moment tomorrow morning.
+    landing:
+      title_first: It's okay to
+      title_second: start again.
+      lead: This isn't an app that tests your willpower. Build small mornings, little by little.
+      body: Just one thing today. Rest days never erase the mornings you've built.
+      start: Get started
+      login: Log in
+      one_thing: Always just one thing to do. No decision fatigue.
+      mornings_title: Your mornings add up
+      mornings: We count the mornings you showed up, not streaks. Your sprouts never wilt.
+    visions:
+      heading: Goals
+      tagline_first: Big dreams start
+      tagline_second: with today's step.
+      create: Create a new goal
+      new_title: Create a goal
+      edit_title: Edit goal
+      title_placeholder: Enter a title
+      content_placeholder: Write more about this goal...
+      date_hint: Pick a date
+      first: Set your first goal.
+      achieved_count: Goals achieved
+      undo_achieve: Undo achieved
+      achieve: Mark as achieved
+      top: ★ Top goal
+      achieved: Achieved
+      menu: Open menu
+      prioritize: Make top goal
+      unprioritize: Remove top goal
+      achieved_on: "Achieved %{date}"
+      due_on: "Target: %{date}"
+    review:
+      rest_title: You rested last week. That's okay.
+      rest_body: "A rest ticket was used, so your level stays the same (left: %{tickets}, resets to 2 each month)."
+      lighter_title: Want to make this week a bit lighter?
+      lighter_body: "There wasn't a day with everything done last week. You can drop to level %{level} and restart small. Staying here is fine too."
+      accept: Make it lighter
+      decline: Keep it as is
+  basic_routine:
+    labels:
+      exercise: Exercise
+      meditation: Meditation
+      reading: Reading
+      planning: Daily plan
+    taglines:
+      exercise: Move your body
+      meditation: Calm your mind
+      reading: Learn something
+      planning: Design your day
+    goals:
+      exercise:
+        - { label: "Stand at your front door for %{value}" }
+        - { label: Light marching }
+        - { label: Stretch }
+        - { label: Jog }
+        - { label: Jog }
+        - { label: Jog }
+        - { label: Jog }
+        - { label: Jog, note: in the sun }
+      meditation:
+        - { label: Deep breathing, unit: " time" }
+        - { label: Meditate }
+        - { label: Meditate }
+        - { label: Meditate }
+        - { label: Meditate }
+        - { label: Meditate }
+        - { label: Meditate }
+        - { label: Meditate, note: at your best }
+      reading:
+        - { label: "Read %{value}", unit: " page" }
+        - { label: Read }
+        - { label: Read }
+        - { label: Read }
+        - { label: Read }
+        - { label: Read }
+        - { label: Read }
+        - { label: Read, note: deep focus }
+      planning:
+        - { label: "Write down %{value} for today", unit: " task" }
+        - { label: Check today's schedule in your notes }
+        - { label: "Write down %{value} for today", unit: " tasks" }
+        - { label: Set simple priorities }
+        - { label: Set times for your main tasks }
+        - { label: Outline your whole day }
+        - { label: Plan a detailed time schedule }
+        - { label: "Finish your day's schedule (%{value})" }
+  sellers:
+    show:
+      title: "Seller information"
+      name: "Seller"
+      address: "Address"
+      phone: "Phone"
+      email: "Email"
+      price: "Price"
+      price_value: "¥%{monthly} per month / ¥%{yearly} per year"
+      payment: "Payment"
+      payment_value: "Google Play"
+      cancel: "How to cancel"
+      cancel_value: "You can cancel anytime from your Google Play subscriptions."
+  inquiries:
+    new:
+      title: "Contact us"
+      lead: "Send us your questions or feedback. We'll reply by email."
+      body: "Message"
+      send: "Send"
+    create:
+      sent: "Sent. Thank you."
+      failed: "We couldn't send it. Please email %{email}."
+  inquiry_mailer:
+    inquiry:
+      subject: "[Ohalog] Inquiry"
+  password_resets:
+    invalid: "This link can't be used. Please request a new one."
+    new:
+      title: "Forgot your password?"
+      lead: "We'll send reset instructions to your registered email."
+      send: "Send instructions"
+    create:
+      sent: "If that address is registered, we've sent an email. Please check your spam folder too."
+    edit:
+      title: "Change password"
+      password: "New password"
+      submit: "Change password"
+    update:
+      changed: "Your password has been changed. Please log in."
+  password_mailer:
+    reset:
+      subject: "[Ohalog] Reset your password"
+      body: "Use the link below within 15 minutes to set a new password. If you didn't ask for this, you can ignore this email."
+  premium_offer:
+    body_no_ads: "With Premium you can add more habits."
+    title: "You've made your first habit"
+    body: "With Premium you can add more habits, with no ads."
+    later: "Later"
+  review_prompt:
+    body: "3 days in a row! If you like Ohalog, a rating on Google Play would really help."
+    rate: "Rate the app"
+    later: "Later"

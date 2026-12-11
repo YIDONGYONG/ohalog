@@ -1,0 +1,24 @@
+<%# 目標設定の入口: 人気の6つ。どれも小さな段階から始める。ほかは下の「＋」から %>
+<div class="page">
+  <%= render "shared/hero", title: t(".title"), compact: true %>
+  <main class="page-body page-body-tight max-w-md space-y-3">
+    <p class="px-1 text-sm text-ink-muted"><%= t(".lead") %></p>
+    <%# 無料の上限まで使った人にだけ、プレミアムを案内する %>
+    <% if current_user.custom_routines_full? && !current_user.premium? %>
+      <%= link_to premium_path, class: "card menu-row !py-4" do %>
+        <span class="flex-1 text-sm font-bold text-ink"><%= t("premiums.upsell", count: CustomRoutine::MAX_PER_USER) %></span>
+        <span class="text-ink-muted" aria-hidden="true">›</span>
+      <% end %>
+    <% end %>
+    <% added = current_user.custom_routines.where(preset_key: CustomRoutine::STAGED_PRESETS.keys).index_by(&:preset_key) %>
+    <h2 class="px-1 text-lg font-bold text-ink"><%= t(".popular") %></h2>
+    <% CustomRoutine::FEATURED_LIBRARY_KEYS.each do |key| %>
+      <%= render "goals/card", key: key, routine: added[key], note: t("goals.library.goal", step: t("custom_routines.preset_steps.#{key}").last) %>
+    <% end %>
+
+    <%# ほかの習慣を選ぶ・自分で作るときの「＋」。最後のカードのすぐ下に置く %>
+    <%= link_to new_custom_routine_path, class: "add-round mx-auto !mt-5 grid size-14 place-items-center rounded-full bg-brand text-white no-underline shadow-[0_8px_20px_rgb(31_61_49/0.30)] transition active:scale-95", aria: { label: t("custom_routines.add_label") } do %>
+      <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    <% end %>
+  </main>
+</div>

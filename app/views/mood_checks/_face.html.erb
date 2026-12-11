@@ -1,0 +1,30 @@
+<%# しずく形の顔（自作SVG）。locals: feeling %>
+<% color = { "very_bad" => "#9086be", "bad" => "#8ba6dc", "okay" => "#84c5c9", "good" => "#efb598", "great" => "#f4d274" }.fetch(feeling) %>
+<svg viewBox="0 0 80 96" class="block h-auto w-full" aria-hidden="true">
+  <defs>
+    <radialGradient id="mood-shine-<%= feeling %>" cx="0.34" cy="0.42" r="0.34">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <% drop = "M38 2.500Q40 .500 42 2.500L57 19C70 28 78 42 78 56.500C78 77.500 61 94.500 40 94.500S2 77.500 2 56.500C2 42 10 28 23 19Z" %>
+  <path d="<%= drop %>" fill="<%= color %>"/>
+  <path d="<%= drop %>" fill="url(#mood-shine-<%= feeling %>)"/>
+  <g fill="none" stroke="#2b3150" stroke-width="3.600" stroke-linecap="round">
+    <% case feeling %>
+    <% when "very_bad" %>
+      <path d="M20 55q6 6 12 0M48 55q6 6 12 0M33 74q7-5 14 0"/>
+    <% when "bad" %>
+      <path d="M26 73q5-6 11-2c3 3 6 5 9 2s5-2 8 0"/>
+    <% when "okay" %>
+      <path d="M32 72h16"/>
+    <% when "good" %>
+      <path d="M30 69q10 10 20 0"/>
+    <% else %>
+      <path d="M19 56q6-8 12 0M49 56q6-8 12 0"/>
+      <path d="M26 66h28a14 13 0 0 1-28 0z" fill="#2b3150" stroke-width="2" stroke-linejoin="round"/>
+    <% end %>
+  </g>
+  <% if %w[bad okay good].include?(feeling) %>
+    <g fill="#2b3150"><circle cx="26" cy="55" r="4.200"/><circle cx="54" cy="55" r="4.200"/></g>
+  <% end %>
+</svg>

@@ -2,6 +2,7 @@
 <% if flash.any? %>
   <div class="toast-stack" role="status">
     <% flash.each do |type, message| %>
+      <% next if type.start_with?("fresh_") %><%# 画面の演出用の値は、お知らせとして出さない %>
       <div class="toast <%= flash_class(type) %>" data-controller="flash"><%= message %></div>
     <% end %>
   </div>

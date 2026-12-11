@@ -3,7 +3,7 @@
 <%= form_with(model: vision, class: "card space-y-4", html: { novalidate: true }) do |form| %>
   <% if vision.errors.any? %>
     <div class="field-error space-y-1">
-      <p><%= vision.errors.count %>件のエラーがあるため保存できません</p>
+      <p><%= t("custom_routines.form.errors", count: vision.errors.count) %></p>
       <ul class="list-inside list-disc text-xs">
         <% vision.errors.each do |error| %>
           <li><%= error.full_message %></li>
@@ -12,24 +12,37 @@
     </div>
   <% end %>
 
+  <%# SMART: 目標を「できること」に変えるための5つの問い。必須はこれまでどおり S と T だけ %>
+  <p class="text-xs leading-relaxed text-ink-muted"><%= t("visions.smart.intro") %></p>
+
   <div>
-    <%= form.label :title, "タイトル", class: "field-label" %>
-    <%= form.text_field :title, placeholder: "タイトルを入力", class: "field-input" %>
+    <%= render "visions/smart_label", letter: "S" %>
+    <%= form.label :title, Vision.human_attribute_name(:title), class: "field-label" %>
+    <%= form.text_field :title, placeholder: t("ui.visions.title_placeholder"), class: "field-input" %>
   </div>
 
   <div>
-    <%= form.label :content, "詳細", class: "field-label" %>
-    <%= form.text_area :content, rows: 4, placeholder: "このビジョンについて詳しく書いてみましょう...", class: "field-input resize-none" %>
+    <%= form.label :content, Vision.human_attribute_name(:content), class: "field-label" %>
+    <%= form.text_area :content, rows: 4, placeholder: t("ui.visions.content_placeholder"), class: "field-input resize-none" %>
   </div>
 
+  <% { measure: "M", first_step: "A", reason: "R" }.each do |field, letter| %>
+    <div>
+      <%= render "visions/smart_label", letter: letter %>
+      <%= form.label field, class: "field-label" do %><%= Vision.human_attribute_name(field) %><span class="ml-1 text-[11px] font-normal text-ink-muted"><%= t("visions.smart.optional") %></span><% end %>
+      <%= form.text_field field, placeholder: t("visions.smart.placeholders.#{field}"), maxlength: Vision::SMART_MAX, class: "field-input" %>
+    </div>
+  <% end %>
+
   <div>
-    <%= form.label :target_date, "達成予定日", class: "field-label" %>
+    <%= render "visions/smart_label", letter: "T" %>
+    <%= form.label :target_date, Vision.human_attribute_name(:target_date), class: "field-label" %>
     <%# required は :invalid（未選択）の判定に使い、案内文の表示切り替えだけに効かせる（送信は novalidate でサーバー側が検証） %>
     <div class="relative">
       <%= form.date_field :target_date, required: true, class: "field-input field-date peer" %>
-      <span class="field-date-hint peer-valid:hidden" aria-hidden="true">達成日を決めてください</span>
+      <span class="field-date-hint peer-valid:hidden" aria-hidden="true"><%= t("ui.visions.date_hint") %></span>
     </div>
   </div>
 
-  <%= form.submit "保存する", class: "btn btn-primary w-full" %>
+  <%= form.submit t("custom_routines.form.save"), class: "btn btn-primary w-full" %>
 <% end %>

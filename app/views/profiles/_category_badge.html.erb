@@ -1,0 +1,26 @@
+<%# カテゴリ1つ分: 最新のバッジと次までの進み具合。開くと全部のバッジが見える。locals: progress %>
+<li class="tone-<%= progress.category %>">
+  <details class="group">
+    <summary class="flex cursor-pointer list-none items-center gap-3 py-2">
+      <%= render "profiles/count_medal", number: progress.latest || CategoryBadge::MILESTONES.first, earned: progress.latest.present?, size: "size-14" %>
+      <span class="min-w-0 flex-1">
+        <span class="flex items-baseline justify-between gap-2">
+          <strong class="text-sm text-ink"><%= progress.label %></strong>
+          <span class="text-xs text-ink-muted"><%= t("category_badges.count", count: progress.count) %></span>
+        </span>
+        <span class="meter mt-1 block" aria-hidden="true"><i style="width: <%= progress.percent %>%"></i></span>
+        <span class="mt-1 block text-[11px] text-ink-muted">
+          <%= progress.next_milestone ? t("category_badges.next", count: progress.next_milestone - progress.count, milestone: progress.next_milestone) : t("category_badges.complete") %>
+        </span>
+      </span>
+      <span class="text-ink-muted transition group-open:rotate-90" aria-hidden="true">›</span>
+    </summary>
+    <ul class="grid grid-cols-5 gap-2 py-2">
+      <% CategoryBadge::MILESTONES.each do |milestone| %>
+        <li class="flex justify-center">
+          <%= render "profiles/count_medal", number: milestone, earned: progress.earned?(milestone), size: "size-12" %>
+        </li>
+      <% end %>
+    </ul>
+  </details>
+</li>

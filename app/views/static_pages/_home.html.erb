@@ -1,104 +1,86 @@
-<%# ホーム（今日）: 挨拶 → いちばん大事な目標 → 今日の一歩 → 積み上げた朝 → また始める → 希望の根拠 → 明日の私へ %>
+<%# ホーム: 挨拶 → 今日の習慣（自分で選んだもの） → 基本のルーティン → カレンダー → 今日の気分 → また始める → 明日の私へ %>
 <% home = @home %>
 <div class="page">
-  <%= render "shared/hero",
-             title: safe_join(home.greeting, tag.br),
-             lead: "#{home.clock_text}・#{current_user_name} さん" %>
+  <%= render "static_pages/top_vision" %>
 
-  <main class="page-body max-w-md space-y-4">
+  <main class="mx-auto mt-4 max-w-md space-y-4 px-4">
 
-    <%# いちばん大事な目標（最優先に選んだもの。なければ達成予定日が近いもの）を、最初に見せる %>
-    <%= render "static_pages/top_vision", home: home %>
+    <% if home.habits.any? %>
+      <%= render "static_pages/habits", home: home %>
+    <% elsif !home.started? %>
+      <%= render "static_pages/welcome" %>
+    <% end %>
 
-    <%# 今日の一歩（ヒーローカード） %>
+    <%# 基本の4つのルーティン。始めている人にだけ、自分で選んだ習慣の下に出す %>
+    <% if home.started? %>
     <section class="card rise overflow-hidden p-0 md:p-0">
-      <%= render "shared/sunrise" %>
       <div class="space-y-4 p-6">
-        <% if !home.started? %>
-          <p class="eyebrow">はじめの一歩</p>
-          <p class="text-xl leading-relaxed font-bold text-ink">まずは、ごく小さな目標から。</p>
-          <%= button_to "レベル1からスタート", routines_path, method: :post, class: "btn btn-primary btn-lg", form: { class: "contents" } %>
-        <% elsif home.all_done_today? %>
-          <p class="eyebrow">今日の一歩</p>
-          <p class="text-xl leading-relaxed font-bold text-ink">今日の一歩、できました。</p>
-          <p class="text-sm leading-relaxed text-ink-muted">
-            <%= home.done_labels.any? ? "#{home.done_labels.to_sentence(words_connector: '、', two_words_connector: '、', last_word_connector: '、')}の芽が、ひとつ育ちました。" : "今日はゆっくり休みましょう。それも大切な一日です。" %>
-          </p>
+        <% if home.all_done_today? %>
+          <p class="eyebrow"><%= t("ui.today.title") %></p>
+          <p class="text-xl leading-relaxed font-bold text-ink"><%= t("ui.today.done") %></p>
+          <% if home.done_labels.empty? %>
+            <p class="text-sm leading-relaxed text-ink-muted"><%= t("ui.today.rest") %></p>
+          <% end %>
         <% else %>
           <% routine = home.step_routine %>
           <div class="tone-<%= routine.category %> space-y-1">
-            <p class="eyebrow">今日の一歩 ・ <%= routine.category_label %></p>
+            <p class="eyebrow"><%= t("ui.today.title") %><%= t("ui.separator") %><%= routine.category_label %></p>
             <p class="text-xl leading-relaxed font-bold text-ink"><%= home.step_goal(routine) %></p>
-            <p class="text-sm leading-relaxed text-ink-muted">少しだけでも大丈夫。できた分が、立派な一歩です。</p>
+            <p class="text-sm leading-relaxed text-ink-muted"><%= t("ui.today.encourage") %></p>
           </div>
-          <%= link_to "今日の一歩を始める", routines_path(anchor: dom_id(routine)), class: "btn btn-primary btn-lg" %>
+          <%= render "static_pages/goal_button", routine: routine, label: home.step_goal(routine), note: nil %>
+        <% end %>
 
-          <div class="space-y-2 pt-1">
-            <p class="text-sm text-ink-muted">今日の調子はどうですか？</p>
-            <div class="seg">
-              <% HomePresenter::MOODS.each do |key, label| %>
-                <%= link_to label, root_path(mood: key), class: ["seg-item", ("seg-item-active" if home.mood == key)],
-                            aria: { current: (home.mood == key ? "true" : nil) } %>
-              <% end %>
-            </div>
-            <p class="text-sm leading-relaxed text-ink-muted"><%= home.mood_hint %></p>
-          </div>
+        <%# 瞑想は、休んだ日もできた日も、ここに残す %>
+        <% if (meditation = home.extra_meditation) %>
+          <%= render "static_pages/goal_button", routine: meditation, label: home.step_goal(meditation), note: home.today_note(meditation) %>
+        <% end %>
+
+        <%# 自分で追加した習慣は、瞑想の下に同じ形で並べる（上で大きく出している1つは除く） %>
+        <% (home.todays_habits - [ home.focus_habit(flash[:fresh_custom_routine_id]) ]).each do |habit| %>
+          <%= render "static_pages/habit_button", habit: habit %>
         <% end %>
       </div>
     </section>
+    <% end %>
 
-    <%# 先週の振り返り（レベルアップ・休み券・一段階軽くする提案）。ある時だけ表示 %>
-    <%= render "weekly_reviews/notice", review: home.review, user: current_user if home.review %>
+    <%# 今日できた日は、記録を画像にして共有できる %>
+    <% share_card = ShareCard.new(stats: @stats, total_days: current_user.practiced_dates.size) %>
+    <%= render "static_pages/share_card", card: share_card if share_card.available? %>
+    <%= render "static_pages/premium_prompt" if share_card.week_streak? && !current_user.premium? %>
+    <%= render "static_pages/review_prompt" if @ask_review %>
 
-    <%# 積み上げた朝 %>
-    <section class="card space-y-4">
-      <div>
-        <p class="text-sm text-ink-muted">これまでに迎えた朝</p>
-        <p class="leading-tight text-sage-deep"><span class="text-6xl font-bold"><%= home.total_mornings %></span><span class="ml-1 text-2xl font-medium">回</span></p>
-      </div>
-      <div class="garden" role="list" aria-label="2週間の朝">
-        <% home.garden.each do |cell| %>
-          <%= render "static_pages/cell", cell: cell %>
-        <% end %>
-      </div>
-      <div class="space-y-1 text-sm text-ink-muted">
-        <p class="flex gap-4 text-xs">
-          <span><i class="legend-dot"></i> 迎えた朝</span>
-          <span><i class="legend-dot !bg-beige"></i> 休んだ日</span>
-        </p>
-        <p class="text-xs leading-relaxed">今週、すべてできた日 <b class="text-sage-deep"><%= home.week_clear_days %></b>/<%= home.promote_days %>日。<% if home.last_week_cleared? %>先週はクリアでした。今週も<%= home.promote_days %>日できると、次のレベルに進みます。<% else %>1週間に<%= home.promote_days %>日できる週が<%= home.promote_weeks %>週続くと、次のレベルに進みます。<% end %></p>
-        <p class="leading-relaxed">休んだ日も、芽は枯れません。</p>
-      </div>
-    </section>
+    <%# できた日のカレンダー。「今日の一歩」のすぐ下 %>
+    <%= render "static_pages/calendar", stats: @stats, month: @month %>
+
+    <%# 今日の気分（今日まだ選んでいないときだけ） %>
+    <%= render "mood_checks/card" unless current_user.mood_checks.exists?(checked_on: Date.current) %>
+
+    <%# 今日のひとこと（AIコーチ）。始めている人にだけ、後から読み込んで表示する（読み込み中は小さな枠） %>
+    <% if home.started? && !current_user.guest? %>
+      <%= turbo_frame_tag "coach", src: coach_path, loading: :lazy do %>
+        <section class="card" aria-busy="true"><p class="eyebrow"><%= t("coach.title") %></p><p class="text-sm text-ink-muted"><%= t("coach.loading") %></p></section>
+      <% end %>
+    <% end %>
+
+    <%# 先週の振り返り（休み券・一段階軽くする提案）。ある時だけ表示。レベルアップのお知らせは出さない %>
+    <%= render "weekly_reviews/notice", review: home.review, user: current_user if home.review && !home.review.promoted? %>
 
     <%# また始める（数日あいたときだけ表示） %>
     <% if home.returning? %>
       <section class="card card-amber rise space-y-1">
-        <h2 class="text-lg font-bold text-ink">数日、休みましたね。大丈夫です。</h2>
-        <p class="leading-relaxed text-ink-muted">今日、また開いたこと。それがもう、はじまりです。</p>
+        <h2 class="text-lg font-bold text-ink"><%= t("ui.returning.title") %></h2>
+        <p class="leading-relaxed text-ink-muted"><%= t("ui.returning.body") %></p>
       </section>
     <% end %>
-
-    <%# 希望の根拠 %>
-    <section class="card card-yellow space-y-3">
-      <p class="eyebrow !text-ink-muted">小さな証拠</p>
-      <h2 class="text-xl leading-relaxed font-bold text-ink"><%= home.hope_title %></h2>
-      <% if home.week_up? %>
-        <div class="space-y-2 text-xs text-ink-muted">
-          <div class="flex items-center gap-2"><span class="w-12">先週</span><div class="bar"><i class="bg-beige-deep" style="width: <%= home.last_week * 100 / 7 %>%"></i></div><span class="w-8 text-right"><%= home.last_week %>回</span></div>
-          <div class="flex items-center gap-2 font-medium text-sage-deep"><span class="w-12">今週</span><div class="bar"><i class="bg-sage" style="width: <%= home.this_week * 100 / 7 %>%"></i></div><span class="w-8 text-right"><%= home.this_week %>回</span></div>
-        </div>
-      <% end %>
-      <p class="text-sm leading-relaxed text-ink-muted"><%= home.hope_body %></p>
-    </section>
 
     <%# 明日の私へ（夕方以降だけ表示） %>
     <% if home.tomorrow_card? %>
       <section class="card card-lavender rise space-y-2">
-        <p class="eyebrow !text-lavender-deep">明日の私へ</p>
-        <h2 class="text-xl leading-relaxed font-bold text-ink">明日の最初の一歩</h2>
-        <p class="rounded-2xl bg-white/70 px-4 py-3 text-ink-body"><%= home.tomorrow_goal %></p>
-        <p class="text-sm text-ink-muted">明日の朝、少しだけ会いましょう。</p>
+        <p class="eyebrow !text-lavender-deep"><%= t("ui.tomorrow.eyebrow") %></p>
+        <h2 class="text-xl leading-relaxed font-bold text-ink"><%= t("ui.tomorrow.title") %></h2>
+        <p class="rounded-2xl bg-card/70 px-4 py-3 text-ink-body"><%= home.tomorrow_goal %></p>
+        <p class="text-sm text-ink-muted"><%= t("ui.tomorrow.body") %></p>
       </section>
     <% end %>
   </main>

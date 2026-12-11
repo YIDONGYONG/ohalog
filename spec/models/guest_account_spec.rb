@@ -56,5 +56,17 @@ RSpec.describe GuestAccount do
       end
       expect(RoutineLog.count).to eq(new_guest.routine_logs.count)
     end
+
+    it "自分のルーティン・コーチの一言・通知の宛先があるゲストも掃除できる" do
+      guest = described_class.create!
+      routine = guest.custom_routines.create!(name: "水を飲む", icon: "water")
+      routine.check!
+      guest.coach_messages.create!(for_date: Date.current, body: "おはようございます", source: "fallback")
+      guest.push_subscriptions.create!(endpoint: "https://push.example/g", p256dh: "k", auth: "a")
+      guest.update_columns(created_at: 2.days.ago)
+
+      expect { described_class.cleanup! }.to change(User, :count).by(-1)
+      expect([ CustomRoutine.count, CustomRoutineCheck.count, CoachMessage.count, PushSubscription.count ]).to all(eq(0))
+    end
   end
 end

@@ -1,0 +1,23 @@
+<%# はじめての方へ: ルーティンをまだ始めていない人にだけ見せる、3つの約束。新しい記録は持たず「まだ始めていない」で判定する %>
+<section class="card rise space-y-4" aria-labelledby="welcome-title">
+  <div class="space-y-1">
+    <p class="eyebrow"><%= t("welcome.eyebrow") %></p>
+    <h2 id="welcome-title" class="text-xl leading-relaxed font-bold text-ink"><%= t("welcome.title") %></h2>
+  </div>
+  <%# 読むより先に、ひとつ始められるようにする %>
+  <div class="flex flex-col gap-3 rounded-2xl bg-sage-tint p-4">
+    <p class="text-sm font-bold text-ink"><%= t("welcome.quick_title") %></p>
+    <% TinyGoal.quick_starts.each do |quick| %>
+      <%= button_to quick[:step], tiny_goal_path, params: { tiny_goal: quick }, class: "btn btn-primary w-full", form: { class: "contents" } %>
+    <% end %>
+  </div>
+
+  <ol class="space-y-3">
+    <% t("welcome.steps").each_with_index do |step, i| %>
+      <li class="flex items-start gap-3">
+        <span class="grid size-8 flex-none place-items-center rounded-full bg-sage-tint text-sm font-bold text-sage-deep" aria-hidden="true"><%= i + 1 %></span>
+        <p class="text-sm leading-relaxed text-ink-body"><strong class="block text-base text-ink"><%= step[:title] %></strong><%= step[:body] %></p>
+      </li>
+    <% end %>
+  </ol>
+</section>

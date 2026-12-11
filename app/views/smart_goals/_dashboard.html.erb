@@ -1,0 +1,72 @@
+<%# 要約・グラフ・すばやい入力。Turbo Frame なので、入力するとここだけが差し替わる。locals: goal, log(失敗した入力。任意) %>
+<%= turbo_frame_tag dom_id(goal, :dashboard), class: "block space-y-4" do %>
+  <% pace = goal.pace %>
+
+  <section class="card space-y-3">
+    <p class="inline-block rounded-full px-3 py-1 text-xs font-bold <%= pace_tone(pace.status) %>" role="status"><%= t("smart_goals.status.#{pace.status}") %></p>
+    <p class="text-ink">
+      <strong class="text-3xl font-extrabold"><%= pace_number(pace.current_value) %></strong>
+      <span class="text-sm text-ink-muted">/ <%= pace_amount(pace.target_value, goal.unit) %></span>
+    </p>
+    <div class="h-2 overflow-hidden rounded-full bg-ring-track" aria-hidden="true">
+      <div class="h-full rounded-full bg-brand" style="width: <%= pace.progress_percent.clamp(0, 100) %>%"></div>
+    </div>
+    <dl class="grid grid-cols-3 gap-2 text-center">
+      <div class="rounded-2xl bg-surface-muted px-1 py-2">
+        <dt class="text-[11px] text-ink-muted"><%= t("smart_goals.summary.percent") %></dt>
+        <dd class="text-sm font-extrabold text-ink"><%= pace.progress_percent %>%</dd>
+      </div>
+      <div class="rounded-2xl px-1 py-2 <%= pace_tone(pace.status) %>">
+        <dt class="text-[11px]"><%= t("smart_goals.summary.difference") %></dt>
+        <dd class="text-sm font-extrabold"><%= pace_signed_difference(pace) %></dd>
+      </div>
+      <div class="rounded-2xl bg-surface-muted px-1 py-2">
+        <dt class="text-[11px] text-ink-muted"><%= t("smart_goals.summary.daily") %></dt>
+        <dd class="text-sm font-extrabold text-ink"><%= pace.required_daily ? pace_amount(pace.required_daily.ceil(2), goal.unit) : "—" %></dd>
+      </div>
+    </dl>
+    <p class="text-sm leading-relaxed text-ink-body"><%= pace_message(pace) %></p>
+  </section>
+
+  <section class="card"><%= render "smart_goals/chart", pace: pace %></section>
+
+  <% unless pace.upcoming? %>
+    <section class="card space-y-3">
+      <h2 class="eyebrow"><%= t("smart_goals.input.title") %></h2>
+      <% if local_assigns[:log]&.errors&.any? %>
+        <p class="field-error" role="alert"><%= log.errors.full_messages.to_sentence %></p>
+      <% end %>
+      <%= form_with url: smart_goal_progress_logs_path(goal), class: "space-y-3" do |form| %>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <%= form.label :value, t("smart_goals.input.value", unit: goal.unit), class: "field-label" %>
+            <%= form.number_field :value, step: "any", required: true, inputmode: "decimal", class: "field-input" %>
+          </div>
+          <div>
+            <%= form.label :recorded_at, t("smart_goals.input.date"), class: "field-label" %>
+            <%= form.date_field :recorded_at, value: Date.current, min: goal.start_date, max: Date.current, class: "field-input" %>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <%= form.button t("smart_goals.input.add"), name: "mode", value: "add", class: "btn btn-primary" %>
+          <%= form.button t("smart_goals.input.set"), name: "mode", value: "set", class: "btn btn-secondary" %>
+        </div>
+        <p class="text-xs text-ink-muted"><%= t("smart_goals.input.note") %></p>
+      <% end %>
+    </section>
+  <% end %>
+
+  <% if pace.logs.any? %>
+    <section class="card !py-2">
+      <ul class="divide-y divide-line">
+        <% pace.logs.reverse.first(7).each do |entry| %>
+          <li class="flex items-center justify-between gap-2 text-sm">
+            <span class="text-ink-muted"><%= l(entry.recorded_at, format: :month_day) %></span>
+            <span class="ml-auto font-bold text-ink"><%= pace_amount(entry.value, goal.unit) %></span>
+            <%= button_to t("smart_goals.input.delete"), smart_goal_progress_log_path(goal, entry), method: :delete, class: "min-h-11 cursor-pointer border-0 bg-transparent px-2 text-xs text-ink-muted" %>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+<% end %>

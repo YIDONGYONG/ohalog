@@ -1,0 +1,8 @@
+<div class="page">
+  <%= render "shared/hero", title: t("habit_plans.edit_title"), compact: true %>
+  <main class="page-body page-body-tight max-w-md space-y-4">
+    <%# 直すときは、確認画面から始める %>
+    <%= render "form", form_object: @form, url: habit_plan_path(@plan), method: :patch, start: HabitPlansHelper::SUMMARY_ROWS.last.last + 1 %>
+    <p class="text-center text-sm"><%= link_to t("habit_plans.cancel"), habit_plan_path(@plan), class: "topnav-link" %></p>
+  </main>
+</div>

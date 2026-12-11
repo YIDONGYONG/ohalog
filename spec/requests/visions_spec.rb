@@ -6,10 +6,10 @@ RSpec.describe "Visions", type: :request do
 
   before { post login_path, params: { email: user.email, password: "password1" } }
 
-  it "shows the cover image on index" do
+  it "shows the goals header and the new-goal button on index" do
     get visions_path
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include('class="cover"').and include("<svg")
+    expect(response.body).to include("今日の一歩から").and include("新しい目標を作る")
   end
 
   it "still supports deleting" do
@@ -131,12 +131,42 @@ RSpec.describe "Visions", type: :request do
       expect(theirs.reload).not_to be_achieved
     end
 
-    it "shows the top priority vision first on the home page" do
-      other_vision = user.visions.create!(title: "Priority goal", content: "x", target_date: 2.years.from_now.to_date)
-      other_vision.toggle_top_priority!
+    it "shows the goal setting button first on the home page" do
       get root_path
-      expect(response.body).to include("Priority goal")
-      expect(response.body.index("top_vision")).to be < response.body.index("はじめの一歩")
+      expect(response.body.index("目標設定する")).to be < response.body.index("はじめての方へ")
     end
+  end
+end
+
+RSpec.describe "目標の SMART 項目", type: :request do
+  let!(:user) { User.create!(email: "smart@example.com", password: "password1", first_name: "a", last_name: "b") }
+
+  before { post login_path, params: { email: user.email, password: "password1" } }
+
+  def create_vision(extra = {})
+    post visions_path, params: { vision: { title: "走る体力をつける", content: "朝に走る", target_date: Date.current + 90 }.merge(extra) }
+  end
+
+  it "作成画面に5つの問いを出す" do
+    get new_vision_path
+    %w[Specific Measurable Achievable Relevant Time-bound].each { |word| expect(response.body).to include(word) }
+  end
+
+  it "目安・最初の一歩・理由を保存して、一覧に出す" do
+    create_vision(measure: "週3回30分", first_step: "靴をはく", reason: "体力のため")
+    expect(user.visions.last).to have_attributes(measure: "週3回30分", first_step: "靴をはく", reason: "体力のため")
+    get visions_path
+    expect(response.body).to include("週3回30分", "靴をはく", "体力のため")
+  end
+
+  it "書かなくても作れて、空の項目の見出しは出さない" do
+    expect { create_vision }.to change(user.visions, :count).by(1)
+    get visions_path
+    expect(response.body).not_to include("達成の目安")
+  end
+
+  it "長すぎる入力は保存しない" do
+    expect { create_vision(measure: "あ" * (Vision::SMART_MAX + 1)) }.not_to change(user.visions, :count)
+    expect(response.body).to include("達成の目安")
   end
 end

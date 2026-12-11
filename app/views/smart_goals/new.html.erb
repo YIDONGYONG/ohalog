@@ -1,0 +1,7 @@
+<div class="page">
+  <%= render "shared/hero", title: t("smart_goals.new") %>
+  <main class="page-body max-w-md space-y-4">
+    <%= render "form", goal: @goal %>
+    <%= link_to t("smart_goals.back"), smart_goals_path, class: "btn btn-secondary block" %>
+  </main>
+</div>

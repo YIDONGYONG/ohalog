@@ -21,3 +21,39 @@ application.register("timer-clear", TimerClearController)
 
 import MenuController from "./menu_controller"
 application.register("menu", MenuController)
+
+import WaterAlarmController from "./water_alarm_controller"
+application.register("water-alarm", WaterAlarmController)
+
+import AlarmPermissionController from "./alarm_permission_controller"
+application.register("alarm-permission", AlarmPermissionController)
+
+import PushController from "./push_controller"
+application.register("push", PushController)
+
+import ShareController from "./share_controller"
+application.register("share", ShareController)
+
+import ScrollRevealController from "./scroll_reveal_controller"
+application.register("scroll-reveal", ScrollRevealController)
+
+import TinyGoalController from "./tiny_goal_controller"
+application.register("tiny-goal", TinyGoalController)
+
+import SuccessController from "./success_controller"
+application.register("success", SuccessController)
+
+import HabitWizardController from "./habit_wizard_controller"
+application.register("habit-wizard", HabitWizardController)
+
+import CenterSelectedController from "./center_selected_controller"
+application.register("center-selected", CenterSelectedController)
+
+import ShareCardController from "./share_card_controller"
+application.register("share-card", ShareCardController)
+
+import PremiumController from "./premium_controller"
+application.register("premium", PremiumController)
+
+import PasswordController from "./password_controller"
+application.register("password", PasswordController)

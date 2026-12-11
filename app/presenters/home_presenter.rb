@@ -4,25 +4,15 @@ class HomePresenter
   GARDEN_DAYS = 14        # 庭に表示する日数（7列 × 2週間。表示するだけで、昇格の条件とは関係ない）
   RETURN_AFTER_DAYS = 2   # この日数以上あいたら「また始める」カードを出す
   EVENING_FROM_HOUR = 18  # 「明日の私へ」を出し始める時刻
-  MOODS = { "light" => "軽め", "normal" => "普通", "strong" => "元気" }.freeze
-  MOOD_HINTS = {
-    "light" => "軽い日は、いつもより小さな一歩でも十分です。",
-    "normal" => "いつも通り、これだけやってみましょう。",
-    "strong" => "力が出る日は、少しだけ先の一歩もどうぞ。"
-  }.freeze
 
   Cell = Struct.new(:date, :state, :stage, keyword_init: true) # state: :grown / :rest / :today / :empty
 
-  attr_reader :mood
-
-  def initialize(user, mood: nil, now: Time.current)
+  def initialize(user, now: Time.current)
     @user = user
     @now = now
-    @mood = MOODS.key?(mood.to_s) ? mood.to_s : "normal"
   end
 
   def today = @now.to_date
-  def mood_hint = MOOD_HINTS[mood]
 
   # ---- 時間帯 ----
   def evening? = @now.hour >= EVENING_FROM_HOUR
@@ -30,9 +20,9 @@ class HomePresenter
 
   def greeting
     case @now.hour
-    when 5..10 then [ "おはようございます。", "今日は、ひとつだけやってみましょう。" ]
-    when 11..17 then [ "こんにちは。", "今日の一歩は、まだ間に合います。" ]
-    else [ "おつかれさまでした。", "明日の朝を、そっと準備しましょう。" ]
+    when 5..10 then I18n.t("presenter.greeting.morning")
+    when 11..17 then I18n.t("presenter.greeting.day")
+    else I18n.t("presenter.greeting.evening")
     end
   end
 
@@ -54,18 +44,31 @@ class HomePresenter
   def started? = routines.any?
   def pending_routines = routines.reject(&:recorded_today?)
   def step_routine = pending_routines.first
+  # 今日の一歩の下に並べる瞑想。休んだ日もできた日も出す（瞑想そのものが今日の一歩のときだけ出さない）
+  def extra_meditation
+    meditation = routines.find(&:meditation?)
+    meditation unless meditation == step_routine
+  end
+
+  # ---- 自分で選んだ習慣（ホームの主役） ----
+  def habits = @habits ||= @user.custom_routines.in_order.includes(:habit_plan, :levels).to_a
+  def todays_habits = @todays_habits ||= habits.select { |habit| habit.active_on?(today) }
+
+  # 大きく見せる1つ。いま「できた」にしたもの（結果を見せる）、なければ今日まだの最初のもの。全部できていれば nil
+  def focus_habit(just_done_id = nil)
+    todays_habits.find { |habit| habit.id == just_done_id } || todays_habits.find { |habit| !habit.checked_on?(today) }
+  end
+
+  # 今日もう記録したルーティンに添える状態。まだなら nil
+  def today_note(routine)
+    return unless routine.recorded_today?
+
+    achieved_today_ids.include?(routine.id) ? I18n.t("home.done") : I18n.t("routines.rested_today")
+  end
   def all_done_today? = started? && pending_routines.empty?
 
-  # 気分に応じて目標のレベルを上下させる（軽め=ひとつ下 / 元気=ひとつ上）
   def step_goal(routine = step_routine)
-    return unless routine
-
-    level = case mood
-    when "light" then [ routine.current_level - 1, 1 ].max
-    when "strong" then [ routine.current_level + 1, Routine::MAX_LEVEL ].min
-    else routine.current_level
-    end
-    routine.goal(level)
+    routine&.goal(routine.current_level)
   end
 
   # 完了済みなら、今日達成したルーティン名（なければ nil）
@@ -130,19 +133,19 @@ class HomePresenter
   def week_up? = this_week > last_week
 
   def hope_title
-    if week_up? then "先週より、朝を#{this_week - last_week}回多く迎えました。"
-    elsif total_mornings.positive? then "これまでに、朝を#{total_mornings}回迎えました。"
-    else "ここが最初の一歩です。"
+    if week_up? then I18n.t("presenter.hope.more", number: this_week - last_week)
+    elsif total_mornings.positive? then I18n.t("presenter.hope.total", number: total_mornings)
+    else I18n.t("presenter.hope.first")
     end
   end
 
   def hope_body
     if total_mornings.zero?
-      "うまくいかなかった日の記録は、ここにはありません。今日の小さな一歩から始めましょう。"
+      I18n.t("presenter.hope_body.first")
     elsif returning?
-      "休んだ日があっても、積み上げた#{total_mornings}回の朝は消えません。"
+      I18n.t("presenter.hope_body.returning", number: total_mornings)
     else
-      "小さな一歩が積み重なっている証拠です。今日の一歩も、その上にそっと重ねましょう。"
+      I18n.t("presenter.hope_body.keep")
     end
   end
 

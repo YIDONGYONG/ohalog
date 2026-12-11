@@ -2,17 +2,77 @@ ja:
   activerecord:
     attributes:
       user:
-        first_name: 名
+        first_name: ニックネーム
         last_name: 姓
         email: メールアドレス
         password: パスワード
         password_confirmation: 確認用パスワード
+      habit_plan:
+        behavior: 具体的な行動
+        measure: できたと言える基準
+        minimum_action: 最小の行動
+        daily_minutes: 1日に使える時間
+        reason: 大切な理由
+        place: 場所
+        starts_on: 始める日
+        review_on: 見直す日
+      routine_level:
+        level_number: 段階
+        action_title: やること
+        minimum_action: 最小の行動
+        completion_condition: できたと言える基準
+        target_value: 目標の数
+        estimated_minutes: 目安の時間
+      custom_routine:
+        name: 名前
+        icon: アイコン
+        minutes: 目安の時間
+        weekdays: やる曜日
+        time_of_day: 時間帯
+        deadline_on: 目標期限
+      smart_goal:
+        title: 目標名
+        start_value: 開始値
+        target_value: 目標値
+        unit: 単位
+        start_date: 開始日
+        deadline: 期限
+      progress_log:
+        value: 数値
+        recorded_at: 記録日
       vision:
         title: タイトル
         content: 詳細
         target_date: 達成予定日
+        measure: 達成の目安
+        first_step: 最初の一歩
+        reason: 大切な理由
     errors:
       models:
+        habit_plan:
+          attributes:
+            review_on:
+              before_start: は始める日より後にしてください
+        smart_goal:
+          attributes:
+            target_value:
+              same_as_start: は開始値と違う数にしてください
+            deadline:
+              before_start: は開始日より後にしてください
+              too_far: は開始日から%{count}年以内にしてください
+            base:
+              limit_reached: 数値の目標は%{count}個まで作れます
+        progress_log:
+          attributes:
+            recorded_at:
+              before_start: は開始日以降にしてください
+              in_future: は今日までの日付にしてください
+        custom_routine:
+          attributes:
+            deadline_on:
+              past: は今日より後の日にしてください
+            base:
+              limit_reached: 自分のルーティンは%{count}つまで作れます
         user:
           attributes:
             email:
@@ -24,6 +84,13 @@ ja:
               confirmation: とパスワードの入力が一致しません
   errors:
     messages:
+      under_one_second: は1秒以上にしてください
+      over_target: が目標時間を超えています
+      invalid_time: が不正です
+      mismatch_elapsed: が経過時間と合いません
+      bad_date: は正しい日付で入力してください
+      past_date: は今日以降の日付にしてください
+      too_far: は%{count}年以内の日付にしてください
       blank: を入力してください
       too_long: は%{count}文字以内で入力してください
       not_a_number: は数値で入力してください
@@ -37,10 +104,349 @@ ja:
     label:
       email: メールアドレス
       password: パスワード
+  home_stats:
+    title: 今日までの歩み
+    mornings: 迎えた朝
+    clear_days: 今週のクリア日
+    level: レベル
+    badges: バッジ
+    unit_times: 回
+    unit_days: 日
+  # 達成したときの一言（記録のIDで選ぶので、再表示しても同じ文言になる）
+  activity_log:
+    success_messages:
+      - よくできました
+      - ばっちりです
+      - 今日もひとつ、積み上がりました
+      - すてきな一歩です
+      - やりましたね
+    partial: "%{duration}できました。ここまでで、じゅうぶん立派な一歩です"
+  welcome:
+    quick_title: いますぐ、ひとつ始めてみる
+    eyebrow: はじめての方へ
+    title: 小さく始めて、習慣にするアプリです
+    steps:
+      - title: 習慣をひとつ選ぶ
+        body: 身につけたいことを、ひとつだけ。できそうな段階から始めます。
+      - title: 休んでも大丈夫
+        body: 休んだ日があっても、積み上げた記録は消えません。責めたりしません。
+      - title: できたら、少しだけ増やす
+        body: 次の段階へ進むかどうかは、あなたが決めます。
+  garden:
+    title: 朝の庭
+    next: "あと%{count}回の朝で「%{name}」になります。"
+    last: 大きく育ちました。休んでも、この木は消えません。
+    stages:
+      seed:
+        name: 種
+        body: 最初の朝を迎えたら、芽が出ます。
+      sprout:
+        name: 芽
+        body: 朝を迎えるたびに、少しずつ育ちます。
+      leaf:
+        name: 若葉
+        body: 葉が増えてきました。休んだ日があっても、枯れません。
+      flower:
+        name: 花
+        body: 花が咲きました。積み上げた朝のおかげです。
+      tree:
+        name: 木
+        body: しっかりした木になりました。
+  routines:
+    level_short: "レベル %{level} / %{max}"
+    done_today: Success!
+    rested_today: 今日はお休み
+    check: Start
+  custom_routines:
+    add_label: ルーティンを追加
+    move_up: 1つ上へ
+    move_down: 1つ下へ
+    times_of_day:
+      anytime: いつでも
+      morning: 朝
+      afternoon: 昼
+      evening: 夜
+    presets_note: ごく小さな一歩から始めて、できたら少しずつ次の段階へ。
+    step_label: ステップ %{step} / %{max}
+    ready_note: この段階が%{count}回できました
+    next_step: 次の一歩へ進む
+    back_step: ひとつ前に戻る
+    cups:
+      count: "%{count_cups} / %{target}杯"
+    alarm:
+      setup_title: "アラーム設定"
+      first: "最初のアラーム"
+      hourly: "1時間ごとに%{count}回（%{from}〜%{to}）"
+      once: "1回（%{from}）"
+      start: "はじめる"
+      without: "アラームなしで始める"
+      title: アラーム
+      drink: "水を飲みませんか？（%{count_cups} / %{target}杯）"
+      left: "あと%{left}杯です（%{count_cups} / %{target}杯）"
+    preset_steps:
+      lib_sleep: ["いつもより15分長く寝る", "お風呂のあと、すぐ横になる", "いつもより30分長く寝る", "いつもより1時間長く寝る", "1時間長く寝る（忙しい日は15分）", "毎日7〜8時間寝る"]
+      lib_early_bed: ["寝る時間のアラームを設定する", "アラームが鳴ったら、お風呂に入る", "15分早く寝る", "45分早く寝る", "45分早く寝る（忙しい日は15分）", "目標の時刻に寝る"]
+      lib_wake: ["アラームが鳴ったらすぐ起きる", "起きたら水を1杯飲む", "平日は同じ時刻に起きる", "休日も±1時間以内に起きる", "休日も±1時間以内（つらい日はアラームで起きるだけ）", "毎日、±30分以内に起きる"]
+      lib_no_phone: ["寝る5分前にスマホを置く", "スマホを充電してから横になる", "寝る15分前にスマホを置く", "寝る30分前にスマホを置く", "寝る30分前に置く（忙しい日は5分前）", "寝る1時間前にスマホを置く"]
+      lib_routine: ["布団をたたむ", "起きてすぐ、朝のことを1つする", "朝に2つする", "朝に3つする", "朝に3つする（忙しい日は1つ）", "朝に3つ、夜に3つする"]
+      lib_meal: ["野菜をひと口食べる", "昼ごはんに野菜のおかずを足す", "1日2食で野菜を食べる", "朝ごはんを抜かない", "朝ごはんを抜かない（外食の日は野菜を1品）", "3食をバランスよく食べる"]
+      lib_water: ["水を1杯飲む", "歯みがきのあと、水を2杯飲む", "食事のたびに、水を4杯飲む", "水を5杯飲む", "水筒を持って、水を6杯飲む", "水を2L（8杯）飲む"]
+      lib_snack: ["夜食を食べた日に印をつける", "夕食のあと、すぐ歯をみがく", "週2日は夜食を食べない", "週4日は夜食を食べない", "週4日は夜食なし（おなかがすいたら水を1杯）", "夜食は週1回まで"]
+      lib_sugar: ["成分表示を見る", "昼ごはんの飲み物は水にする", "甘い飲み物を1日1杯減らす", "平日は甘い飲み物を飲まない", "平日は甘い飲み物なし（つらい日は小さいサイズ）", "甘い飲み物をゼロにする"]
+      lib_medicine: ["目につく場所に置く", "食事のときに飲む", "飲む時間のアラームを設定する", "飲んだら記録する", "飲んだら記録する（出かける日は持っていく）", "飲み忘れゼロを続ける"]
+      lib_alcohol: ["飲んだ量を記録する", "帰ったら、まず水を飲む", "飲む日を週1日減らす", "飲むのは週2回まで", "週2回まで（つらい日は1杯目をノンアルに）", "目標（節酒・禁酒）を続ける"]
+      lib_smoking: ["吸った本数を記録する", "朝の1本目を遅らせる", "本数を25%減らす", "本数を50%減らす", "本数を50%減らす（吸いたい時は水を飲んで5分待つ）", "禁煙を続ける"]
+      lib_screen: ["いまの利用時間を確認する", "食事のときは、スマホを裏返す", "利用時間を15分減らす", "利用時間を30分減らす", "30分減らす（忙しい日は食事中だけ置く）", "目標の時間以内にする"]
+      lib_delivery: ["出前を頼んだ回数を記録する", "週末に、食べるものを決めておく", "出前を週1回減らす", "出前を週2回減らす", "出前を週2回減らす（忙しい日はレトルト）", "出前は週1回まで"]
+      lib_money: ["支出を1件記録する", "支払いのあと、すぐ記録する", "1日3件記録する", "その日の支出を全部記録する", "全部記録する（忙しい日は大きい支出だけ）", "毎日記録して、月の予算を確認する"]
+      lib_saving: ["100円貯金する", "給料日に貯金する", "週に500円貯金する", "週に1,000円貯金する", "週に1,000円貯金する（苦しい週は100円）", "収入の10%を貯金する"]
+      lib_diary: ["ひと言書く", "寝る前に1行書く", "いつもの場所で2行書く", "3行書く", "3行書く（忙しい日はひと言）", "毎日5分書く"]
+      lib_gratitude: ["感謝を1つ思い浮かべる", "寝る前に、感謝を1つ書く", "毎日、感謝を1つ書く", "感謝を3つ書く", "感謝を3つ書く（忙しい日は思い浮かべるだけ）", "感謝を3つと、理由を書く"]
+      lib_mood: ["気分の絵文字を1つ選ぶ", "朝ごはんのあと、気分を記録する", "毎日1回、気分を記録する", "朝と夜の2回記録する", "朝と夜に記録する（忙しい日は絵文字だけ）", "記録して、週の流れを見る"]
+      lib_study: ["勉強の本を開く", "夕食のあと、勉強 5分", "いつもの机で、勉強 10分", "勉強 20分", "勉強 20分（忙しい日は単語を3つ）", "勉強 30分"]
+      lib_cleaning: ["物を1つ片づける", "出かける前に、物を3つ片づける", "毎日、物を5つ片づける", "5分掃除する", "5分掃除する（忙しい日は物を1つ）", "15分掃除する"]
+      muscle_goal: ["スクワットを1回する", "顔を洗ったあと、筋トレ 5分", "いつもの時間に、筋トレ 10分", "筋トレ 20分", "筋トレ 20分（忙しい日はスクワット5回）", "筋トレ 30分"]
+      stretch_goal: ["背伸びを1回する", "起きたあと、ストレッチ 3分", "いつもの時間に、ストレッチ 5分", "ストレッチ 10分", "ストレッチ 10分（忙しい日は1分）", "ストレッチ 15分"]
+      reading_goal: ["本を1ページ読む", "寝る前に、読書 3分", "いつもの場所で、読書 5分", "読書 10分", "読書 10分（忙しい日は1ページ）", "読書 20分"]
+      water_goal: ["水を1杯飲む", "歯みがきのあと、水を2杯飲む", "食事のたびに、水を4杯飲む", "水を5杯飲む", "水筒を持って、水を6杯飲む", "水を2L（8杯）飲む"]
+      water:
+        - 水を1日3杯飲む（750ml）
+        - 水を1日4杯飲む（1L）
+        - 水を1日5杯飲む（1.25L）
+        - 水を1日6杯飲む（1.5L）
+        - 水を1日8杯飲む（2L）
+      window:
+        - カーテンを開ける
+        - 窓の鍵を開ける
+        - 窓を開けて、深呼吸を1回
+        - 窓を開けて、1分間空気を入れ替える
+      breakfast:
+        - 食べるものを1つ、目につく所に出す
+        - ひと口だけ食べる
+        - 果物やヨーグルトなど、軽いものを食べる
+        - 朝ごはんを、10分かけてゆっくり食べる
+      stretch:
+        - 布団の中で、伸びを1回する
+        - 立って、10秒間背伸びをする
+        - 首と肩をゆっくり回す（1分）
+        - 全身のストレッチをする（5分）
+      walk:
+        - 玄関に、靴を出しておく
+        - 玄関の外に出る
+        - 家の前を1分歩く
+        - 5分歩く
+        - 15分歩く
+      sunlight:
+        - カーテンを開ける
+        - 窓のそばに立つ
+        - 窓辺で1分、朝日を浴びる
+        - 外に出て、5分朝日を浴びる
+      gratitude:
+        - 感謝したいことを、心の中で1つ思い浮かべる
+        - 感謝したいことを、1つ書く
+        - 感謝したいことを、2つ書く
+        - 3つ書いて、読み返す
+      journal:
+        - ノートを開く
+        - 日付だけ書く
+        - 1行だけ書く
+        - 3行書く
+    presets_title: おすすめから選ぶ
+    presets:
+      water: 水を飲む
+      window: 窓を開けて空気を入れ替える
+      breakfast: 朝ごはんを食べる
+      stretch: ストレッチをする
+      walk: 朝の散歩
+      sunlight: 朝日を浴びる
+      gratitude: 感謝を1つ書く
+      journal: 日記を1行書く
+    weekday_names: [日, 月, 火, 水, 木, 金, 土]
+    rest_day: 今日はお休みの日です
+    title: 自分のルーティン
+    add: ＋ 自分のルーティンを追加
+    new_title: ルーティンを追加
+    edit_title: ルーティンを編集
+    back: ルーティンへ戻る
+    edit: 編集
+    check: Start
+    done: Success!
+    undo: 取り消す
+    remove: "「%{name}」を削除"
+    remove_confirm: "「%{name}」を削除しますか？\n記録もいっしょに削除されます。"
+    minutes_label: 目安 %{count}分
+    form:
+      weekdays: やる曜日
+      time_of_day: 時間帯
+      errors: "%{count}件のエラーがあるため保存できません"
+      name: 名前
+      name_placeholder: 例）水を1杯飲む
+      icon: アイコン
+      minutes: 目安の時間（分・任意）
+      minutes_placeholder: 例）5
+      save: 保存する
+    # 操作後のお知らせ（画面のラベルと名前がぶつからないよう、まとめて flash の下に置く）
+    flash:
+      created: 自分のルーティンを追加しました
+      updated: 更新しました
+      destroyed: 削除しました
+      checked: 今日の一歩、できました
+      step_changed: 段階を変えました
+      limit: 自分のルーティンは%{count}つまでです。編集画面で削除すると、追加できます
+    preset_backup:
+      muscle_goal: "スクワットを5回する"
+      stretch_goal: "ストレッチを1分する"
+      reading_goal: "本を1ページ読む"
+      water_goal: "水を1杯飲む"
+      lib_study: "単語を3つ覚える"
+      lib_meal: "野菜を1品食べる"
+      lib_snack: "夜食の前に水を1杯飲む"
+      lib_sugar: "小さいサイズにする"
+      lib_delivery: "出前の代わりにレトルトを食べる"
+      lib_sleep: "15分だけ長く寝る"
+      lib_early_bed: "15分だけ早く寝る"
+      lib_wake: "アラームで起きる"
+      lib_no_phone: "寝る5分前にスマホを置く"
+      lib_screen: "食事中はスマホを置く"
+      lib_routine: "1つだけする"
+      lib_cleaning: "物を1つ片づける"
+      lib_diary: "ひと言書く"
+      lib_gratitude: "感謝を1つ思い浮かべる"
+      lib_mood: "気分の絵文字を1つ選ぶ"
+      lib_money: "大きい支出を1件記録する"
+      lib_saving: "100円貯金する"
+      lib_medicine: "持っていくのを忘れない"
+      lib_alcohol: "1杯目をノンアルにする"
+      lib_smoking: "水を飲んで5分待つ"
+      lib_water: "水を1杯飲む"
+  badges:
+    first_morning: { name: はじめての朝, hint: はじめて1つ達成する }
+    mornings_10: { name: 10回目の朝, hint: 迎えた朝が10回になる }
+    mornings_30: { name: 30回目の朝, hint: 迎えた朝が30回になる }
+    mornings_100: { name: 100回目の朝, hint: 迎えた朝が100回になる }
+    all_four: { name: 4つそろった朝, hint: 1日で4つすべて達成する }
+    comeback: { name: また始めた朝, hint: 数日休んだあと、また達成する }
+    level_2: { name: レベル2に到達, hint: レベル2に進む }
+    level_5: { name: レベル5に到達, hint: レベル5に進む }
+    vision_achieved: { name: 目標をひとつ叶えた, hint: 目標を達成にする }
+  monthly_reports:
+    show:
+      title: 月間レポート
+      month_format: "%Y年%-m月"
+      empty: この月の記録はまだありません。小さな一歩から、また始めましょう。
+      mornings: 迎えた朝
+      mornings_unit: 日
+      runs: 達成した回数
+      runs_unit: 回
+      clear_days: 4つすべてできた日
+      by_category: ルーティンごとの回数
+      custom: 自分のルーティン（できた日数）
+      top_category: いちばん続けたのは「%{name}」です。
+      hardest_weekday: 達成が少なかった曜日
+      hardest_weekday_body: "%{day}は少なめでした。この曜日は、軽い一歩から始めても大丈夫です。"
+      change: 前の月との比較
+      change_more: 前の月の同じ期間より、%{count}日多く迎えました。
+      change_less: 前の月の同じ期間より、%{count}日少なめでした。休んだ日があっても、積み上げた朝は消えません。
+      change_same: 前の月の同じ期間と同じ日数でした。
+      average: 1回あたりの平均時間
+      average_value: 約%{minutes}分
+      level_ups: レベルが上がった回数
+      level_ups_value: "%{count}回"
+      next: 来月のヒント
+      hint_weekday: 「%{day}」は軽めの一歩から始めてみましょう。
+      hint_restart: まずは、いちばん小さな一歩を1つだけ。
+      hint_keep: 今のペースのまま、無理なく続けましょう。
+      note: ここに出る数字は、記録した回数だけです。効果を測るものではありません。
+      weekdays: [日曜日, 月曜日, 火曜日, 水曜日, 木曜日, 金曜日, 土曜日]
+  profiles:
+    show:
+      title: プロフィール
+      guest_note: ゲストとして体験中です。記録は約1日で消えます。
+      logout: ログアウト
+      logout_note: ログアウトすると、ログイン画面に戻ります。
+      privacy: プライバシーポリシー
+      delete_account: アカウントを削除する
+      monthly_report: 月間レポート
+      badges_title: バッジ
+      badges_note: 休んでも、もらったバッジは消えません。
+      premium: プレミアムを見る
+      premium_on: プレミアム利用中
+      ad_free:
+        on_title: 広告なしで利用中
+        on_body: ご支援ありがとうございます。広告は表示されません。
+  account_deletions:
+    show:
+      title: "アカウントの削除方法"
+      intro: "おはログ（Ohalog）のアカウントと記録は、次の方法で削除できます。"
+      in_app: "ログインして「プロフィール」→「アカウントを削除する」を押してください。"
+      by_email_html: "ログインできないときは、登録したメールアドレスから %{email} へ「アカウント削除」と送ってください。"
+      warning: "削除すると、目標・ルーティン・毎日の記録はすべて消え、元に戻せません。"
+      subscription: "定期購入は自動では止まりません。先に Google Play で解約してください。"
+  accounts:
+    confirm_word: 削除
+    show:
+      title: アカウントの削除
+      body: アカウントを削除すると、次のデータがすべて消えます。
+      items:
+        - 氏名・メールアドレス・パスワード
+        - 目標（ビジョン）とその達成の記録
+        - ルーティン、自分のルーティン、毎日の記録
+        - 週ごとの振り返り、バッジ、朝の庭の成長
+      irreversible: 削除したデータは元に戻せません。
+      label: 削除する場合は「%{word}」と入力してください
+      submit: アカウントを完全に削除する
+      cancel: やめて戻る
+    destroy:
+      success: アカウントを削除しました。ご利用ありがとうございました。
+      mismatch: 「%{word}」と入力してください
+  privacy:
+    link: プライバシーポリシー
+    show:
+      title: プライバシーポリシー
+      enacted: 2026年12月9日 制定
+      intro: おはログ（以下「本アプリ」）は、利用者の情報を大切に扱います。本アプリで扱う情報と、その使い道をお知らせします。
+      contact_title: お問い合わせ
+      sections:
+        - title: 1. 取得する情報
+          body:
+            - 本アプリは、次の情報を取得します。
+          items:
+            - 氏名（姓・名）とメールアドレス（ユーザー登録をした場合）
+            - GoogleアカウントのID・氏名・メールアドレス（Googleでログインした場合）。Googleのパスワードは受け取りません
+            - パスワード（暗号化して保存し、運営者も元の文字列を見ることはできません）
+            - 利用者が入力した目標、ルーティン、毎日の記録、出席した日、今日の気分、週ごとの振り返り
+            - ゲストとして試した場合は、一時的なアカウントとその記録（約1日で自動的に削除されます）
+        - title: 2. 利用目的
+          body:
+            - 取得した情報は、本アプリの機能（ログイン、記録の表示、振り返りやバッジの計算）を提供するためだけに使います。
+        - title: 3. 端末に保存される情報
+          items:
+            - ログインの状態を保つためのCookie（セッション）
+            - タイマーの進み具合（この端末のブラウザ内に保存され、サーバーには送られません）
+        - title: 4. 第三者への提供・外部サービス
+          body:
+            - 法令に基づく場合を除き、利用者の情報を本人の同意なく第三者へ提供しません。
+            - 本アプリの運営のため、サーバーとデータベースの提供事業者（ホスティング・データベースサービス）にデータを預けています。
+            - 「今日のひとこと」を作るため、AIサービス（Anthropic社のClaude）に、最近の達成日数などの数字だけを送ることがあります。氏名・メールアドレス・目標や記録の文章は送りません。ゲストには使いません。
+            - 「AIで段階に分ける」を押した場合は、その習慣の名前をAIサービスに送ります。氏名・メールアドレス・記録は送りません。
+            - プレミアムの「先週のふりかえり」を作るため、習慣の名前と、できた曜日をAIサービスに送ります。氏名・メールアドレスは送りません。
+            - プレミアムの定期購入は Google Play を通じて行います。本アプリはカード番号などの支払い情報を受け取らず、購入を確認するための番号と期限だけを保存します。
+            - 朝の通知をオンにした場合、通知を届けるために、端末のブラウザが発行する宛先情報を保存し、各ブラウザの通知サービス（Google・Appleなど）を通して送ります。オフにすると削除します。
+            - アクセス解析など、利用者を追跡する外部の分析サービスは使っていません。
+        - title: 5. 広告について
+          body:
+            - 本アプリには、今後、広告を表示する場合があります。広告を表示する際は、広告配信事業者が広告の表示や効果の測定のために端末の識別子などを利用することがあります。導入するときは、その内容を本ポリシーに追記してお知らせします。
+        - title: 6. 情報の削除
+          body:
+            - 利用者は、プロフィール画面の「アカウントを削除する」から、いつでも自分のアカウントと記録をすべて削除できます。削除したデータは元に戻せません。
+        - title: 7. ポリシーの変更
+          body:
+            - 内容を変更するときは、本ページでお知らせします。
   nav:
-    home: 今日
-    goals: 目標
+    home: ホーム
+    goals: 新しい習慣
     routines: ルーティン
+    profile: プロフィール
     login: ログイン
     register: ユーザー登録
     logout: ログアウト
@@ -55,14 +461,795 @@ ja:
       throttled: 試行回数が多すぎます。しばらくしてからもう一度お試しください
     destroy:
       success: ログアウトしました
+  google_sessions:
+    fallback_name: ユーザー
+    honorific: さん
+    button: Googleでログイン
+    connect: Googleアカウントを連携する
+    connected: Googleアカウントと連携しています
+    linked: Googleアカウントを連携しました
+    used_by_other: このGoogleアカウントは、別のアカウントで使われています
+    email_taken: このメールアドレスは登録済みです。パスワードでログインしてから、プロフィールでGoogleを連携してください
+    failure: Googleでログインできませんでした。もう一度お試しください
+    not_configured: Googleログインは準備中です（設定がまだ済んでいません）
   guest_sessions:
     create:
       success: ゲストとしてログインしました。自由に試してください
       throttled: ゲストログインの回数が多すぎます。しばらくしてからもう一度お試しください
   users:
     new:
+      password_hint: 8文字以上
+      keep_records: ゲストで作った習慣と記録は、登録後もそのまま使えます（最初から入っていた見本は消えます）。
       title: ユーザー登録
       to_login_page: ログインページへ
     create:
       success: ユーザー登録が完了しました
       failure: ユーザー登録に失敗しました
+
+  reminders:
+    title: 朝の通知
+    body: 起きる時間に、今日の一歩をそっとお知らせします。
+    wake_time: 起きる時間
+    save: 保存
+    saved: 起きる時間を保存しました（空にすると通知しません）
+    enable: 通知をオンにする
+    disable: 通知をオフにする
+    note: 1日に最大2回まで。休んでも責めたりしません。
+    first: おはようございます。今日の一歩、できる分だけ始めてみませんか。
+    follow_up: 今日の一歩、まだ間に合います。少しだけでも大丈夫です。
+    state:
+      "on": この端末で通知をオンにしています
+      "off": この端末では、まだオフです
+      denied: ブラウザで通知がブロックされています。設定から許可してください
+      unsupported: この端末・ブラウザは、通知に対応していません
+      error: 通知を登録できませんでした。もう一度お試しください
+
+  coach:
+    title: 今日のひとこと
+    ai_badge: AIコーチ
+    loading: 今日のひとことを考えています…
+    fallback:
+      new:
+        - はじめの一歩は、ほんの小さくて大丈夫。今日は、できる分だけで十分です。
+        - 今日、1つだけ試してみませんか。それだけで、もう始まっています。
+      returning:
+        - おかえりなさい。しばらくぶりでも大丈夫。今日はいちばん小さな一歩から、また始めましょう。
+        - 休んだ日があっても、積み上げた朝は消えません。今日はそっと再開してみませんか。
+      steady:
+        - いいリズムが続いています。今日も、いつもの小さな一歩を大切に。
+        - 続けてきた朝が、少しずつ力になっています。今日も無理のない範囲で。
+      building:
+        - 今日も、できる分だけで大丈夫。小さな一歩が、明日の朝をつくります。
+        - 昨日より少し楽に始められたら、それで十分。今日の一歩を選んでみましょう。
+
+  visions:
+    smart:
+      intro: 5つの問い（SMART）に答えると、目標が「今日できること」に近づきます。全部書かなくても大丈夫です。
+      optional: （任意）
+      questions:
+        S: Specific｜何を、どうしたいですか？
+        M: Measurable｜何ができたら「達成」ですか？
+        A: Achievable｜無理なく始められる一歩は？
+        R: Relevant｜なぜ、あなたにとって大切ですか？
+        T: Time-bound｜いつまでに？
+      placeholders:
+        measure: 例）週に3回、30分走る
+        first_step: 例）まず、靴をはいて外に出る
+        reason: 例）体力をつけて、朝を気持ちよく始めたい
+      short:
+        measure: 達成の目安
+        first_step: 最初の一歩
+        reason: 大切な理由
+
+  smart_goals:
+    title: ペース目標
+    lead: 期限までの道のりを、線で見る。
+    entry: 数値で追いかける目標（ペースライン）
+    new: ペース目標を作る
+    edit: 目標を編集
+    save: 保存する
+    cancel: やめる
+    back: ペース目標の一覧へ
+    to_visions: 目標へ戻る
+    delete: この目標を削除する
+    delete_confirm: 記録もいっしょに削除されます。よろしいですか？
+    empty: 「12月末までに本を10冊」のように、数と期限を決めると、今のペースが線で見えるようになります。
+    placeholders:
+      title: 例）本を読む
+      unit: 例）冊
+    status:
+      ahead: 順調です
+      behind: 少しゆっくりめ
+      achieved: 達成しました
+      upcoming: これから始まります
+      overdue: 期限を過ぎました
+    summary:
+      percent: 達成率
+      difference: 目安との差
+      daily: 1日の目安
+    difference:
+      ahead: 目安より %{amount} 先に進んでいます
+      behind: 目安まで、あと %{amount}
+    message:
+      achieved: おめでとうございます。目標に届きました。
+      upcoming: "%{date}からスタートします。"
+      overdue: 目標まで、あと %{amount}。期限は、いつでも延ばせます。
+      days_left: 残り%{count}日
+    chart:
+      label: ペースのグラフ。現在 %{current}、今日の目安 %{expected}
+      pace: 基準のペース
+      actual: あなたの記録
+    input:
+      title: 今日の記録
+      value: 数値（%{unit}）
+      date: 日付
+      add: 足す
+      set: この累計にする
+      note: 「足す」は今の合計に加えます。「この累計にする」は、その日の合計を書き直します。
+      delete: 削除
+    flash:
+      created: ペース目標を作りました
+      updated: 目標を更新しました
+      destroyed: 目標を削除しました
+
+  monthly_challenge:
+    title: 月間チャレンジ
+    month: "%{month}月"
+    year_month: "%{year}年%{month}月"
+    earned: もらえました
+    earned_label: "%{month}月のバッジ（獲得済み）"
+    progress_label: "%{month}月のチャレンジ %{required}回中%{days}回"
+    remaining_note: あと%{count}回で、%{month}月のバッジがもらえます。
+    done_note: "%{month}月のバッジをもらいました。おめでとうございます。"
+    note: 月に%{required}回（1日1回まで）達成するともらえます。連続でなくても大丈夫です。
+
+  category_badges:
+    title: 習慣ごとのバッジ
+    count: "%{count}回"
+    next: あと%{count}回で「%{milestone}回」のバッジ
+    complete: すべてのバッジをもらいました
+    earned_label: "%{number}回のバッジ（獲得済み）"
+    locked_label: "%{number}回のバッジ（まだ）"
+    note: はじめての1回と、5回ごとに100回までもらえます。タップすると全部見られます。
+
+  today_summary:
+    label: 今日の全体の状況
+    count: "%{total}個のうち%{done}個できました"
+    next: 次の一歩へ
+    message:
+      start: 今日は、ひとつから始めてみましょう。
+      going: いい調子です。次の一歩も、少しだけ。
+      almost: あと少しで、今日の分が全部そろいます。
+      complete: 今日の分は、全部できました。おつかれさまでした。
+      rested: 今日はここまで。休むことも、大切な一歩です。
+
+  personal_stats:
+    title: 個人統計
+    period: 過去%{count}日間
+    minutes: "%{count}分"
+    total_minutes: 合計分数
+    active_days: アクティブ日数
+    current_streak: 現在の連続記録
+    longest_streak: 最長連続記録
+    share: 統計を共有する
+    share_text: おはログ：過去%{days}日間で%{minutes}分、%{active}日活動しました。
+    copied: コピーしました
+    month_title: "%{month}月, %{year}"
+    prev_month: 前の月
+    next_month: 次の月
+    done_day: （できた日）
+
+  mood_check:
+    title: 今日の気分は？
+    feelings:
+      very_bad: とてもつらい
+      bad: もやもやする
+      okay: ふつう
+      good: いい感じ
+      great: とてもいい
+
+  top_vision:
+    slogan_small: 小さな目標を
+    slogan_big: 設定しましょう
+    button: 目標設定する
+
+  home:
+    backup_hint: "忙しい日は「%{action}」だけで大丈夫"
+    today_habit: 今日の習慣
+    step: "ステップ %{step} / %{max}"
+    timer: "タイマー %{duration}"
+    others: ほかの習慣
+    done: Success!
+    proverbs:
+      - 継続は力なり
+      - 千里の道も一歩から
+      - 塵も積もれば山となる
+    rest_day: 今日はお休みの日です
+    rest_day_note: ゆっくり過ごしてください。
+    remaining:
+      one: "あと%{count}回できたら、次の段階に挑戦できます"
+      other: "あと%{count}回できたら、次の段階に挑戦できます"
+    minimum_hint: 忙しい日は、少しだけでも大丈夫です
+
+  confirm_dialog:
+    cancel: キャンセル
+    ok: はい
+
+  attendance:
+    check_in: 今日の出席をする（これまで%{count}日）
+    done: 今日は出席しました（これまで%{count}日）
+
+  tiny_goals:
+    title: 小さな目標をつくる
+    lead: 3つ答えるだけ。いちばん疲れた日でもできるくらい、小さくします。
+    q_habit: どんな習慣をつくりたいですか？
+    q_step: いちばん小さな一歩は？
+    q_cue: いつやりますか？
+    step_placeholder: 例）スクワットを1回する
+    step_hint: 上の例を押すか、自分の言葉で書いてください（20文字まで）。
+    sentence: "%{cue}、%{step}"
+    staged_sentence: "1杯目は%{cue}。%{step}"
+    staged_now: 今日から
+    staged_next: 次は
+    staged_goal: いつかは 1日2L。急がなくて大丈夫です。
+    staged_all: この先の道のりを見る
+    staged_note: コップ1杯は約250mlです。水分の量を制限されている方は、医師の指示に合わせてください。
+    submit: この一歩をはじめる
+    detail: くわしい目標を書く（期限や数値）
+    created: 「%{sentence}」をはじめます
+    habits:
+      exercise:
+        label: 運動
+        steps: [スクワットを1回する, 背伸びを1回する, 靴を玄関に出す]
+      reading:
+        label: 読書
+        steps: [本を開く, 1ページだけ読む, 本を枕元に置く]
+      meditation:
+        label: 瞑想
+        steps: [深呼吸を1回する, 目を閉じて10秒, 1分だけ静かに座る]
+      writing:
+        label: 日記
+        steps: [ノートを開く, 日付だけ書く, 1行だけ書く]
+      water:
+        label: 水を飲む
+        steps: []
+      other:
+        label: その他
+        steps: []
+    cues:
+      wake: 起きたらすぐ
+      teeth: 歯みがきの後
+      coffee: コーヒーの後
+      lunch: 昼ごはんの後
+      home: 帰宅したら
+      bed: 寝る前
+
+  habit_plans:
+    new_title: 目標をつくる
+    edit_title: 目標を直す
+    next: つぎへ
+    back: もどる
+    skip: ここまでで確認する
+    confirm_title: この内容でいいですか？
+    submit: この目標をはじめる
+    fix: 直す
+    empty: （まだ書いていません）
+    every_day: 毎日
+    minutes: "%{count}分"
+    title_required: 目標を書いてください
+    quick: 質問3つで、かんたんに始める
+    view: 目標を見る
+    edit: 内容を直す
+    cancel: やめる
+    to_routine: ルーティンの一覧を見る
+    flash:
+      created: 目標をつくりました。小さな一歩から始めましょう
+      updated: 目標を直しました
+    letters:
+      S: 具体的に
+      M: 測れる
+      A: 無理がない
+      R: 大切な理由
+      T: 期限
+    labels:
+      title: 目標
+      behavior: 具体的な行動
+      measure: できたと言える基準
+      daily_minutes: 1日に使える時間
+      minimum_action: 忙しい日の最小の行動
+      reason: 大切な理由
+      weekdays: やる曜日
+      time_of_day: 時間帯
+      place: 場所
+      starts_on: 始める日
+      review_on: 見直す日
+    questions:
+      title:
+        label: どんな目標ですか？
+        placeholder: 例）読書を習慣にする
+        hint: 必須はこれだけです。あとの質問は、飛ばしても大丈夫です。
+      behavior:
+        label: 具体的に、何をしますか？
+        placeholder: 例）寝る前に本を読む
+      measure:
+        label: どうなったら「できた」ですか？
+        placeholder: 例）10ページ読む
+        hint: 回数・時間・ページなど、数えられるものにすると分かりやすくなります。
+      daily_minutes:
+        label: 1日に、どれくらいの時間を使えそうですか？
+        hint: 今の生活で、無理なくできる長さを選んでください。
+      minimum_action:
+        label: いちばん忙しい日でもできることは？
+        placeholder: 例）1文だけ読む
+      reason:
+        label: どうして、この習慣が大切ですか？
+        placeholder: 例）新しいことを知るのが楽しいから
+      weekdays:
+        label: どの曜日にやりますか？
+      time_of_day:
+        label: いつごろやりますか？
+      place:
+        label: どこでやりますか？
+        placeholder: 例）寝室の机
+      starts_on:
+        label: いつから始めますか？
+      review_on:
+        label: いつ見直しますか？
+
+  goals:
+    new:
+      title: 目標設定
+      lead: 人気の習慣から選んでください。小さく始めて、できたら少しずつ増やします。
+      popular: 人気の習慣
+      added: 追加済み
+    setup:
+      start_from: どの段階から始めますか？
+      then: できそうなところから。できたら、次の段階へ進めます。
+      back: ほかの習慣を選ぶ
+    library:
+      title: 人気の習慣
+      lead: 選んでから、何段階目から始めるかを決められます。
+      goal: "目標: %{step}"
+      own: 自分で入力する
+    habits:
+      lib_sleep: 睡眠をしっかりとる
+      lib_early_bed: 早く寝る
+      lib_wake: 決まった時間に起きる
+      lib_no_phone: 寝る前はスマホを見ない
+      lib_routine: 朝と夜のルーティン
+      lib_meal: 体にいい食事
+      lib_water: 水を2リットル飲む
+      lib_snack: 夜食・間食を減らす
+      lib_sugar: 砂糖・加工食品を減らす
+      lib_medicine: サプリ・薬を忘れない
+      lib_alcohol: お酒を控える
+      lib_smoking: 禁煙
+      lib_screen: 画面を見る時間を減らす
+      lib_delivery: 出前を減らす
+      lib_money: 家計簿をつける
+      lib_saving: 貯金する
+      lib_diary: 日記を書く
+      lib_gratitude: 感謝日記
+      lib_mood: 気分を記録する
+      lib_study: 語学・自分磨きの勉強
+      lib_cleaning: 部屋を掃除する
+      muscle_goal: 筋トレ
+      stretch_goal: ストレッチ
+      reading_goal: 読書
+      water_goal: 水を飲む
+    ranges:
+      muscle_goal: 5分から30分まで（%{count}段階）
+      stretch_goal: 5分から30分まで（%{count}段階）
+      reading_goal: 1ページから20分まで（%{count}段階）
+      water_goal: 1杯から5杯まで（%{count}段階）
+    created: 「%{name}」を始めました
+    ready: できました！次は「%{step}」に挑戦できます
+    deadline_text:
+      left: "期限 %{date}まで（あと%{count}日）"
+      today: "期限は今日です"
+      past: "目標期限 %{date}"
+
+  habit_records:
+    full: 全部できた
+    minimum: 最小だけできた
+    minimum_short: 最小だけ
+    upgrade: 全部もできた
+    done:
+      full: 今日は、全部できました
+      minimum: 今日は、最小の行動ができました。これも立派な一歩です
+    week: 今週 %{total}回（全部 %{full} ・ 最小 %{minimum}）
+
+  habit_levels:
+    step: ステップ %{number}
+    now: いまの段階 ・ ステップ %{number}
+    next: 次は
+    up: 次の段階へ進む
+    stay: このままでも大丈夫です。進むのは、やれそうだと思ったときに。
+    top: 目標の段階まで来ました
+    busy_day: 忙しい日は、これだけでOK
+    about: 目安 %{count}分
+    all: 8段階の道のりを見る
+    minimum: "忙しい日: %{action}"
+    fix_label: ステップ%{number}を直す
+    none: この目標には、まだ段階がありません。小さな一歩から目標まで、8段階に分けます。
+    create: 8段階をつくる
+    recreate: 8段階を作り直す
+    recreate_confirm: 自分で直した内容は消えます。作り直しますか？（記録は残ります）
+    edit_title: ステップ%{number}を直す
+    save: 保存する
+    condition: "「%{action}」ができたら"
+    minute_unit: 分
+    flash:
+      created: 8段階をつくりました
+      updated: 段階を直しました
+    fields:
+      action_title: やること
+      minimum_action: 忙しい日の最小の行動
+      completion_condition: できたと言える基準
+      estimated_minutes: 目安の時間（分）
+    descriptions:
+      - まずは、始めるきっかけをつくります
+      - ほんの少し、体を動かします
+      - 行動を一度やってみます
+      - 短い時間、続けてみます
+      - いつもの流れにします
+      - 少し長くやってみます
+      - 目標の形に近づけます
+      - あなたが決めた目標です
+    types:
+      exercise:
+        - { action: "運動しやすい服を、目につく所に出す", minimum: "服を思い浮かべる" }
+        - { action: "立って、背伸びを1回する", minimum: "座ったまま伸びをする" }
+        - { action: "スクワットを3回する", minimum: "スクワットを1回する" }
+        - { action: "ストレッチを3分する", minimum: "首を1回まわす" }
+        - { action: "外に出て、5分歩く", minimum: "玄関の外に出る" }
+        - { action: "10分、軽く体を動かす", minimum: "スクワットを1回する" }
+        - { action: "目標の運動を、半分の量でやる", minimum: "1分だけ体を動かす" }
+      reading:
+        - { action: "読む本を、目につく所に置く", minimum: "本のタイトルを見る" }
+        - { action: "本を開く", minimum: "本に手を置く" }
+        - { action: "1ページ読む", minimum: "1文だけ読む" }
+        - { action: "3分読む", minimum: "1文だけ読む" }
+        - { action: "5分読んで、しおりをはさむ", minimum: "1ページだけ読む" }
+        - { action: "10分読む", minimum: "1ページだけ読む" }
+        - { action: "読んで、心に残った一文をメモする", minimum: "1ページだけ読む" }
+      prayer:
+        - { action: "祈る場所と時間を決める", minimum: "手を合わせる" }
+        - { action: "手を合わせて、深呼吸を1回する", minimum: "手を合わせる" }
+        - { action: "感謝を一言、祈る", minimum: "「ありがとう」と一言" }
+        - { action: "1分、静かに祈る", minimum: "一言だけ祈る" }
+        - { action: "感謝と願いを、ひとつずつ祈る", minimum: "一言だけ祈る" }
+        - { action: "5分、落ち着いて祈る", minimum: "一言だけ祈る" }
+        - { action: "祈ったあと、一言書きとめる", minimum: "一言だけ祈る" }
+      meditation:
+        - { action: "座る場所を決める", minimum: "その場所を見る" }
+        - { action: "深呼吸を1回する", minimum: "息を1回はく" }
+        - { action: "目を閉じて、呼吸を3回数える", minimum: "深呼吸を1回する" }
+        - { action: "1分、静かに座る", minimum: "深呼吸を1回する" }
+        - { action: "3分、呼吸に気持ちを向ける", minimum: "深呼吸を3回する" }
+        - { action: "5分、瞑想する", minimum: "1分だけ座る" }
+        - { action: "10分、瞑想する", minimum: "1分だけ座る" }
+      study:
+        - { action: "教材を机の上に出す", minimum: "教材の表紙を見る" }
+        - { action: "教材を開く", minimum: "教材に手を置く" }
+        - { action: "単語や用語を1つ覚える", minimum: "単語を1つ見る" }
+        - { action: "3分だけ勉強する", minimum: "単語を1つ見る" }
+        - { action: "5分勉強して、できたことを1行書く", minimum: "単語を1つ覚える" }
+        - { action: "10分勉強する", minimum: "1問だけ解く" }
+        - { action: "勉強して、次にやることを決めて終える", minimum: "1問だけ解く" }
+      writing:
+        - { action: "ノートとペンを出しておく", minimum: "ノートに手を置く" }
+        - { action: "ノートを開く", minimum: "ノートに手を置く" }
+        - { action: "日付だけ書く", minimum: "日付だけ書く" }
+        - { action: "1行書く", minimum: "単語を1つ書く" }
+        - { action: "3行書く", minimum: "1行だけ書く" }
+        - { action: "5分、思いつくまま書く", minimum: "1行だけ書く" }
+        - { action: "書いたあと、読み返す", minimum: "1行だけ書く" }
+      other:
+        - { action: "「%{goal}」の準備を、ひとつだけする", minimum: "準備するものを思い浮かべる" }
+        - { action: "「%{goal}」を始める時間と場所を決める", minimum: "時間を思い出す" }
+        - { action: "「%{goal}」を1分だけやってみる", minimum: "道具にさわる" }
+        - { action: "「%{goal}」を3分やる", minimum: "10秒だけやる" }
+        - { action: "「%{goal}」を5分やる", minimum: "1分だけやる" }
+        - { action: "「%{goal}」を10分やる", minimum: "1分だけやる" }
+        - { action: "「%{goal}」を、目標の形に近づけてやる", minimum: "1分だけやる" }
+
+  activemodel:
+    attributes:
+      habit_plan_form:
+        title: 目標
+      tiny_goal:
+        habit: 習慣
+        step: 小さな一歩
+        cue: やるタイミング
+  share_card:
+    from_celebration: この喜びをシェアする
+    button: 画像にしてシェアする
+    streak: "%{count}日連続でできました！"
+    total:
+      one: "これまで%{count}日できました！"
+      other: "これまで%{count}日できました！"
+    unit:
+      one: 日
+      other: 日
+    tagline: ごく小さな一歩を、続けています
+    brand: "おはログ"
+    saved: 画像を保存しました。SNS に添付して投稿できます。
+    text:
+      streak: "小さな一歩が%{count}日連続！ #おはログ"
+      total:
+        one: "小さな一歩を%{count}日できました #おはログ"
+        other: "小さな一歩を%{count}日できました #おはログ"
+  premiums:
+    upsell: "%{count}つより多く続けたいときは、プレミアムへ"
+    streak:
+      body: 7日続きました！もっと続けたいことはありますか？
+      button: プレミアムを見る
+    compare:
+      title: 無料とプレミアムの違い
+      free: 無料
+      premium: プレミアム
+      habits: 習慣の数
+      habits_free: "%{count}つ"
+      habits_premium: "%{count}個"
+      ai_steps: AIで段階に分ける
+      ai_steps_free: "%{count}回まで"
+      ai_steps_premium: "毎月%{count}回"
+      insight: AIの週間ふりかえり
+      ads: 広告
+      "yes": あり
+      "no": なし
+    show:
+      trial: "%{days}日間無料で試す"
+      trial_note: "はじめての方は%{days}日間無料です。その後は自動で有料になります。無料の間に解約すれば、料金はかかりません。"
+      manage: "Google Play で解約・変更する"
+      title: プレミアム
+      lead: 続けたいことが増えたら。
+      active: プレミアムを利用中です
+      until: "%{date}まで"
+      recommended: おすすめ
+      plans:
+        monthly:
+          name: 月額プラン
+          price: "%{yen}円/月"
+        yearly:
+          name: 年額プラン
+          price: "%{yen}円/年"
+          note: "月額より年%{saving}円お得"
+          per_month: "1か月あたり%{yen}円"
+      buy: このプランで始める
+      restore: 購入を復元する
+      preparing: 購入の受付は準備中です。
+      play_only: ご購入は、Google Play 版のアプリからできます。
+      guest: 購入するには、アカウントを作成してください。ゲストの記録は約1日で消えます。
+      failed: 購入を確認できませんでした。時間をおいて「購入を復元する」をお試しください。
+      terms: 定期購入は、解約するまで自動で更新されます。解約は Google Play の「定期購入」からいつでもできます。アカウントを削除しても、定期購入は自動では解約されません。
+      back: プロフィールに戻る
+  ai_steps:
+    title: AIで小さな段階に分ける
+    note: "習慣の名前だけをAI（Claude）に送って、%{count}つの段階を作ります。"
+    create: 段階を作る
+    again: 段階を作り直す
+    creating: 作っています…
+    confirm: いまの段階を作り直しますか？
+    left_free: "無料であと%{count}回使えます"
+    left_month: "今月はあと%{count}回使えます"
+    upgrade: プレミアムで、もっと使う
+    guest: アカウントを作ると、AIが段階を作れます。
+    created: 小さな段階を作りました。
+    failed: うまく作れませんでした。時間をおいて、もう一度お試しください。
+    limit: 使える回数を超えました。時間をおいて、もう一度お試しください。
+    unavailable: いまは使えません。
+  weekly_insight:
+    title: 先週のふりかえり
+    ai_badge: AIコーチ
+    loading: ふりかえりを書いています…
+    teaser: プレミアムなら、毎週AIが1週間の記録をやさしくふりかえります。
+    upgrade: プレミアムを見る
+    empty: 先週の記録がまだありません。ひとつできると、次の週にここへ届きます。
+    fallback: "先週は%{count}日、小さな一歩を踏み出せました。今週も、ひとつだけで大丈夫です。"
+    fallback_with_habit: "先週は%{count}日、小さな一歩を踏み出せました。「%{name}」は%{done}日できています。今週も、ひとつだけで大丈夫です。"
+  date:
+    formats:
+      long: "%Y年%-m月%-d日"
+      long_date: "%Y年%-m月%-d日"
+      month_day: "%-m月%-d日"
+      month_abbr: 月
+      month_name: "%-m月"
+  duration:
+    seconds: "%{s}秒"
+    minutes: "%{m}分"
+    both: "%{m}分%{s}秒"
+  js:
+    app_name: おはログ
+    offline: インターネットにつながっていません。つながったら、もう一度ためしてください。
+    timer: タイマー
+    other_timer: 他のタイマーが実行中
+    pause: 一時停止
+    resume: つづける
+    timer_complete: やりました。今日の一歩、できました
+    timer_partial: "%{duration}できました。ここまでで、じゅうぶん立派な一歩です"
+    timer_record: できました。記録する
+    timer_saved: 記録しました
+    paused_clock: "%{clock}（一時停止中）"
+    timer_finished: "%{label}、できました。おつかれさまでした。"
+    seconds: "%{s}秒"
+    minutes: "%{m}分"
+    minutes_seconds: "%{m}分%{s}秒"
+    date: "%{year}年%{month}月%{day}日"
+    list_separator: "・"
+  manifest:
+    description: 休んでも責めない、朝の習慣化アプリ
+    today: 今日の一歩を始める
+    today_short: 今日の一歩
+    goals: 目標を見る
+    goals_short: 目標
+    settings: プロフィール・通知の設定
+    settings_short: 設定
+  notices:
+    already_recorded: 今日はすでに記録済みです
+    record_failed: うまく記録できませんでした。もう一度ためしてください
+    started: レベル1から始めました。小さな一歩で大丈夫です
+    step_done: 今日の一歩、できましたね
+    rested: 今日はお休みですね。大丈夫、また明日
+    vision_created: ビジョンを登録しました
+    vision_updated: ビジョンを更新しました
+    vision_destroyed: ビジョンを削除しました
+    vision_achieved: 目標を達成しました。おめでとうございます
+    vision_reopened: 目標をもとに戻しました
+    prioritized: 最優先の目標に設定しました
+    unprioritized: 最優先を外しました
+    review_accepted: 一段階、ゆっくりにしました。ここからまた始めましょう
+    review_declined: そのままで大丈夫です。今日の一歩から、また始めましょう
+  guest_sample:
+    last_name: ゲスト
+    first_name: ユーザー
+    vision_title: 朝の1時間を、自分の学びに使う
+    vision_content: 小さな一歩を重ねて、読書と計画の時間をつくる。
+    done_title: 朝、外の空気を吸う
+    done_content: 起きたら玄関の外に出てみる。
+  presenter:
+    greeting:
+      morning: [おはようございます。, 今日は、ひとつだけやってみましょう。]
+      day: [こんにちは。, 今日の一歩は、まだ間に合います。]
+      evening: [おつかれさまでした。, 明日の朝を、そっと準備しましょう。]
+    hope:
+      more: "先週より、朝を%{number}回多く迎えました。"
+      total: "これまでに、朝を%{number}回迎えました。"
+      first: ここが最初の一歩です。
+    hope_body:
+      first: うまくいかなかった日の記録は、ここにはありません。今日の小さな一歩から始めましょう。
+      returning: "休んだ日があっても、積み上げた%{number}回の朝は消えません。"
+      keep: 小さな一歩が積み重なっている証拠です。今日の一歩も、その上にそっと重ねましょう。
+  ui:
+    hello: "こんにちは"
+    celebration_sub: "すてきな朝、すてきなあなた。"
+    guest_name: "ゲストさん"
+    app_name: おはログ
+    page_title: おはログ | 朝のはじまり
+    full_name: "%{last} %{first}"
+    show_password: パスワードを表示する
+    separator: " ・ "
+    list_separator: "・"
+    date_range: "%{from} 〜 %{to}"
+    retry_send: もう一度送る
+    ad: 広告
+    month_switch: 月の切り替え
+    main_menu: メインメニュー
+    running_timer: 進行中のタイマー
+    delete: 削除
+    delete_confirm: 削除してもよろしいですか？
+    back_to_list: 一覧へ戻る
+    routines:
+      start_small: まずは、ごく小さな目標から始めましょう。
+      start_level_one: レベル1からスタート
+    guest:
+      try: ゲストとして試す
+      preparing: 準備中…（数秒かかります）
+      note: 登録なしで、サンプルの記録が入った状態を体験できます（データは1日ほどで削除されます）。
+    garden:
+      grown: "%{date} 朝を迎えた日"
+      rested: "%{date} 休んだ日"
+      today: 今日
+    today:
+      title: 今日の一歩
+      done: 今日の一歩、できました。
+      rest: 今日はゆっくり休みましょう。それも大切な一日です。
+      encourage: 少しだけでも大丈夫。できた分が、立派な一歩です。
+    returning:
+      title: 数日、休みましたね。大丈夫です。
+      body: 今日、また開いたこと。それがもう、はじまりです。
+    tomorrow:
+      eyebrow: 明日の私へ
+      title: 明日の最初の一歩
+      body: 明日の朝、少しだけ会いましょう。
+    landing:
+      title_first: また始めても、
+      title_second: 大丈夫。
+      lead: 意志の強さを測るアプリではありません。小さな朝を、少しずつ積み重ねましょう。
+      body: 今日は、ひとつだけ。休んだ日があっても、積み上げた朝は消えません。
+      start: はじめる
+      login: ログインはこちら
+      one_thing: やることは、いつもひとつだけ。選ぶ疲れをなくします。
+      mornings_title: 積み上げた朝
+      mornings: 連続日数ではなく、迎えた朝の数を数えます。芽は枯れません。
+    visions:
+      heading: 目標
+      tagline_first: 大きな夢も、
+      tagline_second: 今日の一歩から。
+      create: 新しい目標を作る
+      new_title: 目標を作る
+      edit_title: 目標を編集
+      title_placeholder: タイトルを入力
+      content_placeholder: このビジョンについて詳しく書いてみましょう...
+      date_hint: 達成日を決めてください
+      first: 最初の目標を決めましょう。
+      achieved_count: 達成した目標
+      undo_achieve: 達成を取り消す
+      achieve: 達成にする
+      top: ★ 最優先
+      achieved: 達成しました
+      menu: メニューを開く
+      prioritize: 最優先にする
+      unprioritize: 最優先を外す
+      achieved_on: "%{date}に達成"
+      due_on: "達成予定日：%{date}"
+    review:
+      rest_title: 先週はお休みでしたね。大丈夫です。
+      rest_body: "休み券を1枚使ったので、レベルはそのままです（残り%{tickets}枚・毎月2枚に戻ります）。"
+      lighter_title: 今週は、一段階軽くしてみませんか？
+      lighter_body: "先週は、すべてできた日がありませんでした。レベル%{level}に下げて、小さな一歩からまた始められます。このままでも大丈夫です。"
+      accept: 一段階軽くする
+      decline: このままでいい
+  sellers:
+    show:
+      title: "特定商取引法に基づく表記"
+      name: "販売事業者"
+      address: "所在地"
+      phone: "電話番号"
+      email: "メールアドレス"
+      price: "販売価格"
+      price_value: "月額%{monthly}円・年額%{yearly}円"
+      payment: "お支払い方法"
+      payment_value: "Google Play"
+      cancel: "解約方法"
+      cancel_value: "Google Play の定期購入からいつでも解約できます"
+  inquiries:
+    new:
+      title: "お問い合わせ"
+      lead: "困ったことやご意見を送ってください。メールでお返事します。"
+      body: "内容"
+      send: "送る"
+    create:
+      sent: "送りました。ありがとうございます。"
+      failed: "送れませんでした。%{email} へメールしてください。"
+  inquiry_mailer:
+    inquiry:
+      subject: "【おはログ】お問い合わせ"
+  password_resets:
+    invalid: "このリンクは使えません。もう一度、案内を送ってください。"
+    new:
+      title: "パスワードを忘れた方"
+      lead: "登録したメールアドレスに、再設定の案内を送ります。"
+      send: "案内を送る"
+    create:
+      sent: "登録がある場合は、メールを送りました。迷惑メールも確認してください。"
+    edit:
+      title: "パスワードを変更する"
+      password: "新しいパスワード"
+      submit: "パスワードを変更する"
+    update:
+      changed: "パスワードを変更しました。ログインしてください。"
+  password_mailer:
+    reset:
+      subject: "【おはログ】パスワードの再設定"
+      body: "下のリンクから、15分以内に新しいパスワードを設定してください。心当たりがない場合は、このメールを無視してください。"
+  premium_offer:
+    body_no_ads: "プレミアムなら、習慣を増やせます。"
+    title: "習慣がひとつ、できました"
+    body: "プレミアムなら、習慣を増やせて、広告も出ません。"
+    later: "あとで"
+  review_prompt:
+    body: "3日続きました！よければ、Google Play で応援の評価をお願いします。"
+    rate: "評価する"
+    later: "あとで"

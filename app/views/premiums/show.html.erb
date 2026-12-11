@@ -1,0 +1,64 @@
+<%# プレミアムの案内。金額・自動更新・解約方法は、購入ボタンと同じ画面に出す（ストアの要件） %>
+<% buyable = GooglePlayBilling.configured? && !current_user.guest? %>
+<%# 無料で試せるのは、まだ一度もプレミアムを使っていない人だけ %>
+<% trial = current_user.premium_until.nil? %>
+<div class="page">
+  <%= render "shared/hero", title: t(".title"), lead: t(".lead"), compact: true %>
+  <main class="page-body page-body-tight max-w-md space-y-4">
+    <% if current_user.premium? %>
+      <section class="card space-y-1 text-center">
+        <p class="text-lg font-bold text-ink"><%= t(".active") %></p>
+        <p class="text-sm text-ink-muted"><%= t(".until", date: l(current_user.premium_until.to_date, format: :long)) %></p>
+      </section>
+    <% end %>
+
+    <%= render "premiums/comparison" %>
+
+    <% unless current_user.premium? %>
+      <div class="space-y-3" data-controller="premium" data-premium-failed-value="<%= t(".failed") %>">
+        <%# いま買えない理由は、ボタンより先に見せる（薄いボタンが故障に見えないように） %>
+        <% if current_user.guest? %>
+          <div class="space-y-3 rounded-2xl bg-sage-tint px-4 py-3" role="note">
+            <p class="text-sm leading-relaxed text-ink"><%= t(".guest") %></p>
+            <%= link_to t("nav.register"), new_user_path, class: "btn btn-primary block text-center" %>
+          </div>
+        <% elsif !GooglePlayBilling.configured? %>
+          <p class="rounded-2xl bg-sage-tint px-4 py-3 text-center text-sm text-ink" role="note"><%= t(".preparing") %></p>
+        <% end %>
+
+        <%# 無料のあと自動で有料になることは、ボタンより先に知らせる %>
+        <% if trial %><p class="px-2 text-sm leading-relaxed text-ink" role="note"><%= t(".trial_note", days: PremiumPlan::TRIAL_DAYS) %></p><% end %>
+
+        <%# お得な年額を先に出す %>
+        <% PremiumPlan::ALL.to_a.reverse.each do |key, plan| %>
+          <section class="card space-y-2 <%= "ring-2 ring-brand" if key == "yearly" %>">
+            <% if key == "yearly" %><p class="inline-block rounded-full bg-brand px-3 py-1 text-xs font-bold text-white"><%= t(".recommended") %></p><% end %>
+            <div class="flex items-baseline justify-between gap-2">
+              <h2 class="text-base font-bold text-ink"><%= t(".plans.#{key}.name") %></h2>
+              <p class="text-2xl font-extrabold text-ink"><%= t(".plans.#{key}.price", yen: number_with_delimiter(plan[:yen])) %></p>
+            </div>
+            <% if key == "yearly" %>
+              <p class="text-right text-sm text-ink-muted"><%= t(".plans.yearly.per_month", yen: number_with_delimiter(PremiumPlan::YEARLY_PER_MONTH_YEN)) %></p>
+              <p class="text-xs font-bold text-sage-deep"><%= t(".plans.yearly.note", saving: number_with_delimiter(PremiumPlan::YEARLY_SAVING_YEN)) %></p>
+            <% end %>
+            <button type="button" class="btn <%= key == "yearly" ? "btn-primary" : "btn-secondary" %> w-full disabled:opacity-60" data-premium-target="button"
+                    data-action="premium#buy" data-premium-sku-param="<%= plan[:product_id] %>" <%= "disabled" unless buyable %>><%= trial ? t(".trial", days: PremiumPlan::TRIAL_DAYS) : t(".buy") %></button>
+          </section>
+        <% end %>
+
+        <% if buyable %>
+          <p class="hidden px-2 text-center text-sm text-ink-muted" data-premium-target="playOnly"><%= t(".play_only") %></p>
+          <button type="button" class="routine-row-link mx-auto block" data-premium-target="button" data-action="premium#restore"><%= t(".restore") %></button>
+        <% end %>
+        <p class="hidden px-2 text-center text-sm text-ink" data-premium-target="message" role="status"></p>
+      </div>
+    <% end %>
+
+    <p class="px-2 text-xs leading-relaxed text-ink-muted"><%= t(".terms") %></p>
+    <%# 解約は Google Play で行う。ストアの要件として、そこへ直接行けるリンクを置く %>
+    <%= link_to t(".manage"), PremiumPlan::MANAGE_URL, class: "btn btn-outline block", target: "_blank", rel: "noopener" %>
+    <%= link_to t("privacy.link"), privacy_path, class: "block px-2 text-center text-xs text-ink-muted underline" %>
+    <%= link_to t("sellers.show.title"), seller_path, class: "block px-2 text-center text-xs text-ink-muted underline" %>
+    <%= link_to t(".back"), profile_path, class: "btn btn-secondary block text-center" %>
+  </main>
+</div>

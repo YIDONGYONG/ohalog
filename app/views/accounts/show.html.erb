@@ -1,0 +1,22 @@
+<%# アカウント削除の確認画面。何が消えるか・取り消せないことを伝え、「削除」と入力してもらう %>
+<div class="page">
+  <%= render "shared/hero", title: t(".title") %>
+
+  <main class="page-body max-w-md space-y-4">
+    <section class="card space-y-3">
+      <p class="text-sm leading-relaxed text-ink-body"><%= t(".body") %></p>
+      <ul class="list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink-body">
+        <% t(".items").each do |item| %><li><%= item %></li><% end %>
+      </ul>
+      <p class="text-sm font-bold text-danger"><%= t(".irreversible") %></p>
+    </section>
+
+    <%= form_with url: account_path, method: :delete, class: "card space-y-3" do |f| %>
+      <%= f.label :confirmation, t(".label", word: @confirm_word), class: "field-label" %>
+      <%= f.text_field :confirmation, class: "field-input", autocomplete: "off", autocapitalize: "off" %>
+      <%= f.submit t(".submit"), class: "btn btn-danger w-full" %>
+    <% end %>
+
+    <%= link_to t(".cancel"), profile_path, class: "btn btn-secondary block w-full" %>
+  </main>
+</div>

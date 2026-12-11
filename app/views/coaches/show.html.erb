@@ -1,0 +1,6 @@
+<%= turbo_frame_tag "coach" do %>
+  <section class="card space-y-2">
+    <p class="eyebrow"><%= t("coach.title") %><% if @message.ai? %><span class="ml-2 rounded-full bg-surface-muted px-2 py-0.5 text-[10px] font-bold text-ink-muted"><%= t("coach.ai_badge") %></span><% end %></p>
+    <p class="text-base leading-relaxed font-bold text-ink"><%= @message.body %></p>
+  </section>
+<% end %>

@@ -1,0 +1,24 @@
+<%# 人気の習慣21個。押すと、始める段階と期限を決める画面へ %>
+<% added = current_user.custom_routines.where(preset_key: CustomRoutine::LIBRARY_PRESETS.keys).index_by(&:preset_key) %>
+<section class="space-y-2" aria-labelledby="library-title">
+  <div class="flex items-baseline justify-between gap-2 px-1">
+    <h2 id="library-title" class="text-lg font-bold text-ink"><%= t("goals.library.title") %></h2>
+    <a href="#own-habit" class="text-xs font-bold text-ink-muted underline" data-turbo="false"><%= t("goals.library.own") %> ↓</a>
+  </div>
+  <p class="px-1 text-xs text-ink-muted"><%= t("goals.library.lead") %></p>
+  <ol class="card divide-y divide-surface-muted !py-1">
+    <% CustomRoutine::LIBRARY_PRESETS.each do |key, preset| %>
+      <% routine = added[key] %>
+      <li>
+        <%= link_to (routine ? routines_path(anchor: dom_id(routine)) : new_goal_path(habit: key)), class: "flex min-h-14 items-center gap-3 py-2.5 no-underline" do %>
+          <span class="grid size-10 flex-none place-items-center rounded-xl bg-surface-muted text-accent [&>svg]:size-5"><%= render "custom_routines/icon", icon: preset[:icon] %></span>
+          <span class="min-w-0 flex-1">
+            <strong class="block text-sm text-ink"><%= t("goals.habits.#{key}") %></strong>
+            <span class="block truncate text-xs text-ink-muted"><%= t("goals.library.goal", step: t("custom_routines.preset_steps.#{key}").last) %></span>
+          </span>
+          <span class="flex-none text-xs font-bold text-ink-muted"><%= routine ? t("goals.new.added") : "›" %></span>
+        <% end %>
+      </li>
+    <% end %>
+  </ol>
+</section>

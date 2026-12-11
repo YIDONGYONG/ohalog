@@ -1,0 +1,8 @@
+<%# 画面のいちばん上: 左に小さなあいさつと大きな名前、右に丸い顔のアイコン %>
+<header class="mx-auto flex max-w-md items-center justify-between gap-3 px-6 pt-6 pb-4">
+  <h1 class="min-w-0">
+    <span class="block text-sm font-normal text-ink-muted"><%= t("ui.hello") %></span>
+    <span class="block truncate text-2xl leading-tight font-extrabold tracking-tight text-ink"><%= current_user_name %></span>
+  </h1>
+  <%= render "static_pages/face" %>
+</header>

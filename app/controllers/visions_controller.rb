@@ -16,7 +16,7 @@ class VisionsController < ApplicationController
     @vision = current_user.visions.build(vision_params)
 
     if @vision.save
-      redirect_to visions_path, notice: "ビジョンを登録しました"
+      redirect_to visions_path, notice: t("notices.vision_created")
     else
       render :new, status: :unprocessable_entity
     end
@@ -28,7 +28,7 @@ class VisionsController < ApplicationController
   # 4. 更新（DB保存）
   def update
     if @vision.update(vision_params)
-      redirect_to visions_path, notice: "ビジョンを更新しました"
+      redirect_to visions_path, notice: t("notices.vision_updated")
     else
       render :edit, status: :unprocessable_entity
     end
@@ -37,26 +37,26 @@ class VisionsController < ApplicationController
   # 5. 削除
   def destroy
     @vision.destroy
-    redirect_to visions_path, status: :see_other, notice: "ビジョンを削除しました"
+    redirect_to visions_path, status: :see_other, notice: t("notices.vision_destroyed")
   end
 
   # 6. 達成のチェック（Turbo Stream でそのカードだけ差し替えて、お祝いの動きを見せる）
   def achieve
     @vision.achieve!
     @just_achieved = true
-    respond_to_status_change("目標を達成しました。おめでとうございます")
+    respond_to_status_change(t("notices.vision_achieved"))
   end
 
   # 7. 達成の取り消し（間違えてチェックしても、いつでも戻せる）
   def reopen
     @vision.reopen!
-    respond_to_status_change("目標をもとに戻しました")
+    respond_to_status_change(t("notices.vision_reopened"))
   end
 
   # 8. 最優先の切り替え（並び順が変わるので一覧ごと読み直す）
   def prioritize
     @vision.toggle_top_priority!
-    notice = @vision.top_priority? ? "最優先の目標に設定しました" : "最優先を外しました"
+    notice = t(@vision.top_priority? ? "notices.prioritized" : "notices.unprioritized")
     redirect_to visions_path, status: :see_other, notice: notice
   end
 
@@ -75,6 +75,6 @@ class VisionsController < ApplicationController
   end
 
   def vision_params
-    params.require(:vision).permit(:title, :content, :target_date)
+    params.require(:vision).permit(:title, :content, :target_date, *Vision::SMART_FIELDS)
   end
 end

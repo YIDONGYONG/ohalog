@@ -15,6 +15,12 @@
 
 `bg-brand` `text-ink-muted` `rounded-card` `shadow-card` のように、そのままユーティリティとして使える。
 
+## 暗い画面（ダークモード）
+端末の設定にあわせて自動で切り替わる。`application.css` の `prefers-color-scheme: dark` でトークンの値だけを差し替えている。
+- 面には `bg-card` / `bg-canvas` を使う（`bg-white` は、写真や濃い緑の上の白いボタンだけ。文字は `text-brand` か `text-on-light`）
+- 緑の文字・アイコンは `text-accent`、緑の塗りは `bg-brand`
+- 色トークンを足したら、暗い画面の値も足す
+
 ## 共通部品 (`@layer components`)
 | クラス | 役割 |
 |---|---|

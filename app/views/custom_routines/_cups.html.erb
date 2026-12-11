@@ -1,0 +1,16 @@
+<%# 水のコップ。押したコップまで飲んだことになる。最後に満たしたコップをもう一度押すと1杯戻る。locals: habit, back_to %>
+<% cups = habit.cups_tracker %>
+<% count = cups.count %>
+<div class="space-y-1">
+  <div class="flex flex-wrap justify-center gap-1.5">
+    <% (1..cups.target).each do |number| %>
+      <% filled = number <= count %>
+      <%= button_to cups_custom_routine_path(habit, count: number == count ? number - 1 : number, back_to: back_to), method: :patch,
+                    form: { class: "contents" }, aria: { label: t("custom_routines.cups.count", count_cups: number, target: cups.target), pressed: filled },
+                    class: "grid size-10 cursor-pointer place-items-center rounded-full border-2 p-0 transition active:scale-90 #{filled ? "border-meditation bg-meditation text-white" : "border-line bg-surface-muted text-ink-muted"}" do %>
+        <span class="size-5"><%= render "custom_routines/icon", icon: "water" %></span>
+      <% end %>
+    <% end %>
+  </div>
+  <p class="text-center text-sm font-bold text-ink" role="status"><%= t("custom_routines.cups.count", count_cups: count, target: cups.target) %></p>
+</div>

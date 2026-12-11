@@ -1,0 +1,17 @@
+<%# 出席ボタン: 稲妻と通算の出席日数。今日まだなら押せて（稲妻は白）、押すと稲妻が黄色になる。locals: user %>
+<% done = user.attendances.exists?(attended_on: Date.current) %>
+<% count = user.attendances.count %>
+<% base = "flex h-11 items-center gap-1 rounded-full border border-white/50 bg-white/25 px-3.5 text-base font-bold tabular-nums text-white backdrop-blur-md" %>
+<div id="attendance" class="flex-none">
+  <% bolt = capture do %>
+    <svg viewBox="0 0 24 24" class="size-5 <%= done ? "text-sun" : "text-white/70" %>" fill="currentColor" aria-hidden="true"><path d="M14 2 4 14h6l-1 8 10-12h-6z"/></svg>
+    <span><%= count %></span>
+  <% end %>
+  <% if done %>
+    <p class="<%= base %>" role="status" aria-label="<%= t("attendance.done", count: count) %>"><%= bolt %></p>
+  <% else %>
+    <%= button_to attendance_path, class: "#{base} cursor-pointer active:scale-95", form: { class: "contents" }, aria: { label: t("attendance.check_in", count: count) } do %>
+      <%= bolt %>
+    <% end %>
+  <% end %>
+</div>

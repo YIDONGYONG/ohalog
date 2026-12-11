@@ -1,10 +1,11 @@
-<%# 4つすべて達成したときの、画面中央のお祝い演出。花火ではなく「朝日が昇る」やさしい動き。タップか数秒で消える %>
-<div class="celebrate" data-controller="celebration" data-action="click->celebration#close" role="status">
+<%# 今日のルーティンを全部達成したときの、画面いっぱいのお祝い（花火と紙ふぶきは celebration_controller.js）。タップか数秒で消える %>
+<div class="celebrate" data-controller="celebration" data-action="click->celebration#close" role="status" data-turbo-temporary>
+  <span class="celebrate-rays" aria-hidden="true"></span>
   <div class="celebrate-stage" aria-hidden="true">
     <% 3.times do |i| %><span class="celebrate-ring celebrate-ring-<%= i + 1 %>"></span><% end %>
     <svg viewBox="0 0 120 120" class="celebrate-sun">
-      <circle cx="60" cy="60" r="44" class="fill-brand-3" opacity="0.5"/>
-      <circle cx="60" cy="60" r="32" class="fill-brand"/>
+      <circle cx="60" cy="60" r="44" class="fill-sun" opacity="0.5"/>
+      <circle cx="60" cy="60" r="32" class="fill-sun"/>
     </svg>
     <% 12.times do |i| %>
       <% angle = i * 30 * Math::PI / 180 %>
@@ -13,5 +14,7 @@
     <% end %>
   </div>
   <p class="celebrate-title">All Clear!</p>
-  <p class="celebrate-sub">Beautiful morning, beautiful you.</p>
+  <p class="celebrate-sub"><%= t("ui.celebration_sub") %></p>
+  <%# ?show=share を付けるのは、ホームにいるままでも読み込み直して、共有のカードを出すため %>
+  <%= link_to t("share_card.from_celebration"), root_path(show: "share", anchor: "share-card"), class: "btn btn-secondary relative z-10 mt-4 px-6" %>
 </div>

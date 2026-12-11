@@ -1,0 +1,23 @@
+<div class="page">
+  <%= render "shared/hero", title: t("smart_goals.title"), lead: t("smart_goals.lead") %>
+  <main class="page-body max-w-md space-y-3">
+    <% if @goals.size < SmartGoal::MAX_PER_USER %>
+      <%= link_to t("smart_goals.new"), new_smart_goal_path, class: "btn btn-primary block shadow-card" %>
+    <% end %>
+    <% if @goals.empty? %>
+      <p class="card text-sm leading-relaxed text-ink-muted"><%= t("smart_goals.empty") %></p>
+    <% end %>
+    <% @goals.each do |goal| %>
+      <% pace = goal.pace %>
+      <%= link_to goal, class: "card block space-y-2" do %>
+        <span class="flex items-start justify-between gap-2">
+          <strong class="min-w-0 text-base text-ink [overflow-wrap:anywhere]"><%= goal.title %></strong>
+          <span class="flex-none rounded-full px-2.5 py-0.5 text-xs font-bold <%= pace_tone(pace.status) %>"><%= t("smart_goals.status.#{pace.status}") %></span>
+        </span>
+        <span class="block h-2 overflow-hidden rounded-full bg-ring-track" aria-hidden="true"><span class="block h-full rounded-full bg-brand" style="width: <%= pace.progress_percent.clamp(0, 100) %>%"></span></span>
+        <span class="block text-xs text-ink-muted"><%= pace_number(pace.current_value) %> / <%= pace_amount(pace.target_value, goal.unit) %>（<%= pace.progress_percent %>%）</span>
+      <% end %>
+    <% end %>
+    <%= link_to t("smart_goals.to_visions"), visions_path, class: "block text-center text-sm font-bold text-ink-muted" %>
+  </main>
+</div>

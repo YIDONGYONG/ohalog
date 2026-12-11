@@ -1,10 +1,18 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="<%= I18n.locale %>">
   <head>
-    <title>おはログ | 朝のはじまり</title>
+    <title><%= t("ui.page_title") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="icon" href="/icon.png" type="image/png">
+    <%# ホーム画面に追加・ストア配信（TWA）用。アプリらしく見せるための設定 %>
+    <link rel="manifest" href="<%= pwa_manifest_path %>">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <meta name="theme-color" content="#fbf6ec" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f1713" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%# スタイルは Tailwind に一本化（トークンと部品は app/assets/tailwind/application.css） %>
@@ -17,11 +25,21 @@
     <%= render "shared/navbar" %>
     <%= render "shared/flash_message" %>
 
+    <%# 広告枠: 4つの主要画面の一番上と一番下。ホームは写真を広く見せるので一番下だけ（広告なしのユーザーや無効の間は、中で何も出さない） %>
+    <% if ad_frame_page? && ad_slots_visible? && controller_name != "static_pages" %><div class="ad-frame ad-frame-top"><%= render "shared/ad_slot", size: :banner %></div><% end %>
+
     <%= yield %>
+
+    <% if ad_frame_page? && ad_slots_visible? %><div class="ad-frame ad-frame-bottom"><%= render "shared/ad_slot", size: bottom_ad_size %></div><% end %>
 
     <%# 進行中のタイマーを、どの画面でも小さく表示する（タップでルーティンへ） %>
     <%= render "shared/timer_badge" if logged_in? %>
     <%= render "shared/tabbar" if logged_in? %>
     <%= render "shared/footer" %>
+    <%= render "shared/confirm_dialog" %>
+    <%= render "shared/premium_offer" if @show_premium_offer %>
+    <%= render "routines/celebration" if flash[:fresh_all_done] %>
+    <%# JavaScript が出す文言 %>
+    <script type="application/json" id="js-i18n"><%= raw t("js").to_json %></script>
   </body>
 </html>

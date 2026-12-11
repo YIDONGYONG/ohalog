@@ -1,0 +1,38 @@
+<%# 選んだ習慣の、始める段階とアラームを決める（アラームなしでも始められる） %>
+<% steps = t("custom_routines.preset_steps.#{@key}") %>
+<% chosen = @routine.step.between?(1, steps.size) ? @routine.step : 1 %>
+<div class="page">
+  <%= render "shared/hero", title: t("goals.habits.#{@key}"), compact: true %>
+  <main class="page-body page-body-tight max-w-md space-y-4">
+    <%= form_with url: goal_path, class: "space-y-4" do |form| %>
+      <%= hidden_field_tag :habit, @key %>
+
+      <fieldset class="card space-y-2">
+        <legend class="float-left mb-1 w-full text-lg font-bold text-ink"><%= t("goals.setup.start_from") %></legend>
+        <p class="clear-both text-xs text-ink-muted"><%= t("goals.setup.then") %></p>
+        <%# 丸いボタン。先頭の数字が段階 %>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <% steps.each.with_index(1) do |text, number| %>
+            <label class="cursor-pointer">
+              <%= radio_button_tag :step, number, number == chosen, class: "peer sr-only" %>
+              <span class="flex min-h-11 items-center gap-2 rounded-full border-2 border-transparent bg-surface-muted px-4 py-1.5 text-sm text-ink-body peer-checked:border-brand peer-checked:bg-amber-soft peer-checked:font-bold peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">
+                <span class="text-xs font-bold text-ink-muted"><%= number %></span>
+                <span><%= text %></span>
+              </span>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+
+      <div class="card space-y-3">
+        <% if @routine.errors.any? %>
+          <div class="field-error" role="alert"><% @routine.errors.full_messages.each do |message| %><p><%= message %></p><% end %></div>
+        <% end %>
+        <%= render "custom_routines/alarm_fields", routine: @routine %>
+        <%= form.submit t("custom_routines.alarm.start"), class: "btn btn-primary w-full" %>
+        <%= form.submit t("custom_routines.alarm.without"), name: "skip_alarm", class: "w-full cursor-pointer border-0 bg-transparent py-2 text-sm font-bold text-ink-muted" %>
+      </div>
+    <% end %>
+    <p class="text-center text-sm"><%= link_to t("goals.setup.back"), CustomRoutine::LIBRARY_PRESETS.key?(@key) ? new_custom_routine_path : new_goal_path, class: "topnav-link" %></p>
+  </main>
+</div>

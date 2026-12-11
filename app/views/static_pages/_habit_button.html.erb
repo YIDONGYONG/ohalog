@@ -1,0 +1,7 @@
+<%# 自分で選んだ習慣の緑のボタン。基本のルーティン(_goal_button)と同じ形。locals: habit %>
+<%= link_to (habit.habit_plan ? habit_plan_path(habit.habit_plan) : routines_path(anchor: dom_id(habit))), class: "goal-card" do %>
+  <span class="goal-card-icon"><%= render "custom_routines/icon", icon: habit.icon %></span>
+  <span class="line-clamp-2 min-w-0 flex-1 text-base leading-snug font-bold [overflow-wrap:anywhere]"><%= habit.todays_text %></span>
+  <% if habit.checked_on? %><span class="flex-none text-xs opacity-80"><%= t("home.done") %></span><% end %>
+  <span class="goal-card-go" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+<% end %>

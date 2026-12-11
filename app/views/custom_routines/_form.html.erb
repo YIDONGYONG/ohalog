@@ -1,0 +1,77 @@
+<%# 新規・編集で共用。novalidate: 空のまま送ったときは、サーバー側の日本語メッセージを出す %>
+<%= form_with(model: custom_routine, class: "card space-y-4", html: { novalidate: true }) do |form| %>
+  <% if custom_routine.errors.any? %>
+    <div class="field-error space-y-1">
+      <p><%= t("custom_routines.form.errors", count: custom_routine.errors.count) %></p>
+      <ul class="list-inside list-disc text-xs">
+        <% custom_routine.errors.each do |error| %><li><%= error.full_message %></li><% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%# おすすめから作るときは、段階の情報を一緒に送る（名前は自由に直せる） %>
+  <%= form.hidden_field :preset_key if custom_routine.preset_key.present? && custom_routine.new_record? %>
+
+  <div>
+    <%= form.label :name, t("custom_routines.form.name"), class: "field-label" %>
+    <%= form.text_field :name, placeholder: t("custom_routines.form.name_placeholder"), maxlength: CustomRoutine::NAME_MAX, class: "field-input" %>
+  </div>
+
+  <fieldset>
+    <legend class="field-label"><%= t("custom_routines.form.icon") %></legend>
+    <div class="grid grid-cols-5 gap-2">
+      <% CustomRoutine::ICONS.each do |icon| %>
+        <label class="cursor-pointer">
+          <%= form.radio_button :icon, icon, class: "peer sr-only" %>
+          <span class="grid aspect-square place-items-center rounded-2xl border-2 border-transparent bg-surface-muted text-ink-muted peer-checked:border-brand peer-checked:bg-amber-soft peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">
+            <span class="size-6"><%= render "custom_routines/icon", icon: icon %></span>
+          </span>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend class="field-label"><%= t("custom_routines.form.weekdays") %></legend>
+    <%# 空のままでも送られるよう、空の値を1つ入れておく（全部外したときは検証エラーで知らせる） %>
+    <%= hidden_field_tag "custom_routine[weekdays][]", "", id: nil %>
+    <div class="grid grid-cols-7 gap-1.5">
+      <% CustomRoutine::WEEKDAYS.each do |wday| %>
+        <label class="cursor-pointer">
+          <%= check_box_tag "custom_routine[weekdays][]", wday, custom_routine.weekdays.include?(wday), id: "custom_routine_weekdays_#{wday}", class: "peer sr-only" %>
+          <span class="grid h-11 place-items-center rounded-xl border-2 border-transparent bg-surface-muted text-sm font-bold text-ink-muted peer-checked:border-brand peer-checked:bg-amber-soft peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40"><%= t("custom_routines.weekday_names")[wday] %></span>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend class="field-label"><%= t("custom_routines.form.time_of_day") %></legend>
+    <div class="grid grid-cols-4 gap-1.5">
+      <% CustomRoutine::TIMES_OF_DAY.each do |time| %>
+        <label class="cursor-pointer">
+          <%= form.radio_button :time_of_day, time, class: "peer sr-only" %>
+          <span class="grid h-11 place-items-center rounded-xl border-2 border-transparent bg-surface-muted text-xs font-bold text-ink-muted peer-checked:border-brand peer-checked:bg-amber-soft peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40"><%= t("custom_routines.times_of_day.#{time}") %></span>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+
+  <div>
+    <%= form.label :minutes, t("custom_routines.form.minutes"), class: "field-label" %>
+    <%= form.number_field :minutes, min: CustomRoutine::MINUTES_RANGE.min, max: CustomRoutine::MINUTES_RANGE.max, placeholder: t("custom_routines.form.minutes_placeholder"), class: "field-input" %>
+  </div>
+
+  <%# 期限はもう新しくは決めない。前に決めた人だけ、直したり消したりできる %>
+  <% if custom_routine.persisted? && custom_routine.deadline_on_in_database %>
+    <div>
+      <%= form.label :deadline_on, t("activerecord.attributes.custom_routine.deadline_on"), class: "field-label" %>
+      <%# 空にすれば、期限なし %>
+      <%= form.date_field :deadline_on, class: "field-input" %>
+    </div>
+  <% end %>
+
+  <%= render "custom_routines/alarm_fields", routine: custom_routine %>
+
+  <%= form.submit t("custom_routines.form.save"), class: "btn btn-primary w-full" %>
+<% end %>

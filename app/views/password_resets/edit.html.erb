@@ -1,0 +1,14 @@
+<%# 新しいパスワードを決める %>
+<div class="page">
+  <%= render "shared/hero", title: t(".title") %>
+
+  <main class="page-body max-w-md">
+    <%= form_with url: password_reset_path(params[:token]), method: :patch, class: "card space-y-4" do |form| %>
+      <% if @user.errors.any? %>
+        <div class="field-error" role="alert"><% @user.errors.full_messages.each do |message| %><p><%= message %></p><% end %></div>
+      <% end %>
+      <%= render "shared/password_field", form: form, autocomplete: "new-password", label: t(".password"), hint: t("users.new.password_hint", default: "") %>
+      <%= form.submit t(".submit"), class: "btn btn-primary w-full" %>
+    <% end %>
+  </main>
+</div>

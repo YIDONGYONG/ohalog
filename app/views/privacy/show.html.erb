@@ -1,0 +1,35 @@
+<%# プライバシーポリシー。文面は config/locales/views/ja.yml の privacy.* にある（コードに直接書かない） %>
+<div class="page">
+  <%= render "shared/hero", title: t(".title"), lead: t(".enacted") %>
+
+  <main class="page-body max-w-md space-y-4">
+    <section class="card space-y-2">
+      <p class="text-sm leading-relaxed text-ink-body"><%= t(".intro") %></p>
+    </section>
+
+    <% t(".sections").each do |section| %>
+      <section class="card space-y-2">
+        <h2 class="text-base font-bold text-ink"><%= section[:title] %></h2>
+        <% Array(section[:body]).each do |line| %>
+          <p class="text-sm leading-relaxed text-ink-body"><%= line %></p>
+        <% end %>
+        <% if section[:items] %>
+          <ul class="list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink-body">
+            <% section[:items].each do |item| %><li><%= item %></li><% end %>
+          </ul>
+        <% end %>
+      </section>
+    <% end %>
+
+    <%= link_to t("account_deletions.show.title"), account_deletion_path, class: "btn btn-secondary block" %>
+    <%= link_to t("sellers.show.title"), seller_path, class: "btn btn-secondary block" %>
+
+    <%# 連絡先は環境変数 CONTACT_EMAIL を設定したときだけ表示（未設定の連絡先を勝手に書かない） %>
+    <% if Rails.configuration.x.contact_email.present? %>
+      <section class="card space-y-2">
+        <h2 class="text-base font-bold text-ink"><%= t(".contact_title") %></h2>
+        <p class="text-sm text-ink-body"><%= mail_to Rails.configuration.x.contact_email %></p>
+      </section>
+    <% end %>
+  </main>
+</div>

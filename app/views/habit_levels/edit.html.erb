@@ -1,0 +1,22 @@
+<div class="page">
+  <%= render "shared/hero", title: t("habit_levels.edit_title", number: @level.level_number), compact: true %>
+  <main class="page-body page-body-tight max-w-md space-y-4">
+    <%= form_with model: @level, scope: :routine_level, url: habit_plan_level_path(@plan, @level.level_number), method: :patch, class: "card space-y-4", html: { novalidate: true } do |form| %>
+      <% if @level.errors.any? %>
+        <div class="field-error space-y-1" role="alert"><% @level.errors.full_messages.each do |message| %><p><%= message %></p><% end %></div>
+      <% end %>
+      <% %i[action_title minimum_action completion_condition].each do |field| %>
+        <div>
+          <%= form.label field, t("habit_levels.fields.#{field}"), class: "field-label" %>
+          <%= form.text_field field, maxlength: RoutineLevel::TEXT_MAX, class: "field-input" %>
+        </div>
+      <% end %>
+      <div>
+        <%= form.label :estimated_minutes, t("habit_levels.fields.estimated_minutes"), class: "field-label" %>
+        <%= form.number_field :estimated_minutes, min: 1, class: "field-input" %>
+      </div>
+      <%= form.submit t("habit_levels.save"), class: "btn btn-primary w-full" %>
+    <% end %>
+    <p class="text-center text-sm"><%= link_to t("habit_plans.cancel"), habit_plan_path(@plan), class: "topnav-link" %></p>
+  </main>
+</div>

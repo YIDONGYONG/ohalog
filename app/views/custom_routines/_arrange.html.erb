@@ -1,0 +1,15 @@
+<%# 編集画面の下: 一覧での順番の入れ替えと、段階を1つ戻す操作。locals: custom_routine %>
+<% list = custom_routine.user.custom_routines.in_order.to_a %>
+<% if list.size > 1 || custom_routine.steps.can_go_back? %>
+  <section class="card space-y-2">
+    <% if list.size > 1 %>
+      <div class="grid grid-cols-2 gap-2">
+        <%= button_to t("custom_routines.move_up"), move_custom_routine_path(custom_routine, direction: "up"), method: :patch, disabled: list.first == custom_routine, class: "btn btn-secondary w-full disabled:opacity-40", form: { class: "contents" } %>
+        <%= button_to t("custom_routines.move_down"), move_custom_routine_path(custom_routine, direction: "down"), method: :patch, disabled: list.last == custom_routine, class: "btn btn-secondary w-full disabled:opacity-40", form: { class: "contents" } %>
+      </div>
+    <% end %>
+    <% if custom_routine.steps.can_go_back? %>
+      <%= button_to t("custom_routines.back_step"), step_custom_routine_path(custom_routine, direction: "back", from: custom_routine.step), method: :patch, class: "btn btn-secondary w-full", form: { class: "contents" } %>
+    <% end %>
+  </section>
+<% end %>

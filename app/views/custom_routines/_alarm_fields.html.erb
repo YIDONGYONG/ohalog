@@ -1,0 +1,47 @@
+<%# 習慣のアラーム: ON/OFF と時刻。水の習慣は最初の時刻で、あとは1時間ごとに、その段階の杯数の回数だけ鳴る。locals: routine %>
+<% water = routine.cups_tracker.available? %>
+<% first = routine.alarm_times.first || routine.default_alarm %>
+<% targets = WaterCups::TARGETS.fetch(routine.preset_key) if water %>
+<% water_data = water ? {
+     controller: "water-alarm", action: "change@document->water-alarm#refresh input@document->water-alarm#refresh",
+     water_alarm_targets_value: targets.to_json, water_alarm_step_value: routine.step,
+     water_alarm_hourly_value: t("custom_routines.alarm.hourly", count: "{count}", from: "{from}", to: "{to}"),
+     water_alarm_once_value: t("custom_routines.alarm.once", from: "{from}")
+   } : {} %>
+<%# 通知を送れる環境では、アラーム ON で保存するときに通知の許可をもらう（もらえなければ、理由を知らせる） %>
+<% permission_data = PushSender.configured? ? {
+     controller: "alarm-permission", alarm_permission_public_key_value: PushSender.public_key,
+     alarm_permission_denied_value: t("reminders.state.denied"),
+     alarm_permission_unsupported_value: t("reminders.state.unsupported"),
+     alarm_permission_error_value: t("reminders.state.error")
+   } : {} %>
+<%= tag.div class: "space-y-3", data: permission_data do %>
+<%= tag.fieldset class: "space-y-3", data: water_data do %>
+  <div class="flex items-center justify-between">
+    <p class="text-lg font-bold text-ink"><%= t("custom_routines.alarm.setup_title") %></p>
+    <label class="cursor-pointer">
+      <%= check_box_tag :alarm_on, "1", routine.alarm_times.any?, class: "peer sr-only", data: { alarm_permission_target: "toggle" }, aria: { label: t("custom_routines.alarm.setup_title") } %>
+      <span class="grid h-9 w-16 place-items-center rounded-full border-2 border-transparent bg-surface-muted text-sm font-bold text-ink-muted peer-checked:border-brand peer-checked:bg-amber-soft peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">ON</span>
+    </label>
+  </div>
+  <div class="flex items-center justify-between gap-3">
+    <%= label_tag :alarm_first, t(water ? "custom_routines.alarm.first" : "custom_routines.alarm.title"), class: "text-sm font-bold text-ink" %>
+    <%= time_field_tag :alarm_first, minutes_to_time(first), class: "field-input !w-36 text-center", data: (water ? { water_alarm_target: "time" } : {}) %>
+  </div>
+  <% if water %>
+    <p class="text-sm text-ink-muted" data-water-alarm-target="summary" aria-live="polite"><%= water_alarm_summary(first, targets.fetch(routine.step - 1)) %></p>
+  <% end %>
+  <%# 通知を受け取るための端末の登録。通知の鍵が設定されている環境だけ表示 %>
+  <% if PushSender.configured? %>
+    <div class="space-y-2" data-controller="push" data-push-public-key-value="<%= PushSender.public_key %>"
+         data-push-on="<%= t("reminders.state.on") %>" data-push-off="<%= t("reminders.state.off") %>"
+         data-push-denied="<%= t("reminders.state.denied") %>" data-push-unsupported="<%= t("reminders.state.unsupported") %>"
+         data-push-error="<%= t("reminders.state.error") %>"
+         data-push-enable-label="<%= t("reminders.enable") %>" data-push-disable-label="<%= t("reminders.disable") %>">
+      <p class="text-xs text-ink-muted" data-push-target="status" role="status"></p>
+      <button type="button" class="btn btn-secondary w-full" data-push-target="button" data-action="push#toggle"><%= t("reminders.enable") %></button>
+    </div>
+  <% end %>
+<% end %>
+  <p class="hidden rounded-2xl bg-amber-soft px-4 py-3 text-sm text-ink" role="alert" data-alarm-permission-target="message"></p>
+<% end %>

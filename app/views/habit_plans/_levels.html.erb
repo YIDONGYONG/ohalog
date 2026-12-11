@@ -1,0 +1,54 @@
+<%# 8段階の道のり。全部並べると遠く感じるので、いまと次だけを見せ、残りは開いたときに出す。locals: plan %>
+<% routine = plan.custom_routine %>
+<% steps = routine.steps %>
+<% levels = routine.levels.to_a %>
+<% if levels.empty? %>
+  <section class="card space-y-3">
+    <p class="text-sm leading-relaxed text-ink-body"><%= t("habit_levels.none") %></p>
+    <%= button_to t("habit_levels.create"), habit_plan_levels_path(plan), class: "btn btn-primary w-full", form: { class: "contents" } %>
+  </section>
+<% else %>
+  <% current = levels[steps.current - 1] %>
+  <% following = levels[steps.current] %>
+  <section class="card flex flex-col gap-3" aria-labelledby="current-level-title">
+    <p class="text-xs font-bold text-sage-deep"><%= t("habit_levels.now", number: current.level_number) %></p>
+    <h2 id="current-level-title" class="text-xl leading-snug font-bold text-ink [overflow-wrap:anywhere]"><%= current.action_title %></h2>
+    <% if current.estimated_minutes %><p class="text-xs text-ink-muted"><%= t("habit_levels.about", count: current.estimated_minutes) %></p><% end %>
+    <p class="rounded-2xl bg-surface-muted px-4 py-3 text-sm text-ink-body [overflow-wrap:anywhere]"><span class="block text-xs font-bold text-ink-muted"><%= t("habit_levels.busy_day") %></span><%= current.minimum_action %></p>
+
+    <%= render "habit_plans/today", plan: plan %>
+  </section>
+
+  <%# 段階を移る操作は、今日の記録と押し間違えないように別のカードにする %>
+  <section class="card flex flex-col gap-3">
+
+    <%# 上げる前に、次にやることを見せる。上げるかどうかは本人が決める %>
+    <% if following %>
+      <p class="text-sm text-ink-muted [overflow-wrap:anywhere]"><span class="mr-2 text-xs font-bold"><%= t("habit_levels.next") %></span><%= following.action_title %></p>
+      <%= button_to t("habit_levels.up"), step_custom_routine_path(routine, direction: "next", from: steps.current, back_to: "plan"), method: :patch, class: "btn btn-secondary w-full", form: { class: "contents" } %>
+      <p class="text-center text-xs text-ink-muted"><%= t("habit_levels.stay") %></p>
+    <% else %>
+      <p class="text-center text-sm font-bold text-sage-deep"><%= t("habit_levels.top") %></p>
+    <% end %>
+    <% if steps.can_go_back? %>
+      <%= button_to t("custom_routines.back_step"), step_custom_routine_path(routine, direction: "back", from: steps.current, back_to: "plan"), method: :patch, class: "btn btn-secondary w-full", form: { class: "contents" } %>
+    <% end %>
+  </section>
+
+  <details class="card">
+    <summary class="cursor-pointer py-1 text-sm font-bold text-ink"><%= t("habit_levels.all") %></summary>
+    <ol class="mt-2 divide-y divide-surface-muted">
+      <% levels.each do |level| %>
+        <li class="flex items-start gap-3 py-2.5" <%= 'aria-current="step"'.html_safe if level.level_number == steps.current %>>
+          <span class="grid size-7 flex-none place-items-center rounded-full text-xs font-bold <%= level.level_number == steps.current ? "bg-brand text-white" : "bg-surface-muted text-ink-muted" %>"><%= level.level_number %></span>
+          <span class="min-w-0 flex-1 [overflow-wrap:anywhere]">
+            <span class="block text-sm <%= level.level_number == steps.current ? "font-bold text-ink" : "text-ink-body" %>"><%= level.action_title %></span>
+            <span class="block text-xs text-ink-muted"><%= t("habit_levels.minimum", action: level.minimum_action) %></span>
+          </span>
+          <%= link_to t("habit_plans.fix"), edit_habit_plan_level_path(plan, level.level_number), class: "min-h-11 flex-none px-1 text-xs leading-[2.75rem] font-bold text-ink-muted underline", aria: { label: t("habit_levels.fix_label", number: level.level_number) } %>
+        </li>
+      <% end %>
+    </ol>
+    <%= button_to t("habit_levels.recreate"), habit_plan_levels_path(plan), class: "mt-2 w-full cursor-pointer border-0 bg-transparent py-2 text-xs font-bold text-ink-muted underline", form: { class: "contents", data: { turbo_confirm: t("habit_levels.recreate_confirm") } } %>
+  </details>
+<% end %>

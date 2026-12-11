@@ -1,0 +1,13 @@
+<%# 月を選ぶカード: 上に年、真ん中に月の数字、下に「月」。url が nil の月は薄くして押せない。locals: month, selected, url %>
+<% card = "flex h-13 w-full flex-col items-center justify-center rounded-xl no-underline #{selected ? "bg-brand text-white shadow-card" : "bg-card text-ink"}" %>
+<% small = "text-[10px] leading-3 #{"text-ink-muted" unless selected}" %>
+<% content = capture do %>
+  <span class="<%= small %>"><%= month.year %></span>
+  <span class="text-lg leading-5 font-bold tabular-nums"><%= month.month %></span>
+  <span class="<%= small %>"><%= l(month, format: :month_abbr) %></span>
+<% end %>
+<% if url %>
+  <%= link_to content, url, class: card, aria: { label: l(month, format: t("monthly_reports.show.month_format")), current: ("date" if selected) } %>
+<% else %>
+  <span class="<%= card %> opacity-40" aria-hidden="true"><%= content %></span>
+<% end %>

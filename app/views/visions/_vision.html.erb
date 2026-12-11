@@ -1,14 +1,14 @@
 <%# ビジョン1件分のカード。左のまるいチェックで達成を記録・取り消し、編集・削除・最優先は右上の「⋯」メニューから %>
 <%# locals: vision(必須), just_achieved(任意。いま達成した直後だけ true にして、お祝いの動きを見せる) %>
 <% fresh = local_assigns[:just_achieved] && vision.achieved? %>
-<section id="<%= dom_id vision %>" class="card <%= 'vision-done' if vision.achieved? %> <%= 'vision-done-fresh' if fresh %>">
+<section id="<%= dom_id vision %>" class="card <%= 'vision-done' if vision.achieved? %> <%= 'card-vision' if vision.top_priority? && !vision.achieved? %> <%= 'vision-done-fresh' if fresh %>">
   <div class="flex items-start gap-3">
     <%# 達成チェック。色だけに頼らず、チェックの形と aria-label でも状態を伝える %>
     <div class="vision-check-wrap">
       <% if vision.achieved? %>
         <%= button_to reopen_vision_path(vision), method: :patch, form: { class: "contents" },
                       class: ["vision-check", "vision-check-on", ("vision-check-fresh" if fresh)],
-                      aria: { label: "達成を取り消す", pressed: "true" } do %>
+                      aria: { label: t("ui.visions.undo_achieve"), pressed: "true" } do %>
           <%= render "visions/check_icon" %>
         <% end %>
         <% if fresh %>
@@ -16,7 +16,7 @@
         <% end %>
       <% else %>
         <%= button_to achieve_vision_path(vision), method: :patch, form: { class: "contents" },
-                      class: "vision-check", aria: { label: "達成にする", pressed: "false" } do %>
+                      class: "vision-check", aria: { label: t("ui.visions.achieve"), pressed: "false" } do %>
           <%= render "visions/check_icon" %>
         <% end %>
       <% end %>
@@ -24,17 +24,17 @@
 
     <div class="min-w-0 flex-1">
       <% if vision.top_priority? && !vision.achieved? %>
-        <p class="badge mb-1 inline-block !bg-amber-soft">★ 最優先</p>
+        <p class="badge mb-1 inline-block !bg-amber-soft"><%= t("ui.visions.top") %></p>
       <% elsif vision.achieved? %>
-        <p class="badge mb-1 inline-block !bg-sage-tint">達成しました</p>
+        <p class="badge mb-1 inline-block !bg-sage-tint"><%= t("ui.visions.achieved") %></p>
       <% end %>
       <h3 class="text-lg font-extrabold text-ink [overflow-wrap:anywhere]"><%= vision.title %></h3>
     </div>
 
     <div class="relative shrink-0" data-controller="menu"
          data-action="click@window->menu#closeOnOutside keydown.esc->menu#closeOnEscape">
-      <button type="button" class="-mr-2 -mt-1 flex h-10 w-10 items-center justify-center rounded-full text-ink-muted transition hover:bg-surface-muted"
-              aria-label="メニューを開く" aria-haspopup="true" aria-expanded="false"
+      <button type="button" class="-mr-2 -mt-1 flex h-11 w-11 items-center justify-center rounded-full text-ink-muted transition hover:bg-surface-muted"
+              aria-label="<%= t("ui.visions.menu") %>" aria-haspopup="true" aria-expanded="false"
               data-menu-target="button" data-action="menu#toggle">
         <svg viewBox="0 0 24 24" class="h-6 w-6" fill="currentColor" aria-hidden="true">
           <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
@@ -44,21 +44,33 @@
       <div hidden data-menu-target="panel"
            class="absolute right-0 z-10 mt-1 w-40 overflow-hidden rounded-2xl bg-card py-1 shadow-card ring-1 ring-line">
         <% unless vision.achieved? %>
-          <%= button_to (vision.top_priority? ? "最優先を外す" : "最優先にする"), prioritize_vision_path(vision), method: :patch,
+          <%= button_to t(vision.top_priority? ? "ui.visions.unprioritize" : "ui.visions.prioritize"), prioritize_vision_path(vision), method: :patch,
                         form: { class: "contents" },
                         class: "block w-full cursor-pointer px-4 py-3 text-left text-sm font-bold text-ink hover:bg-surface-muted" %>
         <% end %>
-        <%= link_to "編集", edit_vision_path(vision), class: "block px-4 py-3 text-sm font-bold text-ink hover:bg-surface-muted" %>
-        <%= link_to "削除", vision_path(vision), class: "block px-4 py-3 text-sm font-bold text-danger hover:bg-surface-muted",
-                    data: { turbo_method: :delete, turbo_confirm: "削除してもよろしいですか？" } %>
+        <%= link_to t("custom_routines.edit"), edit_vision_path(vision), class: "block px-4 py-3 text-sm font-bold text-ink hover:bg-surface-muted" %>
+        <%= link_to t("ui.delete"), vision_path(vision), class: "block px-4 py-3 text-sm font-bold text-danger hover:bg-surface-muted",
+                    data: { turbo_method: :delete, turbo_confirm: t("ui.delete_confirm") } %>
       </div>
     </div>
   </div>
 
   <p class="mt-2 [overflow-wrap:anywhere] whitespace-pre-wrap text-ink-body"><%= vision.content %></p>
+  <%# 書いてある SMART の項目だけを見せる %>
+  <% filled = Vision::SMART_FIELDS.select { |field| vision[field].present? } %>
+  <% if filled.any? %>
+    <dl class="mt-3 space-y-1.5 text-sm">
+      <% filled.each do |field| %>
+        <div>
+          <dt class="text-[11px] font-bold opacity-70"><%= t("visions.smart.short.#{field}") %></dt>
+          <dd class="[overflow-wrap:anywhere]"><%= vision[field] %></dd>
+        </div>
+      <% end %>
+    </dl>
+  <% end %>
   <% if vision.achieved? %>
-    <p class="mt-2 text-sm text-sage-deep"><%= vision.achieved_at.in_time_zone.strftime("%Y年%-m月%-d日") %>に達成</p>
+    <p class="mt-2 text-sm text-sage-deep"><%= t("ui.visions.achieved_on", date: l(vision.achieved_at.in_time_zone.to_date, format: :long_date)) %></p>
   <% elsif vision.target_date %>
-    <p class="mt-2 text-sm text-ink-muted">達成予定日：<%= vision.target_date.strftime("%Y年%-m月%-d日") %></p>
+    <p class="mt-2 text-sm text-ink-muted"><%= t("ui.visions.due_on", date: l(vision.target_date, format: :long_date)) %></p>
   <% end %>
 </section>

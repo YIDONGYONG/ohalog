@@ -1,0 +1,5 @@
+<%# 質問の見出し。locals: form, field, letter(SMARTの文字。なければ nil) %>
+<% if letter %><p class="text-xs font-bold text-sage-deep"><%= letter %><%= t("ui.separator") %><%= t("habit_plans.letters.#{letter}") %></p><% end %>
+<%= form.label field, t("habit_plans.questions.#{field}.label"), class: "block text-lg leading-snug font-bold text-ink" %>
+<% hint = t("habit_plans.questions.#{field}.hint", default: "") %>
+<% if hint.present? %><p class="text-xs leading-relaxed text-ink-muted"><%= hint %></p><% end %>
