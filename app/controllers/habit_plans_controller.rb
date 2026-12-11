@@ -10,6 +10,7 @@ class HabitPlansController < ApplicationController
   def create
     @form = HabitPlanForm.new(plan_params)
     if @form.save(current_user)
+      flash[:fresh_new_habit] = true
       redirect_to habit_plan_path(@form.plan), notice: t("habit_plans.flash.created")
     else
       render :new, status: :unprocessable_entity

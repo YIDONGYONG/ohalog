@@ -27,6 +27,7 @@ class GoalsController < ApplicationController
     @routine.step = chosen_step(@routine)
     @routine.assign_alarm(params[:alarm_on], params[:alarm_first]) unless params[:skip_alarm]
     if @routine.save
+      flash[:fresh_new_habit] = true
       redirect_to root_path, notice: t("goals.created", name: @routine.name)
     else
       render :setup, status: :unprocessable_entity

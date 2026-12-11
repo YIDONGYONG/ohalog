@@ -9,6 +9,7 @@ class TinyGoalsController < ApplicationController
   def create
     @tiny_goal = TinyGoal.new(params.require(:tiny_goal).permit(:habit, :step, :cue))
     if (routine = @tiny_goal.save(current_user))
+      flash[:fresh_new_habit] = true
       redirect_to root_path, notice: t("tiny_goals.created", sentence: helpers.tiny_goal_sentence(routine))
     else
       render :new, status: :unprocessable_entity

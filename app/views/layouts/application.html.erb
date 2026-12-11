@@ -39,6 +39,7 @@
     <%= render "shared/confirm_dialog" %>
     <%= render "shared/premium_offer" if @show_premium_offer %>
     <%= render "routines/celebration" if flash[:fresh_all_done] %>
+    <%= render "shared/new_habit_animation" if flash[:fresh_new_habit] %>
     <%# JavaScript が出す文言 %>
     <script type="application/json" id="js-i18n"><%= raw t("js").to_json %></script>
   </body>

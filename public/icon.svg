@@ -1,22 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
-  <clipPath id="c"><rect width="64" height="64" rx="15"/></clipPath>
-  <g clip-path="url(#c)">
-    <rect width="64" height="64" fill="#eaf6e2"/>
-    <circle cx="50" cy="13" r="7" fill="#fff6cf" opacity=".9"/>
-    <path d="M32 50C32 55 31 58 28 61" fill="none" stroke="#5b9d5b" stroke-width="2.6" stroke-linecap="round"/>
-    <g><g transform="translate(32 52) rotate(-44) scale(.74) translate(-32 -52)">
-      <path d="M32 52C21 44 21 23 32 9C43 23 43 44 32 52Z" fill="#a6d98f"/>
-      <path d="M32 50V17M32 38L26 33M32 38L38 33M32 29L27 24M32 29L37 24" fill="none" stroke="#e3f6d8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </g></g>
-    <g><g transform="translate(32 52) rotate(44) scale(.74) translate(-32 -52)">
-      <path d="M32 52C21 44 21 23 32 9C43 23 43 44 32 52Z" fill="#8cc97a"/>
-      <path d="M32 50V17M32 38L26 33M32 38L38 33M32 29L27 24M32 29L37 24" fill="none" stroke="#e3f6d8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </g></g>
-    <g>
-      <path d="M32 52C21 44 21 23 32 9C43 23 43 44 32 52Z" fill="#62b85f"/>
-      <path d="M32 50V16M32 38L25.5 32.5M32 38L38.5 32.5M32 29L26.5 23.5M32 29L37.5 23.5" fill="none" stroke="#e3f6d8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      <ellipse cx="37" cy="21" rx="1.6" ry="2.4" fill="#fff" opacity=".75" transform="rotate(25 37 21)"/>
-    </g>
-    <circle cx="46" cy="30" r="1.9" fill="#fff" opacity=".9"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="512" height="512">
+<rect width="160" height="160" rx="38" fill="#15171C"/>
+<circle cx="114" cy="46" r="30" fill="#3DDC84" fill-opacity="0.10"/><circle cx="114" cy="46" r="25" fill="#3DDC84" fill-opacity="0.12"/>
+<rect x="29" y="97" width="34" height="34" rx="12" fill="#FF7A59"/><rect x="63" y="97" width="34" height="34" rx="12" fill="#FFB547"/>
+<rect x="63" y="63" width="34" height="34" rx="12" fill="#F47FB0"/><rect x="97" y="97" width="34" height="34" rx="12" fill="#8B7CF6"/>
+<rect x="97" y="63" width="34" height="34" rx="12" fill="#4FC3F7"/><circle cx="114" cy="46" r="17" fill="#3DDC84"/>
 </svg>

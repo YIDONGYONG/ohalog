@@ -15,6 +15,7 @@ class CustomRoutinesController < ApplicationController
     @custom_routine = current_user.custom_routines.build(custom_routine_params)
     @custom_routine.assign_alarm(params[:alarm_on], params[:alarm_first]) if params.key?(:alarm_first)
     if @custom_routine.save
+      flash[:fresh_new_habit] = true
       redirect_to routines_path, notice: t("custom_routines.flash.created")
     else
       render :new, status: :unprocessable_entity
